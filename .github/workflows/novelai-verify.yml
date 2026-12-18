@@ -1,0 +1,33 @@
+name: Verify Creator NovelAI authorization
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      id-token: write
+    steps:
+      - name: Verify Worker access without generating an image
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL='https://parallax-api.66everlast99.workers.dev/_dex/novelai/verify'
+          token="$(curl -fsS --max-time 10 --config - <<CONFIG | jq -er '.value | strings | select(length > 0)'
+          url = "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=urn%3Aparallax%3Acreator-novelai"
+          header = "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}"
+          CONFIG
+          )"
+          echo "::add-mask::$token"
+          code="$(curl -sS --max-time 15 --output /dev/null --write-out '%{http_code}' --config - <<CONFIG
+          url = "$URL"
+          header = "Authorization: Bearer $token"
+          CONFIG
+          )"
+          if [[ "$code" != 200 ]]; then
+            printf 'Authorization probe failed (HTTP %s). No image request was sent.\n' "$code"
+            exit 1
+          fi
+          printf 'Authorization probe passed. No image request was sent.\n'
