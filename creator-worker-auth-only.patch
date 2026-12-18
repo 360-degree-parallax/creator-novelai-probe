@@ -56,7 +56,7 @@
 +  let keys;
 +  try {
 +    const response = await fetch(DEX_ISSUER + '/.well-known/jwks', {
-+      redirect: 'error', headers: {accept:'application/json'}, cf:{cacheTtl:60,cacheEverything:true},
++      redirect: 'manual', headers: {accept:'application/json'}, cf:{cacheTtl:60,cacheEverything:true},
 +    });
 +    if (!response.ok) return dexFailure(503, 'issuer_unavailable');
 +    keys = (await response.json()).keys;
