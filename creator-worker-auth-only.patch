@@ -1,0 +1,86 @@
+--- a/worker/worker.js
++++ b/worker/worker.js
+@@ -134,6 +134,75 @@
+   return new Response(r.body, { status: r.status, headers: out });
+ }
+ 
++
++const DEX_ISSUER = 'https://token.actions.githubusercontent.com';
++const DEX_AUDIENCE = 'urn:parallax:creator-novelai';
++const DEX_MAIN = 'refs/heads/main';
++const DEX_MAX_AGE = 600;
++const DEX_SKEW = 30;
++const dexHeaders = { 'Cache-Control': 'no-store' };
++const dexFailure = (status, code) => fail(status, code, code, dexHeaders);
++
++function dexDecode(part) {
++  if (!/^[A-Za-z0-9_-]+$/.test(part) || part.length % 4 === 1) throw Error('invalid jwt segment');
++  return Uint8Array.from(atob(part.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
++}
++function dexJson(part) {
++  return JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(dexDecode(part)));
++}
++async function dexProbe(req, env) {
++  if (req.method !== 'GET') return dexFailure(405, 'method');
++  if (req.headers.has('origin') || req.headers.has('sec-fetch-site')) return dexFailure(403, 'browser_not_allowed');
++
++  const repositoryId = env.DEX_NAI_REPOSITORY_ID;
++  const workflowRef = env.DEX_NAI_WORKFLOW_REF;
++  if (typeof repositoryId !== 'string' || !/^[1-9][0-9]*$/.test(repositoryId) ||
++      typeof workflowRef !== 'string' ||
++      !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/\.github\/workflows\/novelai-verify\.yml@refs\/heads\/main$/.test(workflowRef)) {
++    return dexFailure(503, 'not_configured');
++  }
++
++  const auth = req.headers.get('authorization') || '';
++  if (auth.length > 8192 || !/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(auth)) return dexFailure(401, 'invalid_token');
++  const [headerPart, payloadPart, signaturePart] = auth.slice(7).split('.');
++  let h, p, sig;
++  try { h = dexJson(headerPart); p = dexJson(payloadPart); sig = dexDecode(signaturePart); } catch {
++    return dexFailure(401, 'invalid_token');
++  }
++  const now = Math.floor(Date.now() / 1000);
++  if (h?.alg !== 'RS256' || typeof h.kid !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(h.kid) ||
++      h.crit !== undefined || h.b64 !== undefined || sig.length < 256 || sig.length > 1024 ||
++      p?.iss !== DEX_ISSUER || p?.aud !== DEX_AUDIENCE ||
++      ![p.iat, p.nbf, p.exp].every(Number.isSafeInteger) ||
++      p.iat < now - DEX_MAX_AGE || p.iat > now + DEX_SKEW || p.nbf > now + DEX_SKEW ||
++      p.exp <= now || p.exp <= p.iat || p.exp <= p.nbf || p.exp - p.iat > DEX_MAX_AGE) {
++    return dexFailure(401, 'invalid_token');
++  }
++  if (p.repository_id !== repositoryId || p.repository_visibility !== 'private' ||
++      p.workflow_ref !== workflowRef || p.ref !== DEX_MAIN || p.event_name !== 'workflow_dispatch') {
++    return dexFailure(403, 'workflow_not_allowed');
++  }
++
++  let keys;
++  try {
++    const response = await fetch(DEX_ISSUER + '/.well-known/jwks', {
++      redirect: 'error', headers: {accept:'application/json'}, cf:{cacheTtl:60,cacheEverything:true},
++    });
++    if (!response.ok) return dexFailure(503, 'issuer_unavailable');
++    keys = (await response.json()).keys;
++    if (!Array.isArray(keys)) return dexFailure(503, 'issuer_unavailable');
++  } catch { return dexFailure(503, 'issuer_unavailable'); }
++  const matched = keys.filter(key => key?.kid === h.kid && key.kty === 'RSA' &&
++    (key.use === undefined || key.use === 'sig') && (key.alg === undefined || key.alg === 'RS256'));
++  if (matched.length !== 1) return dexFailure(401, 'invalid_token');
++  try {
++    const key = await crypto.subtle.importKey('jwk', matched[0], {name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'}, false, ['verify']);
++    const data = new TextEncoder().encode(headerPart + '.' + payloadPart);
++    if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, sig, data)) return dexFailure(401, 'invalid_token');
++  } catch { return dexFailure(401, 'invalid_token'); }
++  return json(200, {ok:true,mode:'auth_probe'}, dexHeaders);
++}
++
+ export default {
+   // 안에서 오류가 나도 CORS 헤더를 붙여 돌려줌 → 브라우저에 '네트워크 오류' 대신 실제 원인이 보임
+   async fetch(req, env) {
+@@ -147,6 +216,7 @@
+ };
+ 
+ async function handle(req, env) {
++  if (new URL(req.url).pathname === '/_dex/novelai/verify') return dexProbe(req, env);
+   {
+     const url = new URL(req.url);
+     const origin = req.headers.get('origin') || '';
