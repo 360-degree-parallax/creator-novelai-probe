@@ -21,13 +21,17 @@ jobs:
           CONFIG
           )"
           echo "::add-mask::$token"
-          code="$(curl -sS --max-time 15 --output /dev/null --write-out '%{http_code}' --config - <<CONFIG
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+          code="$(curl -sS --max-time 15 --output "$response_file" --write-out '%{http_code}' --config - <<CONFIG
           url = "$URL"
           header = "Authorization: Bearer $token"
           CONFIG
           )"
           if [[ "$code" != 200 ]]; then
-            printf 'Authorization probe failed (HTTP %s). No image request was sent.\n' "$code"
+            reason="$(jq -r '.error.type // "unknown"' "$response_file" 2>/dev/null || true)"
+            case "$reason" in invalid_token|workflow_not_allowed|not_configured|issuer_unavailable) ;; *) reason=unknown ;; esac
+            printf 'Authorization probe failed (HTTP %s; %s). No image request was sent.\n' "$code" "$reason"
             exit 1
           fi
           printf 'Authorization probe passed. No image request was sent.\n'
