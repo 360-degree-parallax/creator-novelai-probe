@@ -1,0 +1,40 @@
+# Proposed path in the private probe repository: .github/workflows/novelai-one.yml
+# Read-only draft. Do not move this to the production branch before owner review.
+name: Creator NovelAI one-image readiness (read only)
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  readiness:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      id-token: write
+    steps:
+      - name: Check rules and subscription only
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Replace only after the reviewed read-only route has been installed; do not source from input.
+          target='https://reviewed-creator-worker.invalid/_dex/novelai/eligibility'
+          auth="$(curl -fsS --max-time 10 --config - <<CONFIG | jq -er '.value | strings | select(length > 0)'
+          url = "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=urn%3Aparallax%3Acreator-novelai%3Aone-image"
+          header = "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}"
+          CONFIG
+          )"
+          printf '::add-mask::%s\n' "$auth"
+          output="$(mktemp)"
+          trap 'rm -f "$output"' EXIT
+          code="$(curl -sS --max-time 12 --output "$output" --write-out '%{http_code}' --config - <<CONFIG
+          url = "$target"
+          header = "Authorization: Bearer $auth"
+          CONFIG
+          )"
+          [[ "$code" == 200 ]] || { printf 'Eligibility route unavailable (HTTP %s). No image requested.\n' "$code"; exit 1; }
+          plan="$(jq -er '.plan | strings' "$output")"
+          case "$plan" in
+            subscription_unverified|active_plan_unverified|opus_mapping_unverified|not_verified_opus|published_opus_conditions_match) ;;
+            *) plan='unknown';;
+          esac
+          printf 'Read-only eligibility: %s. No image requested and no Anlas quote/charge.\n' "$plan"
