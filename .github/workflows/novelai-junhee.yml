@@ -1,4 +1,4 @@
-name: DEBUT T20 Junhee one image (owner only)
+name: DEBUT T20 Junhee corrective one image (owner only)
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +9,7 @@ on:
         options: [readiness, generate]
       confirm:
         type: string
-        description: 'Generate only: type T20_JUNHEE_ONE_ACCEPT_ANLAS (one possible Anlas debit; no retry)'
+        description: 'Generate only: type T20_JUNHEE_CORRECTIVE_ONE_ACCEPT_ANLAS (one possible Anlas debit; no retry)'
         required: false
 permissions: {}
 jobs:
@@ -38,7 +38,7 @@ jobs:
           case "$MODE" in
             readiness) target="$base/eligibility" ;;
             generate)
-              [[ "$CONFIRMATION" == T20_JUNHEE_ONE_ACCEPT_ANLAS ]] || { echo 'Explicit one-image confirmation missing. No request sent.'; exit 1; }
+              [[ "$CONFIRMATION" == T20_JUNHEE_CORRECTIVE_ONE_ACCEPT_ANLAS ]] || { echo 'Explicit one-image confirmation missing. No request sent.'; exit 1; }
               target="$base/generate-one" ;;
             *) exit 1 ;;
           esac
@@ -57,24 +57,33 @@ jobs:
           CONFIG
             )"
             [[ "$code" == 200 ]] || { printf 'Readiness failed: HTTP %s. No image requested.\n' "$code"; exit 1; }
-            jq -cer 'select(.ok==true and .mode=="read_only") | {activeSubscription, armed, atomicZeroAnlas}' "$raw"
+            jq -cer 'select(.ok==true and .mode=="read_only") | {activeSubscription, armed, previousUnconfirmed, atomicZeroAnlas}' "$raw"
             exit 0
           fi
-          code="$(curl -sS --max-time 90 --proto '=https' --max-filesize 11184812 --output "$raw" --write-out '%{http_code}' --config - <<CONFIG
+          code="$(curl -sS --max-time 90 --proto '=https' --max-filesize 11193004 --output "$raw" --write-out '%{http_code}' --config - <<CONFIG
           url = "$target"
           header = "Authorization: Bearer $jwt"
           header = "Content-Type: application/json"
-          data = "{\\"purpose\\":\\"debut-t20-junhee-profile-01\\",\\"confirm\\":\\"T20_JUNHEE_ONE_ACCEPT_ANLAS\\"}"
+          data = "{\\"purpose\\":\\"debut-t20-junhee-profile-02\\",\\"confirm\\":\\"T20_JUNHEE_CORRECTIVE_ONE_ACCEPT_ANLAS\\"}"
           CONFIG
           )" || { echo 'Response uncertain. Do not repeat generation.'; exit 1; }
-          [[ "$code" == 201 ]] || { printf 'No image delivered (HTTP %s). Do not repeat generation.\n' "$code"; exit 1; }
+          if [[ "$code" != 201 ]]; then
+            printf 'No image delivered (HTTP %s). Do not repeat generation.\n' "$code"
+            if [[ "$code" == 502 ]] && [[ "$(wc -c < "$raw")" -le 1024 ]]; then
+              jq -cer 'select(.code=="generation_unconfirmed_do_not_retry") |
+                {stage:(.stage|select(IN("upstream_fetch","upstream_status","upstream_type","upstream_empty","upstream_size","upstream_body","upstream_payload_type","ledger_finalize","worker_internal"))),
+                 upstreamStatus:(.upstreamStatus|select(.==null or (type=="number" and .>=100 and .<=599))),
+                 contentTypeFamily:(.contentTypeFamily|select(IN("zip","json","png","octet","other","none")))}' "$raw" || true
+            fi
+            exit 1
+          fi
           python3 .github/scripts/verify-junhee-png.py "$raw" "$RUNNER_TEMP/DEBUT-T20-Junhee.png"
           echo 'ready=true' >> "$GITHUB_OUTPUT"
       - name: Private Junhee candidate (retained one day)
         if: steps.make.outputs.ready == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: DEBUT-T20-Junhee
+          name: DEBUT-T20-Junhee-corrective
           path: ${{ runner.temp }}/DEBUT-T20-Junhee.png
           if-no-files-found: error
           retention-days: 1
