@@ -1,0 +1,81 @@
+name: DEBUT T20 Junhee one image (owner only)
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: 'Readiness only, or exactly one Junhee image'
+        default: readiness
+        options: [readiness, generate]
+      confirm:
+        type: string
+        description: 'Generate only: type T20_JUNHEE_ONE_ACCEPT_ANLAS (one possible Anlas debit; no retry)'
+        required: false
+permissions: {}
+jobs:
+  junhee:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.actor_id == '158548908' && github.repository_id == '1501808761'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        if: inputs.operation == 'generate'
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Check readiness or request one approved image (never retry)
+        id: make
+        shell: bash
+        env:
+          MODE: ${{ inputs.operation }}
+          CONFIRMATION: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          base='https://parallax-api.66everlast99.workers.dev/_dex/novelai'
+          case "$MODE" in
+            readiness) target="$base/eligibility" ;;
+            generate)
+              [[ "$CONFIRMATION" == T20_JUNHEE_ONE_ACCEPT_ANLAS ]] || { echo 'Explicit one-image confirmation missing. No request sent.'; exit 1; }
+              target="$base/generate-one" ;;
+            *) exit 1 ;;
+          esac
+          jwt="$(curl -fsS --max-time 10 --proto '=https' --config - <<CONFIG | jq -er '.value | strings | select(length > 0)'
+          url = "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=urn%3Aparallax%3Acreator-novelai%3Ajunhee-one"
+          header = "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}"
+          CONFIG
+          )"
+          printf '::add-mask::%s\n' "$jwt"
+          raw="$(mktemp)"
+          trap 'rm -f "$raw"' EXIT
+          if [[ "$MODE" == readiness ]]; then
+            code="$(curl -sS --max-time 20 --proto '=https' --max-filesize 4096 --output "$raw" --write-out '%{http_code}' --config - <<CONFIG
+          url = "$target"
+          header = "Authorization: Bearer $jwt"
+          CONFIG
+            )"
+            [[ "$code" == 200 ]] || { printf 'Readiness failed: HTTP %s. No image requested.\n' "$code"; exit 1; }
+            jq -cer 'select(.ok==true and .mode=="read_only") | {activeSubscription, armed, atomicZeroAnlas}' "$raw"
+            exit 0
+          fi
+          code="$(curl -sS --max-time 90 --proto '=https' --max-filesize 11184812 --output "$raw" --write-out '%{http_code}' --config - <<CONFIG
+          url = "$target"
+          header = "Authorization: Bearer $jwt"
+          header = "Content-Type: application/json"
+          data = "{\\"purpose\\":\\"debut-t20-junhee-profile-01\\",\\"confirm\\":\\"T20_JUNHEE_ONE_ACCEPT_ANLAS\\"}"
+          CONFIG
+          )" || { echo 'Response uncertain. Do not repeat generation.'; exit 1; }
+          [[ "$code" == 201 ]] || { printf 'No image delivered (HTTP %s). Do not repeat generation.\n' "$code"; exit 1; }
+          python3 .github/scripts/verify-junhee-png.py "$raw" "$RUNNER_TEMP/DEBUT-T20-Junhee.png"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Private Junhee candidate (retained one day)
+        if: steps.make.outputs.ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: DEBUT-T20-Junhee
+          path: ${{ runner.temp }}/DEBUT-T20-Junhee.png
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
