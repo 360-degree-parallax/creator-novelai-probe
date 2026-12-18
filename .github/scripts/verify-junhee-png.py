@@ -1,22 +1,72 @@
 """Validate one bounded, opaque/private provider result without dependencies or logging image data."""
 import base64
 import binascii
+import io
+import json
 import pathlib
 import struct
 import sys
+import zipfile
 import zlib
 
 MAX_PNG = 8_388_608
 MAX_B64 = 4 * ((MAX_PNG + 2) // 3)
+MAX_REPLY = MAX_B64 + 8192
+MAX_ZIP = MAX_PNG + 65536
 SIGNATURE = b'\x89PNG\r\n\x1a\n'
 
-def clean_png(encoded):
+def decode_b64(encoded):
     if not 64 <= len(encoded) <= MAX_B64:
         raise ValueError('invalid input size')
     try:
-        raw = base64.b64decode(encoded, validate=True)
+        return base64.b64decode(encoded, validate=True)
     except binascii.Error:
         raise ValueError('invalid encoding') from None
+
+
+def extract_zip(raw):
+    if len(raw)>MAX_ZIP or not raw.startswith(b'PK\x03\x04'):
+        raise ValueError('invalid ZIP size/signature')
+    # Verify single disk, one member and central directory layout before opening. Reject ZIP64.
+    eocd=raw.rfind(b'PK\x05\x06',max(0,len(raw)-65557))
+    if eocd<0 or eocd+22>len(raw):
+        raise ValueError('missing ZIP directory')
+    d0,d1,n0,n1,size,offset,comment=struct.unpack_from('<4H2IH',raw,eocd+4)
+    if (d0,d1,n0,n1)!=(0,0,1,1) or eocd+22+comment!=len(raw) or offset+size!=eocd:
+        raise ValueError('not exactly one bounded ZIP member')
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        info,=archive.infolist()
+        name=info.orig_filename
+        if (info.is_dir() or not name.lower().endswith('.png') or any(c in name for c in ("\x00","/","\\",":"))
+            or info.header_offset!=0 or info.flag_bits & 1 or info.compress_type not in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED)
+            or not 32<=info.file_size<=MAX_PNG or not 1<=info.compress_size<=MAX_ZIP):
+            raise ValueError('invalid ZIP member')
+        with archive.open(info) as member:
+            payload=member.read(MAX_PNG+1)
+        if len(payload)!=info.file_size:
+            raise ValueError('invalid ZIP member size')
+        return payload
+
+
+def extract_reply(raw):
+    if not 32<=len(raw)<=MAX_REPLY:
+        raise ValueError('invalid response size')
+    if raw.startswith(SIGNATURE):
+        return raw
+    if raw.startswith(b'PK\x03\x04'):
+        return extract_zip(raw)
+    # OpenAPI prose says array, linked schema says the envelope is {images:[…]}.
+    payload=json.loads(raw)
+    images=payload.get('images') if isinstance(payload,dict) else payload
+    if not isinstance(images,list) or len(images)!=1:
+        raise ValueError('exactly one image required')
+    image=images[0].get('image') if isinstance(images[0],dict) else images[0]
+    if not isinstance(image,str):
+        raise ValueError('missing image')
+    return decode_b64(image)
+
+
+def clean_png(raw):
     if len(raw) > MAX_PNG or not raw.startswith(SIGNATURE):
         raise ValueError('not PNG')
     exact = 0
@@ -96,8 +146,8 @@ def clean_png(encoded):
 def main():
     source, destination = map(pathlib.Path, sys.argv[1:3])
     with source.open('rb') as stream:
-        raw = stream.read(MAX_B64 + 1)
-    cleaned = clean_png(raw)
+        raw = stream.read(MAX_REPLY + 1)
+    cleaned = clean_png(extract_reply(raw))
     with destination.open('xb') as output:
         output.write(cleaned)
 
@@ -105,6 +155,6 @@ def main():
 if __name__ == '__main__':
     try:
         main()
-    except (OSError,ValueError,zlib.error):
+    except (OSError,ValueError,TypeError,UnicodeError,RecursionError,RuntimeError,NotImplementedError,zipfile.BadZipFile,zlib.error):
         print('PNG not delivered; do not repeat generation.', file=sys.stderr)
         sys.exit(1)
