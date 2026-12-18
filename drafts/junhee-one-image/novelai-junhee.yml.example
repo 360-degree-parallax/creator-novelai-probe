@@ -1,0 +1,42 @@
+# Copy only to the private OIDC probe repository. Read-only while NovelAI
+# has no documented atomic zero-debit guard. No checkout or repo token use.
+name: Check Junhee one-image API readiness (no generation)
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  readiness:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      id-token: write
+    steps:
+      - name: Validate reserved Junhee preset without sending an image request
+        shell: bash
+        run: |
+          set -euo pipefail
+          target='https://parallax-api.66everlast99.workers.dev/_dex/novelai/eligibility'
+          auth="$(curl -fsS --max-time 10 --proto '=https' --config - <<CONFIG | jq -er '.value | strings | select(length > 0)'
+          url = "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=urn%3Aparallax%3Acreator-novelai%3Ajunhee-one"
+          header = "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}"
+          CONFIG
+          )"
+          printf '::add-mask::%s\n' "$auth"
+          output="$(mktemp)"
+          trap 'rm -f "$output"' EXIT
+          code="$(curl -sS --max-time 12 --proto '=https' --max-filesize 4096 --output "$output" --write-out '%{http_code}' --config - <<CONFIG
+          url = "$target"
+          header = "Authorization: Bearer $auth"
+          CONFIG
+          )"
+          if [[ "$code" != 200 ]]; then
+            printf '준희 준비 점검 실패 (HTTP %s). 이미지 요청하지 않음.\n' "$code"
+            exit 1
+          fi
+          plan="$(jq -er 'select(.ok == true and .mode == "read_only" and .purpose == "debut-t20-junhee-profile-01" and .strictZeroDebitReady == false) | .plan | strings' "$output")"
+          case "$plan" in
+            subscription_unverified|active_plan_unverified|opus_mapping_unverified|not_verified_opus|published_opus_conditions_match) ;;
+            *) plan='unknown';;
+          esac
+          printf '구독 조건 점검: %s. API 0 Anlas 강제 미확인. 생성 요청하지 않음.\n' "$plan"
