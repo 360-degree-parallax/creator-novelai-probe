@@ -1,0 +1,223 @@
+--- a/worker/worker.js
++++ b/worker/worker.js
+@@ -135,6 +135,8 @@
+ }
+ 
+ 
++import {ELIGIBILITY_PATH, ONE_PATH, routeDexJunhee} from './dex-junhee-one.mjs';
++
+ const DEX_ISSUER = 'https://token.actions.githubusercontent.com';
+ const DEX_AUDIENCE = 'urn:parallax:creator-novelai';
+ const DEX_MAIN = 'refs/heads/main';
+@@ -162,6 +164,13 @@
+     return dexFailure(503, 'not_configured');
+   }
+ 
++  const result = await dexVerifySigned(req, DEX_AUDIENCE, p =>
++    p.repository_id === repositoryId && p.repository_visibility === 'private' &&
++    p.workflow_ref === workflowRef && p.ref === DEX_MAIN && p.event_name === 'workflow_dispatch');
++  return result instanceof Response ? result : json(200, {ok:true,mode:'auth_probe'}, dexHeaders);
++}
++
++async function dexVerifySigned(req, audience, allowed=()=>true) {
+   const auth = req.headers.get('authorization') || '';
+   if (auth.length > 8192 || !/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(auth)) return dexFailure(401, 'invalid_token');
+   const [headerPart, payloadPart, signaturePart] = auth.slice(7).split('.');
+@@ -172,14 +181,13 @@
+   const now = Math.floor(Date.now() / 1000);
+   if (h?.alg !== 'RS256' || typeof h.kid !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(h.kid) ||
+       h.crit !== undefined || h.b64 !== undefined || sig.length < 256 || sig.length > 1024 ||
+-      p?.iss !== DEX_ISSUER || p?.aud !== DEX_AUDIENCE ||
++      p?.iss !== DEX_ISSUER || p?.aud !== audience ||
+       ![p.iat, p.nbf, p.exp].every(Number.isSafeInteger) ||
+       p.iat < now - DEX_MAX_AGE || p.iat > now + DEX_SKEW || p.nbf > now + DEX_SKEW ||
+       p.exp <= now || p.exp <= p.iat || p.exp <= p.nbf || p.exp - p.iat > DEX_MAX_AGE) {
+     return dexFailure(401, 'invalid_token');
+   }
+-  if (p.repository_id !== repositoryId || p.repository_visibility !== 'private' ||
+-      p.workflow_ref !== workflowRef || p.ref !== DEX_MAIN || p.event_name !== 'workflow_dispatch') {
++  if (!allowed(p)) {
+     return dexFailure(403, 'workflow_not_allowed');
+   }
+ 
+@@ -200,7 +208,7 @@
+     const data = new TextEncoder().encode(headerPart + '.' + payloadPart);
+     if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, sig, data)) return dexFailure(401, 'invalid_token');
+   } catch { return dexFailure(401, 'invalid_token'); }
+-  return json(200, {ok:true,mode:'auth_probe'}, dexHeaders);
++  return p;
+ }
+ 
+ export default {
+@@ -216,7 +224,19 @@
+ };
+ 
+ async function handle(req, env) {
+-  if (new URL(req.url).pathname === '/_dex/novelai/verify') return dexProbe(req, env);
++  const dexPath = new URL(req.url).pathname;
++  if (dexPath === '/_dex/novelai/verify') return dexProbe(req, env);
++  if (dexPath === ELIGIBILITY_PATH || dexPath === ONE_PATH) {
++    try {
++      return await routeDexJunhee(req, env, async (r, aud) => {
++        const result = await dexVerifySigned(r, aud);
++        if (result instanceof Response) throw Error('signature_unverified');
++        return result;
++      });
++    } catch {
++      return dexFailure(503, 'junhee_unavailable');
++    }
++  }
+   {
+     const url = new URL(req.url);
+     const origin = req.headers.get('origin') || '';
+--- /dev/null
++++ b/worker/dex-junhee-one.mjs
+@@ -0,0 +1,148 @@
++/* DEBUT T20 portrait readiness. Production integration intentionally has no provider generation transport. */
++export const SUBSCRIPTION_URL='https://image.novelai.net/user/subscription';
++export const AUDIENCE="urn:parallax:creator-novelai:junhee-one";
++export const MODEL='nai-diffusion-4-5-full';
++export const PURPOSE="debut-t20-junhee-profile-01";
++export const PROMPT="1boy, solo, portrait, close-up, face focus, three-quarter view, eye level, looking at viewer, asymmetrical smile, narrow eyes, fair skin, swept-back hair, voluminous wavy hair, asymmetrical bangs, long sidelock, burgundy hair, reddish brown eyes, brown eyes, black track jacket, high collar, zipper, white stripes, simple background, lavender background, no text, 1.45::pixel art::, clean lines, lineart, flat color, cell shading, korean webtoon, muted colors, soft lighting, detailed face, detailed eyes, location, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline,close mouth, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98";
++export const NEGATIVE="lowres, artistic error, scan artifacts, worst quality, bad quality, jpeg artifacts, very displeasing, too many watermarks, blank page, blurry, photorealistic, 3d render, chibi, multiple boys, multiple views, oversized eyes, open mouth, red eyes, text, signature, watermark";
++export const BASE_ORIGIN='https://parallax-api.66everlast99.workers.dev';
++export const ELIGIBILITY_PATH='/_dex/novelai/eligibility';
++export const ONE_PATH='/_dex/novelai/generate-one';
++export const SETTINGS=Object.freeze({n_samples:1,steps:28,width:1024,height:1024,scale:5,sampler:'k_euler_ancestral',noise_schedule:'karras',image_format:'png',qualityToggle:false});
++export function candidateWire(){
++  const prompt=(base_caption)=>({caption:{base_caption,char_captions:[]},use_coords:false,use_order:true});
++  return {input:PROMPT,model:MODEL,action:'generate',parameters:{...SETTINGS,
++    negative_prompt:NEGATIVE,v4_prompt:prompt(PROMPT),v4_negative_prompt:prompt(NEGATIVE)}};
++}
++const json=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
++const bad=(status,code)=>json(status,{ok:false,code});
++const num=x=>typeof x==='string' && /^[1-9][0-9]*$/.test(x);
++const configured=c=>c && num(c.repositoryId)&&num(c.ownerActorId)&&/^[a-f0-9]{40}$/.test(c.workflowSha??'')&&
++  /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/\.github\/workflows\/novelai-junhee\.yml@refs\/heads\/main$/.test(c.workflowRef??'');
++function allowed(c,p){
++  return p?.iss==='https://token.actions.githubusercontent.com' && p.aud===AUDIENCE
++    && p.repository_visibility==='private' && p.repository_id===c.repositoryId
++    && p.actor_id===c.ownerActorId && p.workflow_ref===c.workflowRef && p.workflow_sha===c.workflowSha
++    && p.ref==='refs/heads/main' && p.event_name==='workflow_dispatch' && p.run_attempt==='1' && num(p.run_id);
++}
++export function policy(subscription, verifiedOpusTier, now) {
++  const s=subscription;
++  if(!s || typeof s.active!=='boolean' || !Number.isSafeInteger(s.tier) || !Number.isSafeInteger(s.expiresAt))
++    return 'subscription_unverified';
++  const expiry=s.expiresAt>10_000_000_000?s.expiresAt:s.expiresAt*1000;
++  if(!s.active || s.isGracePeriod!==false || expiry<=now+600_000) return 'active_plan_unverified';
++  // This number is not documented by the provider OpenAPI; do not guess or take it from the caller.
++  if(!Number.isSafeInteger(verifiedOpusTier)||verifiedOpusTier<=0) return 'opus_mapping_unverified';
++  return s.tier===verifiedOpusTier?'published_opus_conditions_match':'not_verified_opus';
++}
++async function boundedJSON(message,limit){
++  if(!message.body || !/^application\/json(?:\s*;.*)?$/i.test(message.headers.get('content-type')??''))return null;
++  const reader=message.body.getReader(); let n=0,str='';
++  const decoder=new TextDecoder('utf-8',{fatal:true});
++  try{
++    for(;;){const {done,value}=await reader.read();if(done)break;
++      n+=value.byteLength;if(n>limit){await reader.cancel();return null;}
++      str+=decoder.decode(value,{stream:true});}
++    str+=decoder.decode();
++    return JSON.parse(str);
++  }catch{return null;}finally{reader.releaseLock();}
++}
++export function subscriptionClient(token,fetcher=fetch){
++  // pass existing Worker binding only; the caller never sees the token or raw response.
++  return async ()=>{
++    if(typeof token!=='string'||!token)throw Error('not_configured');
++    const res=await fetcher(SUBSCRIPTION_URL,{method:'GET',redirect:'manual',
++      headers:{Accept:'application/json',Authorization:'Bearer '+token},signal:AbortSignal.timeout(7000)});
++    if(res.status!==200)throw Error('subscription_unverified');
++    const s=await boundedJSON(res,32_768);
++    if(!s)throw Error('subscription_unverified');
++    return {active:s.active,tier:s.tier,expiresAt:s.expiresAt,isGracePeriod:s.isGracePeriod};
++  };
++}
++async function requestDigest(){
++  const wire=JSON.stringify(candidateWire());
++  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(wire)));
++  return [...hash].map(byte=>byte.toString(16).padStart(2,'0')).join('');
++}
++function validGrant(grant,now,digest,runId){
++  // Future documented provider adapter only; an owner checkbox, account precheck, or estimate is not this.
++  return grant?.maxAnlas===0 && grant.purpose===PURPOSE && grant.model===MODEL && grant.payloadSha256===digest && grant.runId===runId &&
++    grant.enforcement==='provider-atomic' && Number.isSafeInteger(grant.expiresAt)&&grant.expiresAt>now &&
++    grant.expiresAt<=now+60_000;
++}
++export function createDraft({
++  config,verifySignedClaims,getSubscription,authorizeZeroDebit=async()=>null,
++  attemptProvider, sanitizeImage, ledger, clock=Date.now,
++}){
++  return async req=>{
++    const url=new URL(req.url);
++    if(url.origin!==BASE_ORIGIN) return bad(403,'unexpected_host');
++    const preflight=url.pathname===ELIGIBILITY_PATH;
++    if(!preflight&&url.pathname!==ONE_PATH)return bad(404,'not_found');
++    if(req.method!==(preflight?'GET':'POST'))return bad(405,'method');
++    if(url.search||req.headers.has('origin')||req.headers.has('sec-fetch-site'))return bad(403,'browser_or_query');
++    if(!configured(config))return bad(503,'not_configured');
++    let claims;try{claims=await verifySignedClaims(req,AUDIENCE);}catch{return bad(401,'auth');}
++    if(!allowed(config,claims))return bad(403,'workflow_not_allowed');
++    if(!preflight){
++      const body=await boundedJSON(req,512);
++      if(!body||Object.keys(body).length!==2||body.purpose!==PURPOSE||body.confirm!=='one-image-only')return bad(400,'invalid_job');
++    }
++    let plan='subscription_unverified';
++    try{plan=policy(await getSubscription(),config.verifiedOpusTier,clock());}catch{}
++    if(preflight)return json(200,{ok:true,mode:'read_only',plan,purpose:PURPOSE,model:MODEL,
++      strictZeroDebitReady:false,code:'provider_guard_unverified'});
++    if(plan!=='published_opus_conditions_match')return bad(412,plan);
++    const payloadSha256=await requestDigest();
++    let grant;
++    try{grant=await authorizeZeroDebit({purpose:PURPOSE,model:MODEL,settings:SETTINGS,payloadSha256,runId:claims.run_id});}catch{}
++    if(!validGrant(grant,clock(),payloadSha256,claims.run_id))return bad(412,'provider_guard_unverified');
++    if(!attemptProvider||!sanitizeImage)return bad(503,'transport_unavailable');
++    if(!ledger)return bad(503,'ledger_unavailable');
++    // A global purpose slot survives timeout, restart, repeat dispatch or runner retry. Claim before any generation request.
++    let claimed;
++    try{claimed=await ledger.reserve(PURPOSE,claims.run_id,clock());}catch{return bad(503,'ledger_unavailable');}
++    if(!claimed)return bad(409,'already_claimed');
++    try{
++      // Future adapter only; the production binding never passes any of these functions.
++      const image=await sanitizeImage(await attemptProvider({grant, wire:candidateWire()}),SETTINGS);
++      if(!(image instanceof Uint8Array)||image.length<30||image.length>8_388_608)throw Error('bad_image');
++      await ledger.finish(PURPOSE,'complete');
++      return new Response(image,{status:201,headers:{'Content-Type':'image/png','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
++    }catch{
++      try{await ledger.finish(PURPOSE,'unconfirmed');}catch{}
++      return bad(502,'generation_unconfirmed_do_not_retry');
++    }
++  };
++}
++
++// The actual integration invokes ONLY the first-party read-only subscription endpoint.
++export function routeDexJunhee(request, env, verifySignedClaims, fetcher=fetch){
++  const tier=env.DEX_NAI_JUNHEE_OPUS_TIER;
++  return createDraft({
++    config:{
++      repositoryId:env.DEX_NAI_REPOSITORY_ID,
++      ownerActorId:env.DEX_NAI_JUNHEE_OWNER_ACTOR_ID,
++      workflowRef:env.DEX_NAI_JUNHEE_WORKFLOW_REF,
++      workflowSha:env.DEX_NAI_JUNHEE_WORKFLOW_SHA,
++      verifiedOpusTier:num(tier)?Number(tier):undefined,
++    },
++    verifySignedClaims,
++    getSubscription:subscriptionClient(env.NOVELAI_TOKEN,fetcher),
++  })(request);
++}
++
++// Future private D1 adapter, never bound by routeDexJunhee.
++export function d1Ledger(db) {
++  return {
++    async reserve(purpose,runId,now){
++      const result=await db.prepare("INSERT INTO creator_nai_one_shot (purpose,run_id,claimed_ms,state) VALUES(?,?,?,'claimed') ON CONFLICT DO NOTHING").bind(purpose,runId,now).run();
++      return result?.success===true && result?.meta?.changes===1;
++    },
++    async finish(purpose,state){
++      if(state!=='complete'&&state!=='unconfirmed')throw Error('bad_state');
++      const result=await db.prepare("UPDATE creator_nai_one_shot SET state=? WHERE purpose=? AND state='claimed'").bind(state,purpose).run();
++      if(result?.success!==true||result?.meta?.changes!==1)throw Error('ledger_update_failed');
++    },
++  };
++}
