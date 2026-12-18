@@ -18,13 +18,13 @@ function jwt(h=header,p=claims,key=privateKey){
   return msg+'.'+sign('sha256',Buffer.from(msg),key).toString('base64url');
 }
 let upstream = 0;
-let failUpstream = false;
+let upstreamFailure = 0;
 globalThis.fetch = async (url, options) => {
   assert.equal(url, issuer+'/.well-known/jwks');
-  assert.equal(options.redirect,'error');
+  assert.equal(options.redirect,'manual');
   assert.equal(options.headers.authorization,undefined);
   upstream++;
-  if(failUpstream) return new Response(null,{status:503});
+  if(upstreamFailure) return new Response(null,{status:upstreamFailure,headers:upstreamFailure===302?{Location:'https://untrusted.test/keys'}:{}});
   return Response.json({keys:[jwk]});
 };
 async function check({status,token=jwt(),cfg=env,h={},method='GET',calls=0}){
@@ -65,7 +65,13 @@ test('signed by wrong key and unapproved JWT alg denied',async()=>{
   await check({status:401,token:jwt({...header,alg:'HS256'})});
 });
 test('issuer error fails closed',async()=>{
-  failUpstream=true;
+  upstreamFailure=503;
   try {await check({status:503,calls:1});}
-  finally {failUpstream=false;}
+  finally {upstreamFailure=0;}
+});
+
+test('issuer redirects are rejected without following them',async()=>{
+  upstreamFailure=302;
+  try {await check({status:503,calls:1});}
+  finally {upstreamFailure=0;}
 });
