@@ -24,7 +24,7 @@ git diff --stat
 node --test worker/test.mjs worker/test-dex-probe.mjs
 ```
 
-기존 동작 16개와 새 인증 시나리오 7개가 통과해야 한다. `git diff`로 이 변경의 배포 대상 소스가 `worker/worker.js` 하나인지 확인한다.
+기존 동작 16개와 새 인증 시나리오 8개가 통과해야 한다. `git diff`로 이 변경의 배포 대상 소스가 `worker/worker.js` 하나인지 확인한다.
 
 ## 2. 소유자: Cloudflare 1회 로그인과 배포
 
@@ -48,3 +48,7 @@ Cloudflare 토큰, `NOVELAI_TOKEN`, `SITE_PASSWORD`, `TOKEN_SECRET`은 수정하
 - 덱스가 비공개 저장소에서 `Verify Creator NovelAI authorization`의 `main` 워크플로를 한 번 실행한다. 예상 결과: HTTP 200, 이미지 요청 없음.
 - 기존 Creator 로그인과 기본 화면 흐름을 확인한다. 인증이 실패하거나 기존 서비스가 달라지면 새 기능을 사용하지 않고 이전 Worker 버전으로 돌아갈지 검토한다.
 - 인증 통과 후 실제 생성은 **별도 변경**으로 제한한다. 비용을 확정할 수 없는 요청은 전송하지 않으며, 0 Anlas가 확인된 경우에만 1장 시험으로 시작한다. Cloudflare 관리 권한을 덱스에 주지 않는다.
+
+## 운영 실검증
+
+2026-12-19 KST: 기존 Creator Worker 호환 날짜를 유지하면서 리디렉션은 따라가지 않도록 수정. [공식 GitHub 수동 인증 시험](https://github.com/360-degree-parallax/creator-novelai-probe/actions/runs/50324722848)에서 HTTP 200을 확인. 이 기록은 NovelAI 이미지 생성 성공을 뜻하지 않으며, 이미지 요청과 Anlas 사용은 없었다.
