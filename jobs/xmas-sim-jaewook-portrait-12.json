@@ -1,0 +1,14 @@
+{
+ "id": "xmas-sim-jaewook-portrait-12",
+ "purpose": "심재욱 편지 아이데이션 — 펼친 유언장을 내려다보며 읽음",
+ "model": "nai-diffusion-4-5-full",
+ "width": 832,
+ "height": 1216,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 820194377,
+ "prompt": "1boy, solo, adult male, portrait, waist up, three-quarter view, closed mouth, mature face, defined jawline, fair skin, narrow eyes, 1.2::dark brown hair, short hair, side part, neat hair::, 1.15::round eyewear, silver-framed eyewear, grey-brown eyes::, dark charcoal three-piece suit, black waistcoat, white collared shirt, black necktie, reading, holding paper, holding letter, letter, looking down, watch chain, 1935 Gyeongseong, 1930s menswear, plain ivory background, vintage Korean webtoon, hand-drawn ink illustration, cross-hatching, fine paper grain, muted colors, deep black shadows, matte finish, high contrast, noir illustration, detailed face, very aesthetic, 2::artist:bloodybeni::, 2::artist:mery (yangmalgage)::, 1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::, 1.2::artist:blackbox(blackbox9158),artist:sukja::, 0.8::artist:duckchuni,artist:dreaming_oor::, 0.5::artist:zeka_(skzk_cm),artist:suwabe::, 0.3::artist:zero_q_0q::, year 2024, year 2025, -5::artist collaboration::, -5::unfinished::, defined jawline, close mouth, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "bracelet, armband, text, english text, chinese text, emblem, insignia, badge, patch, briefcase, full body, black hair, blonde hair, red hair, blue eyes, green eyes, sunglasses, rimless eyewear, mustache, beard, facial hair, old man, wrinkles, grin, visible teeth, hat, fedora, modern clothes, blurry, bad anatomy, extra fingers, pixel art, 3d, photorealistic, glossy digital render, neon colors, signature, watermark, logo"
+}
