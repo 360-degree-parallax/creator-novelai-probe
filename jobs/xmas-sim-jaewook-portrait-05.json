@@ -1,0 +1,14 @@
+{
+  "id": "xmas-sim-jaewook-portrait-05",
+  "purpose": "christmas-heist 심재욱(고문 변호사) 상반신 초상 후보 (Frontia 캐릭터 대표 이미지용)",
+  "model": "nai-diffusion-4-5-full",
+  "width": 832,
+  "height": 1216,
+  "steps": 28,
+  "scale": 5,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 2550478445,
+  "prompt": "1boy, solo, adult male, portrait, upper body, three quarter view, looking at viewer, closed mouth, light smile, slender face, fair skin, 1.2::brown hair, short hair, side part, neat hair::, 1.15::round eyewear, grey-framed eyewear, grey eyes::, charcoal suit, three-piece suit, grey vest, white shirt, collared shirt, black necktie, 1.1::black armband::, watch chain, 1935 Gyeongseong, 1930s menswear, plain ivory background, vintage Korean webtoon, hand-drawn ink illustration, crosshatching, fine paper grain, muted color, deep black shadows, matte finish, high contrast, noir illustration, detailed face, defined jawline, very aesthetic, 2::artist:bloodybeni::, 2::artist:mery (yangmalgage)::, 1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::, 1.2::artist:blackbox(blackbox9158),artist:sukja::, 0.8::artist:duckchuni,artist:dreaming_oor::, 0.5::artist:zeka_(skzk_cm),artist:suwabe::, 0.3::artist:zero_q_0q::, year 2024, year 2025, -5::artist collaboration::, -5::unfinished::, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+  "negative": "hands, holding, briefcase, full body, cowboy shot, black hair, blonde hair, red hair, blue eyes, green eyes, sunglasses, rimless eyewear, mustache, beard, facial hair, old man, wrinkles, grin, visible teeth, hat, fedora, colorful clothes, modern clothes, blurry, bad anatomy, extra fingers, pixel art, 3d, photorealistic, glossy digital render, neon colors, text, signature, watermark, logo"
+}
