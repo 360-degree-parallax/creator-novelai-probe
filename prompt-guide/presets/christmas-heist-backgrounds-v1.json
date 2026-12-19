@@ -10,7 +10,7 @@
     "scale": 4.7,
     "sampler": "k_euler_ancestral",
     "noise_schedule": "karras",
-    "crop": "세로 9:16. 워커가 허용하는 가장 가까운 세로 규격 832×1216으로 생성한 뒤 가운데를 684×1216(9:16)으로 자른다. 좌우 74px씩 잘리므로 주요 사물은 가운데에 둔다."
+    "note": "세로 832×1216 그대로 쓴다(자르지 않음, 사용자 2026-12-19)."
   },
   "negative": "\nworst quality, low quality, lowres, blurry, unfinished, amateur, 2::photorealistic::, 2::3d render::, hyperrealistic, live action, rough sketch, messy lineart, dull colors, oversaturated, text, watermark, signature\n\n2::1boy, 1girl, people, person, human, character, crowd, silhouette::,\n\n2::plain background, simple background, white background, empty background, repetitive composition, flat composition::,\n\nflat lighting, excessive bloom, oversaturated colors, neon colors, glossy 3d rendering, western cartoon, unfinished environment, illegible artificial scenery, modern technology, modern architecture, signage text, letters, english text, chinese text, logo, speech bubble, comic panels, collage, game interface",
   "backgrounds": [
