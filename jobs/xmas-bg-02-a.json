@@ -1,0 +1,14 @@
+{
+  "id": "xmas-bg-02-a",
+  "model": "nai-diffusion-4-5-full",
+  "width": 832,
+  "height": 1216,
+  "steps": 28,
+  "scale": 4.7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": null,
+  "prompt": "\n1::oekaki::, 1.2::flat color::, 1::desaturated::, \n\n1::bold lineart::, 1.5::varied line weight::, \n\n2::manhwa::, 2::crisp lineart::, pressure sensitive pen strokes, tapered lines, sharp contours, minimal shading\n\n, masterpiece, best quality, masterwork, 2::korean manhwa style::, 1.5::delicate colored lineart, muted colors, soft colors, clean coloring::, 1930s, vertical composition, tall frame, detailed background, no humans, scenery,\n\nindoors, small detective office, wooden desk, desk lamp, typewriter, rotary telephone, filing cabinet, stacked case files, coat rack, envelope on desk, window, daylight through window, 1935 Gyeongseong, art deco, winter,\n\n\n, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98, , very aesthetic, masterpiece, no text",
+  "negative": "\nworst quality, low quality, lowres, unfinished, amateur, 2::photorealistic::, 2::3d render::, hyperrealistic, live action, rough sketch, messy lineart, dull colors, oversaturated, text, watermark, signature\n\n2::1boy, 1girl, people, person, human, character, crowd, silhouette::,\n\n2::plain background, simple background, white background, empty background, repetitive composition, flat composition::,\n\n2::grainy, film grain, noise, heavy texture, dithering, halftone, chromatic aberration::, high contrast, car, automobile, modern vehicle, flat lighting, excessive bloom, oversaturated colors, neon colors, glossy 3d rendering, western cartoon, unfinished environment, illegible artificial scenery, modern technology, modern architecture, signage text, letters, english text, chinese text, logo, speech bubble, comic panels, collage, game interface",
+  "purpose": "christmas-heist 배경 BG-02 탐정 사무소 · 낮"
+}
