@@ -6,7 +6,7 @@
 1. 듀가 대화에 대상·프롬프트·negative·해상도·Anlas 차감 가능성을 보여준다.
 2. 무트가 대화에서 해당 한 장을 승인한다. (= 프롬프트 승인)
 3. 듀가 `jobs/<job-id>.json`을 main에 바로 커밋한다.
-4. **무트가 직접** Actions ▸ "NovelAI one image" ▸ `operation=generate`, `job`, `confirm`(job-id 재입력)로 한 번 실행한다. 듀 등 에이전트는 `generate`를 실행하지 않는다.
+4. 듀가 워크플로를 한 번 dispatch한다(`operation=generate`, `job`, `confirm`=job-id 재입력). 승인 한 번에 한 번만, 재시도 없이. Codex 등 다른 에이전트는 `generate`를 dispatch하지 않는다. 명령은 `drafts/persistent-one/RUNBOOK.md` 참고.
 5. 듀가 Artifact `NAI-<job-id>`를 열어 해상도·외형을 확인하고 대화에 첨부한다.
 
 ## 규칙

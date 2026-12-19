@@ -10,11 +10,12 @@
 | `test_verify_png.py` | 합성 PNG 테스트(표준 라이브러리만) |
 | `dex-novelai-one.mjs` | Worker 모듈. 경로 2개, OIDC 검증은 주입(`verifySigned(req, audience, allowed)`), 업스트림 전송도 주입(기본값은 `no_production_transport` 오류). NovelAI 호출 코드·키 없음 |
 | `dex-novelai-one.test.mjs` | 네트워크 없는 단위 테스트 |
+| `RUNBOOK.md` | 듀용 실행 명령과 중단 규칙 |
 | `ledger.sql` | D1 원장(job_id당 1회) |
 | `../../jobs/` | job 파일 규칙과 예시(예시는 승인된 프롬프트가 아님) |
 
 ## 이미지마다 하는 일 (PR 없음)
-듀가 대화에 job 내용을 보여줌 → 무트가 대화에서 승인 → 듀가 `jobs/<id>.json`을 main에 커밋 → **무트가 직접** Run. 에이전트는 `generate`를 실행하지 않는다.
+듀가 대화에 job 내용을 보여줌 → 무트가 대화에서 승인 → 듀가 `jobs/<id>.json`을 main에 커밋 → 듀가 한 번 dispatch → 듀가 artifact를 받아 확인하고 대화에 첨부. 승인 한 번에 한 번, 재시도 없음. Codex 등 다른 에이전트는 `generate`를 dispatch하지 않는다. 명령어는 [RUNBOOK.md](RUNBOOK.md).
 
 ## 테스트
 ```

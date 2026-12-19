@@ -35,7 +35,7 @@
   - audience는 `urn:parallax:creator-novelai:one` 하나로 고정한다.
 - **Worker 핀:**
   - 유지: 저장소 id, private, `workflow_ref = …/novelai-one.yml@refs/heads/main`, 소유자 actor_id.
-  - 제거: **워크플로 SHA 핀.** 커밋할 때마다 재배포해야 하는 원인이기 때문이다. 대신 main 브랜치 보호(force-push·삭제 차단)와 무트의 대화 승인·직접 Run으로 통제한다.
+  - 제거: **워크플로 SHA 핀.** 커밋할 때마다 재배포해야 하는 원인이기 때문이다. 대신 main 브랜치 보호(force-push·삭제 차단)와 무트의 한 장별 대화 승인(승인 뒤 듀가 한 번 dispatch)으로 통제한다.
 - **D1 원장 1개:** `ledger.sql`을 확장한다. 키는 `job_id`이고 `payload_sha256`과 `run_id`를 함께 기록한다. 같은 job-id는 영구히 1회만 통과하며, 타임아웃이 나도 슬롯은 소비된 것으로 본다.
 
 ### 이미지마다 하는 것 (Cloudflare 로그인 없음)
@@ -70,7 +70,7 @@
 
 ## 4. 아직 남은 위험 (승인이 필요한 부분)
 
-- **`actor_id` 확인은 GitHub 계정을 증명할 뿐 사람을 증명하지 않는다.** 무트와 에이전트가 같은 계정을 쓰므로, 에이전트는 `generate`를 절대 실행하지 않는다. Run은 무트가 직접 누른다.
+- **`actor_id`는 공유 GitHub 계정만 증명한다.** 관문은 무트가 대화에서 한 장마다 하는 명시적 승인이다. 에이전트는 그 승인 뒤에만, 승인 한 번에 한 번, 재시도 없이 `generate`를 dispatch한다. Codex 등 다른 에이전트는 `generate`를 dispatch하지 않는다.
 
 - **NovelAI가 "0 Anlas 보장" API를 제공하지 않는다.** 기존 HANDOFF와 같은 결론이다. 3절의 파라미터 제한은 조건을 맞추는 장치일 뿐 차감이 없다는 보증은 아니다. 실행 전에 Anlas가 차감될 수 있다고 알리는 확인 단계를 유지한다.
 - **배포 전에 할 일:**
