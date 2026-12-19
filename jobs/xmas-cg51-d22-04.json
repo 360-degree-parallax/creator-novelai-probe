@@ -1,0 +1,14 @@
+{
+ "id": "xmas-cg51-d22-04",
+ "purpose": "CG 51 장미한송이 (832x1216)",
+ "model": "nai-diffusion-4-5-full",
+ "steps": 28,
+ "scale": 4.7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "width": 832,
+ "height": 1216,
+ "seed": 278426009,
+ "prompt": "1.8::oekaki::, 1.2::flat color::, 0.7::desaturated::, \n\n3::oekaki::, 4::bold lineart::, 3::thick lineart, thick outlines, heavy ink lines::, 4::varied line weight::, \n\n2::manhwa::, 3::oekaki::, 2::crisp lineart::, pressure sensitive pen strokes, tapered lines, sharp contours, minimal shading\n\n, masterpiece, best quality, masterwork, 2::korean manhwa style::, 0.5::colored lineart::, detailed eyes, muted rich colors, 1930s fashion, vertical composition, tall frame, 1.2::detailed background::, scenery, soft lighting,\n\n1girl, solo, adult female, young woman, 1.2::slender body, modest proportions, narrow shoulders::, soft facial features, blue-grey eyes, red lips, 1.2::long brown hair, half updo, red rose hair ornament::, cream blouse, short cream jacket, 1.2::dark red long pleated skirt::,\n\nupper body, 1.3::from behind, back of head::, red rose hair ornament in focus, face not visible, indoors, jazz club, round tables, chairs on tables, bar counter, liquor bottles, crescent moon motif, single hanging lamp, dim, late night, 1935 Gyeongseong, 1930s fashion, winter,\n\n\n\n, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::year 2024, year 2025,-5::artist collaboration::,-5::unfinished::, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98, , very aesthetic, masterpiece, no text",
+ "negative": "worst quality, low quality, lowres, blurry, unfinished, amateur, bad anatomy, bad proportions, bad hands, extra fingers, missing fingers, fused fingers, extra limbs, extra hands, extra arms, malformed hands, distorted face, 2::photorealistic::, 2::realistic western face::, 2::3d render::, hyperrealistic, live action, chibi, child, underage, rough sketch, messy lineart, oversaturated, multiple characters, duplicate, 1boy, male, masculine body, broad shoulders, snow, 3::character reference sheet, standing sprite, passport photo::, 2::plain background, simple background, white background::, car, modern technology, modern architecture, skyscraper, modern clothing, zipper, neon colors, excessive bloom, plastic skin, text, letters, watermark, signature, logo, speech bubble, comic panels, collage, game interface, poster, ornate frame, 1.5::thin lineart, fine lines, sketchy lines::, 2::halftone, screentone, film grain, noise, dithering, chromatic aberration::"
+}
