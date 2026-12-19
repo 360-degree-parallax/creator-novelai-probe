@@ -1,8 +1,8 @@
-diff --git a/b/dex-novelai-one.mjs b/worker/dex-novelai-one.mjs
+diff --git b/dex-novelai-one.mjs b/dex-novelai-one.mjs
 new file mode 100644
 index 0000000..5b5fbd3
 --- /dev/null
-+++ b/worker/dex-novelai-one.mjs
++++ b/dex-novelai-one.mjs
 @@ -0,0 +1,181 @@
 +/* Persistent single-image path (design/persistent-one-image.md). REVIEW PATCH: not deployed.
 + * Provider code is reused unchanged from dex-xmas-one.mjs (subscriptionClient, activeSubscription, generationClient, SETTINGS);
@@ -185,11 +185,11 @@ index 0000000..5b5fbd3
 +    },
 +  };
 +}
-diff --git a/b/dex-novelai-one.test.mjs b/worker/dex-novelai-one.test.mjs
+diff --git b/dex-novelai-one.test.mjs b/dex-novelai-one.test.mjs
 new file mode 100644
 index 0000000..ccd1854
 --- /dev/null
-+++ b/worker/dex-novelai-one.test.mjs
++++ b/dex-novelai-one.test.mjs
 @@ -0,0 +1,340 @@
 +import test from 'node:test';
 +import assert from 'node:assert/strict';
@@ -531,10 +531,10 @@ index 0000000..ccd1854
 +  // old audiences/paths are not served by the new module and vice versa
 +  assert.notEqual(XMAS_ONE_PATH, ONE_PATH); assert.notEqual(JUNHEE_ONE_PATH, ONE_PATH);
 +});
-diff --git a/worker/worker.js b/worker/worker.js
+diff --git a/worker.js b/worker.js
 index 386050b..0025a44 100644
---- a/worker/worker.js
-+++ b/worker/worker.js
+--- a/worker.js
++++ b/worker.js
 @@ -137,6 +137,7 @@ function relay(r, h, keep) {
  
  import {ELIGIBILITY_PATH, ONE_PATH, routeDexJunhee} from './dex-junhee-one.mjs';

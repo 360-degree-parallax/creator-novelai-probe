@@ -1,4 +1,5 @@
-worker/* -text whitespace=cr-at-eol
+worker/* -text -whitespace
+worker.patch -text -whitespace
 SHA256SUMS -text
-BASELINE-README.md -text whitespace=cr-at-eol
-deployment-reference.json -text whitespace=cr-at-eol
+BASELINE-README.md -text -whitespace
+deployment-reference.json -text -whitespace
