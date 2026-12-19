@@ -1,0 +1,109 @@
+# DRAFT. Not installed: copy to .github/workflows/ only after the owner reviews and deploys the Worker side.
+name: NovelAI one image (owner only)
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: 'Readiness only, or exactly one image from jobs/<job>.json'
+        default: readiness
+        options: [readiness, generate]
+      job:
+        type: string
+        description: 'Job id = file name in jobs/ without .json (generate only)'
+        required: false
+      confirm:
+        type: string
+        description: 'Generate only: type the same job id again (one possible Anlas debit; no retry)'
+        required: false
+permissions: {}
+jobs:
+  one:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.actor_id == '158548908' && github.repository_id == '1501808761'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        if: inputs.operation == 'generate'
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Check readiness or request one reviewed image (never retry)
+        id: make
+        shell: bash
+        env:
+          MODE: ${{ inputs.operation }}
+          JOB: ${{ inputs.job }}
+          CONFIRMATION: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          base='https://parallax-api.66everlast99.workers.dev/_dex/novelai/one'
+          case "$MODE" in
+            readiness) target="$base/eligibility" ;;
+            generate)
+              [[ "$JOB" =~ ^[a-z0-9][a-z0-9-]{2,63}$ ]] || { echo 'Invalid job id. No request sent.'; exit 1; }
+              [[ "$CONFIRMATION" == "$JOB" ]] || { echo 'Confirmation must repeat the job id. No request sent.'; exit 1; }
+              jobfile="jobs/$JOB.json"
+              [[ -f "$jobfile" && ! -L "$jobfile" ]] || { echo 'Job file not found in checked-out main. No request sent.'; exit 1; }
+              [[ "$(wc -c < "$jobfile")" -le 8192 ]] || { echo 'Job file too large. No request sent.'; exit 1; }
+              jq -e --arg id "$JOB" '.id == $id' "$jobfile" > /dev/null || { echo 'Job file id does not match. No request sent.'; exit 1; }
+              payload_sha="$(sha256sum "$jobfile" | cut -d' ' -f1)"
+              target="$base" ;;
+            *) exit 1 ;;
+          esac
+          jwt="$(curl -fsS --max-time 10 --proto '=https' --config - <<CONFIG | jq -er '.value | strings | select(length > 0)'
+          url = "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=urn%3Aparallax%3Acreator-novelai%3Aone"
+          header = "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}"
+          CONFIG
+          )"
+          printf '::add-mask::%s\n' "$jwt"
+          raw="$(mktemp)"
+          trap 'rm -f "$raw"' EXIT
+          if [[ "$MODE" == readiness ]]; then
+            code="$(curl -sS --max-time 20 --proto '=https' --max-filesize 4096 --output "$raw" --write-out '%{http_code}' --config - <<CONFIG
+          url = "$target"
+          header = "Authorization: Bearer $jwt"
+          CONFIG
+            )"
+            [[ "$code" == 200 ]] || { printf 'Readiness failed: HTTP %s. No image requested.\n' "$code"; exit 1; }
+            jq -cer 'select(.ok==true and .mode=="read_only") | {plan, ledgerReady, strictZeroDebitReady, transportReady}' "$raw"
+            exit 0
+          fi
+          printf 'job=%s payload_sha256=%s\n' "$JOB" "$payload_sha"
+          # Exactly one POST. No retry: a timeout leaves the job slot consumed on the Worker side.
+          code="$(curl -sS --max-time 90 --proto '=https' --max-filesize 11193004 --output "$raw" --write-out '%{http_code}' --config - <<CONFIG
+          url = "$target"
+          header = "Authorization: Bearer $jwt"
+          header = "Content-Type: application/json"
+          header = "X-Payload-Sha256: $payload_sha"
+          data-binary = "@$jobfile"
+          CONFIG
+          )" || { echo 'Response uncertain. Do not repeat generation.'; exit 1; }
+          if [[ "$code" != 201 ]]; then
+            printf 'No image delivered (HTTP %s). Do not repeat generation.\n' "$code"
+            if [[ "$code" == 502 ]] && [[ "$(wc -c < "$raw")" -le 1024 ]]; then
+              jq -cer 'select(.code=="generation_unconfirmed_do_not_retry") |
+                {stage:(.stage|select(IN("upstream_fetch","upstream_status","upstream_empty","upstream_size","upstream_body","upstream_payload_type","ledger_finalize","worker_internal"))),
+                 upstreamStatus:(.upstreamStatus|select(.==null or (type=="number" and .>=100 and .<=599))),
+                 contentTypeFamily:(.contentTypeFamily|select(IN("zip","json","png","octet","html","text","multipart","event_stream","other","none"))),
+                 magicFamily:(.magicFamily|select(IN("zip","json","png","markup","boundary","other","none"))),
+                 bytesObserved:(.bytesObserved|select(.==null or (type=="number" and .>=0 and .<=11193005)))}' "$raw" || true
+            fi
+            exit 1
+          fi
+          width="$(jq -er '.width' "$jobfile")"
+          height="$(jq -er '.height' "$jobfile")"
+          python3 .github/scripts/verify-png.py "$raw" "$RUNNER_TEMP/NAI-image.png" "$width" "$height"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Private image (retained one day)
+        if: steps.make.outputs.ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: NAI-${{ inputs.job }}
+          path: ${{ runner.temp }}/NAI-image.png
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0

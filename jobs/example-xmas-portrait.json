@@ -1,0 +1,14 @@
+{
+  "id": "example-xmas-portrait",
+  "purpose": "EXAMPLE ONLY - format sample, not an approved prompt",
+  "model": "nai-diffusion-4-5-full",
+  "width": 832,
+  "height": 1216,
+  "steps": 28,
+  "scale": 5,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": null,
+  "prompt": "PLACEHOLDER: replace with the approved prompt (Danbooru tag order, artist tags at the bottom)",
+  "negative": "PLACEHOLDER: replace with the approved negative prompt"
+}
