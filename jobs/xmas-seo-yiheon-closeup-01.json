@@ -1,0 +1,14 @@
+{
+  "id": "xmas-seo-yiheon-closeup-01",
+  "purpose": "christmas-heist 서이헌 얼굴·어깨 클로즈업 초상 후보 (Frontia 캐릭터 대표 이미지용)",
+  "model": "nai-diffusion-4-5-full",
+  "width": 832,
+  "height": 1216,
+  "steps": 28,
+  "scale": 5,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 1450254725,
+  "prompt": "1boy, solo, adult male, portrait, close-up, face focus, head and shoulders, three-quarter view, looking to the side, closed mouth, composed expression, fair skin, slender angular face, long narrow upturned eyes, 1.2::silver beige hair, ash blond hair, swept-back wavy hair::, side part, loose side-swept forelock, 1.15::amber eyes, mole under eye::, navy double-breasted suit, vertically striped collared shirt, muted ochre necktie, 1935 Gyeongseong, 1930s menswear, plain ivory background, vintage Korean webtoon, hand-drawn ink illustration, cross-hatching, fine paper grain, muted colors, deep black shadows, matte finish, high contrast, noir illustration, detailed face, very aesthetic, 2::artist:bloodybeni::, 2::artist:mery (yangmalgage)::, 1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::, 1.2::artist:blackbox(blackbox9158),artist:sukja::, 0.8::artist:duckchuni,artist:dreaming_oor::, 0.5::artist:zeka_(skzk_cm),artist:suwabe::, 0.3::artist:zero_q_0q::, year 2024, year 2025, -5::artist collaboration::, -5::unfinished::, defined jawline, close mouth, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+  "negative": "hands, gloves, wristwatch, waist up, cowboy shot, full body, jet black hair, red hair, bright golden yellow hair, blue eyes, round eyes, cat ears, multiple moles, grin, visible teeth, fedora, glasses, modern clothes, blurry, bad anatomy, extra fingers, pixel art, 3d, photorealistic, glossy digital render, neon colors, text, signature, watermark, logo"
+}
