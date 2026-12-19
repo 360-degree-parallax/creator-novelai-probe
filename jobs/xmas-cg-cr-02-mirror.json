@@ -1,0 +1,14 @@
+{
+ "id": "xmas-cg-cr-02-mirror",
+ "purpose": "채령 루트 CG PT-19-CR 거울앞의채령(인물 블록을 본문에 합침, 640x1408)",
+ "model": "nai-diffusion-4-5-full",
+ "width": 640,
+ "height": 1408,
+ "steps": 28,
+ "scale": 4.7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1042570923,
+ "prompt": "1::oekaki::, 1.2::flat color::, 1::desaturated::,\n\n1::bold lineart::, 1.5::varied line weight::,\n\n2::manhwa::, 2::crisp lineart::, pressure sensitive pen strokes, tapered lines, sharp contours, minimal shading\n\n, masterpiece, best quality, masterwork, 2::korean manhwa style::, 1.5::delicate colored lineart, muted colors, soft colors, clean coloring::, 1930s, vertical composition, tall frame, detailed background, 1girl, solo,\n\ngirl, adult female, slender body, small breasts, narrow shoulders, brown long hair, half updo, red rose hair ornament, dark brown almond eyes, red lips, cream pintuck blouse, beige short jacket, deep rose pleated skirt,\n\nboutique, spinning in front of tall mirror, skirt flaring, bright laugh, mannequins, evening lamp light, 1935 Gyeongseong, art deco, winter,\n\n\n, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98, , very aesthetic, masterpiece, no text",
+ "negative": "worst quality, low quality, lowres, unfinished, amateur, bad anatomy, bad proportions, bad hands, extra fingers, missing fingers, fused fingers, extra limbs, malformed hands, distorted face, uneven eyes, cross-eyed, 2::photorealistic::, 2::3d render::, hyperrealistic, live action, chibi, child, underage, rough sketch, messy lineart, dull colors, oversaturated, male, masculine body, 2::plain background, simple background, white background, character sheet, stiff posing::, 2::grainy, film grain, noise, halftone, chromatic aberration::, car, modern vehicle, flat lighting, excessive bloom, neon colors, glossy 3d rendering, modern technology, modern architecture, modern clothing, zipper, nsfw, cleavage, blood, gore, text, watermark, signature, letters, logo, speech bubble, comic panels, collage, game interface"
+}
