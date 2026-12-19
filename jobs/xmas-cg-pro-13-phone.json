@@ -1,0 +1,14 @@
+{
+ "id": "xmas-cg-pro-13-phone",
+ "purpose": "CG(프롤로그 첫머리 도입) 끊긴전화 (832x1216)",
+ "model": "nai-diffusion-4-5-full",
+ "steps": 28,
+ "scale": 4.7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "width": 832,
+ "height": 1216,
+ "seed": 3750776312,
+ "prompt": "\n1.8::oekaki::, 1.2::flat color::, 0.7::desaturated::, \n\n3::oekaki::, 4::bold lineart::, 3::thick lineart, thick outlines, heavy ink lines::, 4::varied line weight::, \n\n2::manhwa::, 3::oekaki::, 2::crisp lineart::, pressure sensitive pen strokes, tapered lines, sharp contours, minimal shading\n\n, masterpiece, best quality, masterwork, 2::korean manhwa style::, 0.5::colored lineart::, muted rich colors, 1930s fashion, vertical composition, tall frame, 1.2::detailed background::, scenery, soft lighting,\n\nno humans, 1.5::still life, object focus, antique candlestick telephone, receiver off the hook, receiver hanging by cord, dangling receiver::,\n\n1.2::close-up::, dark wooden desk edge, study room, dim room, frosted window, blizzard outside window, cold blue morning light, ominous, 1935 Gyeongseong, 1930s, art deco, winter,\n\n\n\n, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::year 2024, year 2025,-5::artist collaboration::,-5::unfinished::, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98, , very aesthetic, masterpiece, no text",
+ "negative": "worst quality, low quality, lowres, blurry, unfinished, amateur, 2::photorealistic::, 2::3d render::, hyperrealistic, live action, rough sketch, messy lineart, oversaturated, 2::1boy, 1girl, people, person, human, crowd::, plain background, simple background, car, automobile, modern vehicle, modern technology, modern architecture, skyscraper, modern clothing, neon colors, excessive bloom, glossy 3d rendering, western cartoon, text, letters, signage text, watermark, signature, logo, speech bubble, comic panels, collage, game interface, poster, ornate frame, 1.5::thin lineart, fine lines, sketchy lines::, 2::halftone, screentone, film grain, noise, dithering, chromatic aberration::"
+}

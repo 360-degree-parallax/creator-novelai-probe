@@ -1,0 +1,14 @@
+{
+ "id": "xmas-cg-pro-14-shadows",
+ "purpose": "CG(프롤로그 첫머리 도입) 문간의네그림자 (832x1216)",
+ "model": "nai-diffusion-4-5-full",
+ "steps": 28,
+ "scale": 4.7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "width": 832,
+ "height": 1216,
+ "seed": 1343767848,
+ "prompt": "\n1.8::oekaki::, 1.2::flat color::, 0.7::desaturated::, \n\n3::oekaki::, 4::bold lineart::, 3::thick lineart, thick outlines, heavy ink lines::, 4::varied line weight::, \n\n2::manhwa::, 3::oekaki::, 2::crisp lineart::, pressure sensitive pen strokes, tapered lines, sharp contours, minimal shading\n\n, masterpiece, best quality, masterwork, 2::korean manhwa style::, 0.5::colored lineart::, muted rich colors, 1930s fashion, vertical composition, tall frame, 1.2::detailed background::, scenery, soft lighting,\n\n4boys, adult male, tall, 1.5::silhouette, backlighting, faceless, four men standing side by side in doorway::, long coats, suits, 1930s menswear,\n\n1.4::wide shot, from inside dark room, open double doors, bright hallway light behind them, long shadows stretching across floor toward viewer::, study room, bookshelves, dark patterned carpet, tense atmosphere, ominous, 1935 Gyeongseong, art deco,\n\n\n\n, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::year 2024, year 2025,-5::artist collaboration::,-5::unfinished::, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98, , very aesthetic, masterpiece, no text",
+ "negative": "worst quality, low quality, lowres, blurry, unfinished, amateur, 2::photorealistic::, 2::3d render::, hyperrealistic, live action, rough sketch, messy lineart, oversaturated, bad anatomy, bad proportions, extra limbs, fused bodies, 1.5::5boys, 6+boys, crowd::, 1girl, female, 2::detailed face, eyes, smile::, chibi, child, simple background, car, automobile, modern vehicle, modern technology, modern architecture, skyscraper, modern clothing, neon colors, excessive bloom, glossy 3d rendering, western cartoon, text, letters, signage text, watermark, signature, logo, speech bubble, comic panels, collage, game interface, poster, ornate frame, 1.5::thin lineart, fine lines, sketchy lines::, 2::halftone, screentone, film grain, noise, dithering, chromatic aberration::"
+}
