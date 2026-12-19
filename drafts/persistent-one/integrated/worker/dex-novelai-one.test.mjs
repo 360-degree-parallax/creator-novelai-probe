@@ -76,7 +76,7 @@ test('schema: every violation is a 400 with no ledger slot, subscription call or
     unknown_key: j => ({ ...j, image: 'AAAA' }), unknown_ref: j => ({ ...j, reference_image: 'x' }), n_samples: j => ({ ...j, n_samples: 4 }),
     strength: j => ({ ...j, strength: 0.5 }), missing_key: j => { const { negative, ...r } = j; return r; }, id: j => ({ ...j, id: 'Bad_ID' }),
     model_other: j => ({ ...j, model: 'nai-diffusion-4-5-curated' }), model_v3: j => ({ ...j, model: 'nai-diffusion-3' }),
-    size: j => ({ ...j, width: 1024, height: 1536 }), size_str: j => ({ ...j, width: '832' }),
+    size: j => ({ ...j, width: 1024, height: 1536 }), size_flip: j => ({ ...j, width: 1408, height: 640 }), size_str: j => ({ ...j, width: '832' }),
     steps: j => ({ ...j, steps: MAX_STEPS + 1 }), steps0: j => ({ ...j, steps: 0 }),
     scale_hi: j => ({ ...j, scale: 10.5 }), scale_neg: j => ({ ...j, scale: -1 }), scale: j => ({ ...j, scale: 'high' }),
     sampler: j => ({ ...j, sampler: 'ddim_v3' }), noise: j => ({ ...j, noise_schedule: 'weird' }), seed: j => ({ ...j, seed: -1 }),
@@ -88,7 +88,7 @@ test('schema: every violation is a 400 with no ledger slot, subscription call or
     assert.equal(r.status, 400, name);
     assert.equal(f.counts.reserve + f.counts.provider + f.counts.sub, 0, name);
   }
-  for (const [w, h] of [[832, 1216], [1216, 832], [1024, 1024]]) assert.equal(validateJob({ ...goodJob(), width: w, height: h, scale: 0 }).ok, true);
+  for (const [w, h] of [[832, 1216], [1216, 832], [1024, 1024], [640, 1408]]) assert.equal(validateJob({ ...goodJob(), width: w, height: h, scale: 0 }).ok, true);
   assert.equal(validateJob({ ...goodJob(), scale: 10 }).ok, true);
   assert.equal(validateJob([]).ok, false);
   const f = fixture();

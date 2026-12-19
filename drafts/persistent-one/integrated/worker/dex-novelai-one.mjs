@@ -11,7 +11,7 @@ export const MAX_JOB_BYTES = 8192;
 
 // Zero-Anlas conditions enforced server side (design section 3). v1: one model only. Edit only through a reviewed change.
 export const MODELS = Object.freeze(['nai-diffusion-4-5-full']);
-export const SIZES = Object.freeze(['832x1216', '1216x832', '1024x1024']);
+export const SIZES = Object.freeze(['832x1216', '1216x832', '1024x1024', '640x1408']); // 640x1408: CG 세로 규격(사용자 승인 2026-12-19). 901,120px로 1024x1024 이하
 export const SAMPLERS = Object.freeze(['k_euler', 'k_euler_ancestral', 'k_dpmpp_2s_ancestral', 'k_dpmpp_2m', 'k_dpmpp_sde']);
 export const NOISE_SCHEDULES = Object.freeze(['native', 'karras', 'exponential', 'polyexponential']);
 export const MAX_STEPS = 28;
