@@ -1,0 +1,563 @@
+diff --git a/b/dex-novelai-one.mjs b/worker/dex-novelai-one.mjs
+new file mode 100644
+index 0000000..5b5fbd3
+--- /dev/null
++++ b/worker/dex-novelai-one.mjs
+@@ -0,0 +1,181 @@
++/* Persistent single-image path (design/persistent-one-image.md). REVIEW PATCH: not deployed.
++ * Provider code is reused unchanged from dex-xmas-one.mjs (subscriptionClient, activeSubscription, generationClient, SETTINGS);
++ * this module only adds the job validation, the dedicated D1 ledger and the two routes. */
++import { SETTINGS, activeSubscription, generationClient, subscriptionClient } from './dex-xmas-one.mjs';
++
++export const AUDIENCE = 'urn:parallax:creator-novelai:one';
++export const ELIGIBILITY_PATH = '/_dex/novelai/one/eligibility';
++export const ONE_PATH = '/_dex/novelai/one';
++export const WORKFLOW_REF = '360-degree-parallax/creator-novelai-probe/.github/workflows/novelai-one.yml@refs/heads/main';
++export const MAX_JOB_BYTES = 8192;
++
++// Zero-Anlas conditions enforced server side (design section 3). v1: one model only. Edit only through a reviewed change.
++export const MODELS = Object.freeze(['nai-diffusion-4-5-full']);
++export const SIZES = Object.freeze(['832x1216', '1216x832', '1024x1024']);
++export const SAMPLERS = Object.freeze(['k_euler', 'k_euler_ancestral', 'k_dpmpp_2s_ancestral', 'k_dpmpp_2m', 'k_dpmpp_sde']);
++export const NOISE_SCHEDULES = Object.freeze(['native', 'karras', 'exponential', 'polyexponential']);
++export const MAX_STEPS = 28;
++export const MAX_TEXT = 2000;
++const REQUIRED = ['id', 'model', 'width', 'height', 'steps', 'scale', 'sampler', 'noise_schedule', 'seed', 'prompt', 'negative'];
++const OPTIONAL = ['purpose'];
++
++const json = (status, data) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
++const bad = (status, code) => json(status, { ok: false, code });
++const num = x => typeof x === 'string' && /^[1-9][0-9]*$/.test(x);
++const hex = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
++
++export const configured = c => !!c && num(c.repositoryId) && num(c.ownerActorId) && c.workflowRef === WORKFLOW_REF;
++
++// No workflow SHA pin and no time window on purpose: main branch protection + the per-image chat approval replace them.
++export function allowed(c, p) {
++  return p?.iss === 'https://token.actions.githubusercontent.com' && p.aud === AUDIENCE
++    && p.repository_visibility === 'private' && p.repository_id === c.repositoryId
++    && p.actor_id === c.ownerActorId && p.workflow_ref === c.workflowRef
++    && p.ref === 'refs/heads/main' && p.event_name === 'workflow_dispatch' && p.run_attempt === '1' && num(p.run_id);
++}
++
++const textOk = s => typeof s === 'string' && s.length >= 1 && s.length <= MAX_TEXT && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(s);
++
++/** Returns {ok:true, job} or {ok:false, reason}. Reasons are short codes, never echo user content. */
++export function validateJob(job) {
++  if (!job || typeof job !== 'object' || Array.isArray(job)) return { ok: false, reason: 'not_object' };
++  const keys = Object.keys(job);
++  if (keys.some(k => !REQUIRED.includes(k) && !OPTIONAL.includes(k))) return { ok: false, reason: 'unknown_key' };
++  if (REQUIRED.some(k => !(k in job))) return { ok: false, reason: 'missing_key' };
++  if (typeof job.id !== 'string' || !/^[a-z0-9][a-z0-9-]{2,63}$/.test(job.id)) return { ok: false, reason: 'id' };
++  if ('purpose' in job && !(typeof job.purpose === 'string' && job.purpose.length <= 200)) return { ok: false, reason: 'purpose' };
++  if (!MODELS.includes(job.model)) return { ok: false, reason: 'model' };
++  if (!Number.isInteger(job.width) || !Number.isInteger(job.height) || !SIZES.includes(`${job.width}x${job.height}`)) return { ok: false, reason: 'size' };
++  if (!Number.isInteger(job.steps) || job.steps < 1 || job.steps > MAX_STEPS) return { ok: false, reason: 'steps' };
++  if (typeof job.scale !== 'number' || !Number.isFinite(job.scale) || job.scale < 0 || job.scale > 10) return { ok: false, reason: 'scale' };
++  if (!SAMPLERS.includes(job.sampler)) return { ok: false, reason: 'sampler' };
++  if (!NOISE_SCHEDULES.includes(job.noise_schedule)) return { ok: false, reason: 'noise_schedule' };
++  if (job.seed !== null && !(Number.isInteger(job.seed) && job.seed >= 0 && job.seed <= 4_294_967_295)) return { ok: false, reason: 'seed' };
++  if (!textOk(job.prompt) || !textOk(job.negative)) return { ok: false, reason: 'text' };
++  return { ok: true, job };
++}
++
++const randomSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
++
++/** Same wire shape as candidateWire in dex-xmas-one.mjs (SETTINGS + v4_prompt/v4_negative_prompt + qualityToggle:false + seed).
++ *  n_samples is fixed to 1 by SETTINGS; no image/reference/mask fields exist. A null seed becomes a concrete random seed. */
++export function buildWire(job, seed = job.seed ?? randomSeed()) {
++  const { prompt, negative } = job;
++  return { input: prompt, model: job.model, action: 'generate', parameters: { ...SETTINGS,
++    steps: job.steps, width: job.width, height: job.height, scale: job.scale, sampler: job.sampler, noise_schedule: job.noise_schedule,
++    seed, negative_prompt: negative,
++    v4_prompt: { caption: { base_caption: prompt, char_captions: [] }, use_coords: false, use_order: true },
++    v4_negative_prompt: { caption: { base_caption: negative, char_captions: [] }, legacy_uc: false } } };
++}
++
++async function boundedBytes(req, limit) {
++  const declared = req.headers.get('content-length');
++  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > limit)) return null;
++  if (!req.body || !/^application\/json(?:\s*;.*)?$/i.test(req.headers.get('content-type') ?? '')) return null;
++  const reader = req.body.getReader(); const parts = []; let n = 0;
++  try {
++    for (;;) {
++      const { done, value } = await reader.read();
++      if (done) break;
++      n += value.byteLength;
++      if (n > limit) { await reader.cancel(); return null; }
++      parts.push(value);
++    }
++  } catch { return null; } finally { reader.releaseLock(); }
++  const out = new Uint8Array(n); let o = 0;
++  for (const p of parts) { out.set(p, o); o += p.byteLength; }
++  return out;
++}
++
++// Fixed category fields only (same set generationClient's GenerationFailure carries); never raw errors, headers, prompts or payload.
++const STAGES = ['upstream_fetch', 'upstream_status', 'upstream_empty', 'upstream_size', 'upstream_body', 'upstream_payload_type', 'worker_internal'];
++function failureFields(e) {
++  const stage = STAGES.includes(e?.stage) ? e.stage : 'worker_internal';
++  return { stage, upstreamStatus: Number.isInteger(e?.status) ? e.status : null, contentTypeFamily: typeof e?.type === 'string' ? e.type : 'none',
++    magicFamily: typeof e?.magic === 'string' ? e.magic : 'none', bytesObserved: Number.isInteger(e?.bytesObserved) ? e.bytesObserved : null };
++}
++const unconfirmed = e => { const f = failureFields(e); console.warn(JSON.stringify(f)); return json(502, { ok: false, code: 'generation_unconfirmed_do_not_retry', ...f }); };
++
++/**
++ * verifySigned(req, audience) -> claims object (must throw on any verification failure)
++ * getSubscription() -> {active,tier,expiresAt,isGracePeriod} (subscriptionClient); attemptProvider(wire) -> {bytes,contentType,status,type,magic} (generationClient)
++ * ledger: {reserve(jobId, sha, runId, now) -> boolean, finish(jobId, state)}
++ */
++export function createOne({ config, verifySigned, getSubscription, attemptProvider, ledger, clock = Date.now }) {
++  return async req => {
++    const url = new URL(req.url);
++    const preflight = url.pathname === ELIGIBILITY_PATH;
++    if (!preflight && url.pathname !== ONE_PATH) return bad(404, 'not_found');
++    if (req.method !== (preflight ? 'GET' : 'POST')) return bad(405, 'method');
++    if (url.search || req.headers.has('origin') || req.headers.has('sec-fetch-site')) return bad(403, 'browser_or_query');
++    if (!configured(config)) return bad(503, 'not_configured');
++    let claims;
++    try { claims = await verifySigned(req, AUDIENCE); } catch { return bad(401, 'auth'); }
++    if (!allowed(config, claims)) return bad(403, 'workflow_not_allowed');
++    if (preflight) {
++      let active = false;
++      try { active = activeSubscription(await getSubscription(), clock()); } catch { /* unverified => false */ }
++      return json(200, { ok: true, mode: 'read_only', ledgerReady: !!ledger, transportReady: !!attemptProvider,
++        activeSubscription: active, strictZeroDebitReady: false });
++    }
++    const raw = await boundedBytes(req, MAX_JOB_BYTES);
++    if (!raw) return bad(400, 'invalid_job');
++    const sha = await hex(raw);
++    if (req.headers.get('x-payload-sha256') !== sha) return bad(400, 'payload_sha_mismatch');
++    let parsed;
++    try { parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw)); } catch { return bad(400, 'invalid_job'); }
++    const v = validateJob(parsed);
++    if (!v.ok) return json(400, { ok: false, code: 'invalid_job', reason: v.reason });
++    const job = v.job;
++    if (!ledger || !attemptProvider) return bad(503, 'not_ready');
++    // Subscription must be verified active BEFORE the slot is claimed or any generate call is made.
++    let active = false;
++    try { active = activeSubscription(await getSubscription(), clock()); } catch { /* unverified => false */ }
++    if (!active) return bad(412, 'active_subscription_unverified');
++    // The slot is claimed BEFORE any upstream call and is never released: timeout, restart or repeat dispatch cannot cause a second attempt.
++    let claimed;
++    try { claimed = await ledger.reserve(job.id, sha, claims.run_id, clock()); } catch { return bad(503, 'ledger_unavailable_do_not_retry'); }
++    if (!claimed) return bad(409, 'already_claimed_do_not_retry');
++    let result;
++    try {
++      result = await attemptProvider(buildWire(job));
++      if (result?.magic !== 'png' && result?.magic !== 'zip') { const e = new Error('type'); e.stage = 'upstream_payload_type'; Object.assign(e, { status: result?.status, type: result?.type, magic: result?.magic, bytesObserved: result?.bytes?.byteLength }); throw e; }
++    } catch (e) {
++      try { await ledger.finish(job.id, 'unconfirmed'); } catch { /* slot stays 'claimed': still consumed */ }
++      return unconfirmed(e);
++    }
++    // A valid, possibly paid image is never dropped. If the ledger cannot be finalized the row stays 'claimed' (still consumed) and the image is returned.
++    let finalized = true;
++    try { await ledger.finish(job.id, 'complete'); } catch { finalized = false; console.warn(JSON.stringify({ stage: 'ledger_finalize', ledgerState: 'claimed' })); }
++    const headers = { 'Content-Type': result.contentType, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Payload-Sha256': sha };
++    if (!finalized) headers['X-Ledger-State'] = 'claimed';
++    return new Response(result.bytes, { status: 201, headers });
++  };
++}
++
++// Env: DEX_NAI_ONE_REPOSITORY_ID, DEX_NAI_ONE_OWNER_ACTOR_ID, DEX_NAI_ONE_WORKFLOW_REF (plain vars), D1 binding DEX_NAI_ONE_LEDGER, secret NOVELAI_TOKEN (existing).
++export function routeDexNovelaiOne(request, env, verifySigned, fetcher = fetch) {
++  const hasToken = typeof env.NOVELAI_TOKEN === 'string' && !!env.NOVELAI_TOKEN;
++  return createOne({
++    config: { repositoryId: env.DEX_NAI_ONE_REPOSITORY_ID, ownerActorId: env.DEX_NAI_ONE_OWNER_ACTOR_ID, workflowRef: env.DEX_NAI_ONE_WORKFLOW_REF },
++    verifySigned,
++    getSubscription: subscriptionClient(env.NOVELAI_TOKEN, fetcher),
++    attemptProvider: hasToken ? generationClient(env.NOVELAI_TOKEN, fetcher) : undefined,
++    ledger: env.DEX_NAI_ONE_LEDGER ? d1Ledger(env.DEX_NAI_ONE_LEDGER) : undefined,
++  })(request);
++}
++
++export function d1Ledger(db) {
++  return {
++    async reserve(jobId, sha, runId, now) {
++      const r = await db.prepare("INSERT INTO creator_nai_one_job (job_id,payload_sha256,run_id,claimed_ms,state) VALUES(?,?,?,?,'claimed') ON CONFLICT DO NOTHING")
++        .bind(jobId, sha, runId, now).run();
++      return r?.success === true && r?.meta?.changes === 1;
++    },
++    async finish(jobId, state) {
++      if (state !== 'complete' && state !== 'unconfirmed') throw Error('bad_state');
++      const r = await db.prepare("UPDATE creator_nai_one_job SET state=? WHERE job_id=? AND state='claimed'").bind(state, jobId).run();
++      if (r?.success !== true || r?.meta?.changes !== 1) throw Error('ledger_update_failed');
++    },
++  };
++}
+diff --git a/b/dex-novelai-one.test.mjs b/worker/dex-novelai-one.test.mjs
+new file mode 100644
+index 0000000..ccd1854
+--- /dev/null
++++ b/worker/dex-novelai-one.test.mjs
+@@ -0,0 +1,340 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import worker from './worker.js';
++import { createOne, validateJob, buildWire, d1Ledger, routeDexNovelaiOne, AUDIENCE, ONE_PATH, ELIGIBILITY_PATH, MAX_STEPS, WORKFLOW_REF } from './dex-novelai-one.mjs';
++import { candidateWire, PORTRAIT_IDS, generationClient, SETTINGS, GENERATE_URL, SUBSCRIPTION_URL, routeDexXmas, XMAS_ONE_PATH, XMAS_ELIGIBILITY_PATH } from './dex-xmas-one.mjs';
++import { routeDexJunhee, ONE_PATH as JUNHEE_ONE_PATH, ELIGIBILITY_PATH as JUNHEE_ELIGIBILITY_PATH } from './dex-junhee-one.mjs';
++
++const config = { repositoryId: '1234', ownerActorId: '4321', workflowRef: WORKFLOW_REF };
++const claims = { iss: 'https://token.actions.githubusercontent.com', aud: AUDIENCE, repository_id: '1234', repository_visibility: 'private',
++  actor_id: '4321', workflow_ref: WORKFLOW_REF, workflow_sha: 'f'.repeat(40), ref: 'refs/heads/main', event_name: 'workflow_dispatch', run_attempt: '1', run_id: '77' };
++const goodJob = () => ({ id: 'example-job-01', purpose: 'unit test', model: 'nai-diffusion-4-5-full', width: 832, height: 1216, steps: 28,
++  scale: 5, sampler: 'k_euler_ancestral', noise_schedule: 'karras', seed: null, prompt: 'placeholder prompt', negative: 'placeholder negative' });
++const PNG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
++const okProvider = { bytes: PNG, contentType: 'image/png', status: 200, type: 'zip', magic: 'png' };
++const ZIP = new Uint8Array([80, 75, 3, 4, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
++const activeSub = () => ({ active: true, isGracePeriod: false, tier: 3, expiresAt: Date.now() + 30 * 86400_000 });
++const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
++
++async function post(job, { headers = {}, rawBody } = {}) {
++  const body = rawBody ?? JSON.stringify(job);
++  return new Request('https://w.example' + ONE_PATH, { method: 'POST', body,
++    headers: { 'content-type': 'application/json', 'x-payload-sha256': await sha(body), ...headers } });
++}
++function fixture(over = {}) {
++  const rows = new Map(); const counts = { provider: 0, reserve: 0, sub: 0 }; const wires = [];
++  const ledger = {
++    reserve: async (id, s, run) => { if (rows.has(id)) return false; counts.reserve++; rows.set(id, { s, run, state: 'claimed' }); return true; },
++    finish: async (id, state) => { rows.get(id).state = state; },
++  };
++  const handler = createOne({ config, verifySigned: async () => claims, ledger, clock: () => Date.now(),
++    getSubscription: async () => { counts.sub++; return activeSub(); },
++    attemptProvider: async w => { counts.provider++; wires.push(w); return okProvider; }, ...over });
++  return { handler, rows, counts, wires };
++}
++
++test('auth: bad token, wrong claims, browser headers and query are rejected before any ledger or provider use', async () => {
++  const f = fixture({ verifySigned: async () => { throw Error('x'); } });
++  assert.equal((await f.handler(await post(goodJob()))).status, 401);
++  for (const patch of [{ actor_id: '9' }, { repository_id: '9' }, { repository_visibility: 'public' }, { run_attempt: '2' },
++    { event_name: 'push' }, { ref: 'refs/heads/x' }, { aud: 'other' }, { workflow_ref: WORKFLOW_REF.replace('one.yml', 'junhee.yml') },
++    { workflow_ref: WORKFLOW_REF.replace('refs/heads/main', 'refs/heads/dev') }, { run_id: 'abc' }]) {
++    const g = fixture({ verifySigned: async () => ({ ...claims, ...patch }) });
++    assert.equal((await g.handler(await post(goodJob()))).status, 403, JSON.stringify(patch));
++    assert.equal(g.counts.reserve + g.counts.provider + g.counts.sub, 0);
++  }
++  const g = fixture();
++  assert.equal((await g.handler(await post(goodJob(), { headers: { origin: 'https://evil.example' } }))).status, 403);
++  assert.equal((await g.handler(new Request('https://w.example' + ONE_PATH + '?x=1', { method: 'POST' }))).status, 403);
++  assert.equal((await g.handler(new Request('https://w.example/other'))).status, 404);
++  assert.equal((await g.handler(new Request('https://w.example' + ONE_PATH))).status, 405);
++  assert.equal(g.counts.reserve, 0);
++});
++
++test('workflow SHA is not pinned, no time window: any workflow_sha is accepted', async () => {
++  const f = fixture({ verifySigned: async () => ({ ...claims, workflow_sha: 'a'.repeat(40) }) });
++  assert.equal((await f.handler(await post(goodJob()))).status, 201);
++});
++
++test('the verifier receives the fixed audience', async () => {
++  let seen;
++  const f = fixture({ verifySigned: async (req, aud) => { seen = aud; return claims; } });
++  await f.handler(await post(goodJob()));
++  assert.equal(seen, 'urn:parallax:creator-novelai:one');
++});
++
++test('unconfigured (missing var or wrong workflow ref) returns 503 without touching anything', async () => {
++  for (const c of [{ ...config, ownerActorId: undefined }, { ...config, workflowRef: WORKFLOW_REF.replace('probe', 'other') }]) {
++    const f = fixture({ config: c });
++    assert.equal((await f.handler(await post(goodJob()))).status, 503);
++    assert.equal(f.counts.sub + f.counts.provider, 0);
++  }
++});
++
++test('schema: every violation is a 400 with no ledger slot, subscription call or provider call', async () => {
++  const cases = {
++    unknown_key: j => ({ ...j, image: 'AAAA' }), unknown_ref: j => ({ ...j, reference_image: 'x' }), n_samples: j => ({ ...j, n_samples: 4 }),
++    strength: j => ({ ...j, strength: 0.5 }), missing_key: j => { const { negative, ...r } = j; return r; }, id: j => ({ ...j, id: 'Bad_ID' }),
++    model_other: j => ({ ...j, model: 'nai-diffusion-4-5-curated' }), model_v3: j => ({ ...j, model: 'nai-diffusion-3' }),
++    size: j => ({ ...j, width: 1024, height: 1536 }), size_str: j => ({ ...j, width: '832' }),
++    steps: j => ({ ...j, steps: MAX_STEPS + 1 }), steps0: j => ({ ...j, steps: 0 }),
++    scale_hi: j => ({ ...j, scale: 10.5 }), scale_neg: j => ({ ...j, scale: -1 }), scale: j => ({ ...j, scale: 'high' }),
++    sampler: j => ({ ...j, sampler: 'ddim_v3' }), noise: j => ({ ...j, noise_schedule: 'weird' }), seed: j => ({ ...j, seed: -1 }),
++    text_long: j => ({ ...j, prompt: 'x'.repeat(2001) }), text_empty: j => ({ ...j, negative: '' }), text_type: j => ({ ...j, prompt: ['a'] }),
++  };
++  for (const [name, mut] of Object.entries(cases)) {
++    const f = fixture();
++    const r = await f.handler(await post(mut(goodJob())));
++    assert.equal(r.status, 400, name);
++    assert.equal(f.counts.reserve + f.counts.provider + f.counts.sub, 0, name);
++  }
++  for (const [w, h] of [[832, 1216], [1216, 832], [1024, 1024]]) assert.equal(validateJob({ ...goodJob(), width: w, height: h, scale: 0 }).ok, true);
++  assert.equal(validateJob({ ...goodJob(), scale: 10 }).ok, true);
++  assert.equal(validateJob([]).ok, false);
++  const f = fixture();
++  assert.equal((await f.handler(await post(null, { rawBody: '{not json' }))).status, 400);
++  assert.equal((await f.handler(await post(null, { rawBody: JSON.stringify({ ...goodJob(), prompt: 'x'.repeat(9000) }) }))).status, 400);
++  assert.equal((await f.handler(await post(goodJob(), { headers: { 'x-payload-sha256': '0'.repeat(64) } }))).status, 400);
++  assert.equal(f.counts.reserve + f.counts.provider, 0);
++});
++
++test('happy path: subscription checked, one provider call, ledger records sha and run, image returned with sha header', async () => {
++  const f = fixture();
++  const body = JSON.stringify(goodJob());
++  const r = await f.handler(await post(null, { rawBody: body }));
++  assert.equal(r.status, 201);
++  assert.equal(r.headers.get('content-type'), 'image/png');
++  assert.deepEqual(new Uint8Array(await r.arrayBuffer()), PNG);
++  assert.equal(r.headers.get('x-payload-sha256'), await sha(body));
++  assert.equal(r.headers.get('x-ledger-state'), null);
++  assert.deepEqual([f.counts.sub, f.counts.reserve, f.counts.provider], [1, 1, 1]);
++  assert.deepEqual(f.rows.get('example-job-01'), { s: await sha(body), run: '77', state: 'complete' });
++  const p = f.wires[0].parameters;
++  assert.equal(p.n_samples, 1);
++  assert.equal(p.qualityToggle, false);
++  assert.ok(Number.isInteger(p.seed) && p.seed >= 0 && p.seed <= 4294967295, 'null seed becomes a concrete seed');
++  assert.ok(!('image' in p) && !('reference_image' in p) && !('mask' in p));
++});
++
++test('wire format equals the baseline candidateWire shape for the same inputs', () => {
++  const manifest = Object.fromEntries(PORTRAIT_IDS.map(id => [id, { prompt: 'p'.repeat(40), negative: 'n'.repeat(20) }]));
++  const seed = 429155418; // baseline seed for kwon-jaeha
++  const mine = buildWire({ ...goodJob(), prompt: 'p'.repeat(40), negative: 'n'.repeat(20), seed });
++  assert.deepEqual(mine, candidateWire('kwon-jaeha', manifest));
++  assert.deepEqual(Object.keys(mine.parameters).sort(), Object.keys(candidateWire('kwon-jaeha', manifest).parameters).sort());
++  assert.equal(mine.parameters.v4_prompt.caption.base_caption, 'p'.repeat(40));
++  assert.equal(mine.parameters.v4_negative_prompt.legacy_uc, false);
++  for (const k of ['params_version', 'cfg_rescale', 'prefer_brownian']) assert.equal(mine.parameters[k], SETTINGS[k]);
++});
++
++test('subscription inactive or unverifiable => 412, no ledger claim and NO generate POST', async () => {
++  for (const sub of [async () => ({ ...activeSub(), active: false }), async () => ({ ...activeSub(), isGracePeriod: true }),
++    async () => ({ ...activeSub(), tier: 0 }), async () => ({ ...activeSub(), expiresAt: Date.now() + 1000 }), async () => { throw Error('net'); }]) {
++    const f = fixture({ getSubscription: sub });
++    const r = await f.handler(await post(goodJob()));
++    assert.equal(r.status, 412);
++    assert.equal((await r.json()).code, 'active_subscription_unverified');
++    assert.equal(f.counts.reserve + f.counts.provider, 0);
++  }
++});
++
++test('duplicate job id is 409 and makes no second provider call; missing ledger or token is 503', async () => {
++  const f = fixture();
++  assert.equal((await f.handler(await post(goodJob()))).status, 201);
++  assert.equal((await f.handler(await post(goodJob()))).status, 409);
++  assert.equal(f.counts.provider, 1);
++  assert.equal((await fixture({ ledger: undefined }).handler(await post(goodJob()))).status, 503);
++  const noTok = fixture({ attemptProvider: undefined });
++  assert.equal((await noTok.handler(await post(goodJob()))).status, 503);
++  assert.equal(noTok.counts.reserve, 0);
++});
++
++test('ambiguous provider result => sanitized 502 and the slot stays consumed', async () => {
++  const fail = (stage, extra = {}) => async () => { throw Object.assign(new Error('secret-detail'), { stage, status: 500, type: 'html', magic: 'markup', bytesObserved: 5, ...extra }); };
++  for (const [name, attemptProvider, stage] of [
++    ['stage', fail('upstream_status'), 'upstream_status'],
++    ['plain throw', async () => { throw Error('timeout secret-detail'); }, 'worker_internal'],
++    ['json 200', async () => ({ ...okProvider, magic: 'json', contentType: 'application/json' }), 'upstream_payload_type'],
++  ]) {
++    const f = fixture({ attemptProvider });
++    const r = await f.handler(await post(goodJob()));
++    assert.equal(r.status, 502, name);
++    const body = await r.json();
++    assert.equal(body.code, 'generation_unconfirmed_do_not_retry');
++    assert.equal(body.stage, stage);
++    assert.ok(!JSON.stringify(body).includes('secret'));
++    assert.equal(f.rows.get('example-job-01').state, 'unconfirmed');
++    assert.equal((await f.handler(await post(goodJob()))).status, 409);
++  }
++});
++
++test('ledger: reserve failure never reaches the provider; finalize failure still RETURNS the image and leaves the row claimed', async () => {
++  const f = fixture({ ledger: { reserve: async () => { throw Error('d1'); }, finish: async () => {} } });
++  assert.equal((await f.handler(await post(goodJob()))).status, 503);
++  assert.equal(f.counts.provider, 0);
++  const rows = new Map(); let provider = 0;
++  const g = fixture({ attemptProvider: async () => { provider++; return okProvider; },
++    ledger: { reserve: async id => { rows.set(id, 'claimed'); return true; }, finish: async () => { throw Error('d1'); } } });
++  const r = await g.handler(await post(goodJob()));
++  assert.equal(r.status, 201);
++  assert.equal(r.headers.get('x-ledger-state'), 'claimed');
++  assert.deepEqual(new Uint8Array(await r.arrayBuffer()), PNG);
++  assert.equal(rows.get('example-job-01'), 'claimed');
++  assert.equal(provider, 1);
++});
++
++test('eligibility: read-only, sanitized booleans only, no ledger write and no generate call', async () => {
++  const f = fixture();
++  const r = await f.handler(new Request('https://w.example' + ELIGIBILITY_PATH));
++  assert.equal(r.status, 200);
++  assert.deepEqual(await r.json(), { ok: true, mode: 'read_only', ledgerReady: true, transportReady: true, activeSubscription: true, strictZeroDebitReady: false });
++  assert.equal(f.counts.reserve + f.counts.provider, 0);
++  const off = fixture({ getSubscription: async () => { throw Error('x'); }, ledger: undefined, attemptProvider: undefined });
++  assert.deepEqual(await (await off.handler(new Request('https://w.example' + ELIGIBILITY_PATH))).json(),
++    { ok: true, mode: 'read_only', ledgerReady: false, transportReady: false, activeSubscription: false, strictZeroDebitReady: false });
++  const bad = fixture({ verifySigned: async () => ({ ...claims, actor_id: '1' }) });
++  assert.equal((await bad.handler(new Request('https://w.example' + ELIGIBILITY_PATH))).status, 403);
++});
++
++test('d1Ledger: insert-or-nothing reserve and single-shot finish', async () => {
++  const calls = [];
++  const db = { prepare: sql => ({ bind: (...a) => ({ run: async () => { calls.push([sql, a]); return { success: true, meta: { changes: calls.length === 2 ? 0 : 1 } }; } }) }) };
++  const l = d1Ledger(db);
++  assert.equal(await l.reserve('job-aaa', 'h', '1', 5), true);
++  assert.equal(await l.reserve('job-aaa', 'h', '1', 5), false);
++  assert.match(calls[0][0], /ON CONFLICT DO NOTHING/);
++  await assert.rejects(l.finish('job-aaa', 'claimed'), /bad_state/);
++});
++
++/* ---- real provider code (generationClient / subscriptionClient from dex-xmas-one.mjs) with a mock fetch, no network ---- */
++function mockFetcher({ sub = activeSub(), gen = () => new Response(ZIP, { status: 200, headers: { 'content-type': 'application/zip' } }) } = {}) {
++  const calls = [];
++  const fetcher = async (url, init) => {
++    calls.push({ url: String(url), init });
++    if (String(url) === SUBSCRIPTION_URL) return Response.json(sub, { status: 200 });
++    if (String(url) === GENERATE_URL) return gen();
++    throw Error('unexpected url ' + url);
++  };
++  return { fetcher, calls };
++}
++const env = (over = {}) => ({ DEX_NAI_ONE_REPOSITORY_ID: '1234', DEX_NAI_ONE_OWNER_ACTOR_ID: '4321', DEX_NAI_ONE_WORKFLOW_REF: WORKFLOW_REF,
++  NOVELAI_TOKEN: 'test-token-not-real', DEX_NAI_ONE_LEDGER: fakeD1().db, ...over });
++function fakeD1() {
++  const rows = new Map();
++  const db = { prepare: sql => ({ bind: (...a) => ({ run: async () => {
++    if (/^INSERT/.test(sql)) { if (rows.has(a[0])) return { success: true, meta: { changes: 0 } }; rows.set(a[0], { state: 'claimed', sha: a[1], run: a[2] }); return { success: true, meta: { changes: 1 } }; }
++    const r = rows.get(a[1]); if (r?.state !== 'claimed') return { success: true, meta: { changes: 0 } }; r.state = a[0]; return { success: true, meta: { changes: 1 } };
++  } }) }) };
++  return { db, rows };
++}
++
++test('real clients with mock fetch: one subscription GET then exactly one generate POST with the baseline wire; token only in Authorization', async () => {
++  const m = mockFetcher();
++  const e = env();
++  const r = await routeDexNovelaiOne(await post(goodJob()), e, async () => claims, m.fetcher);
++  assert.equal(r.status, 201);
++  assert.equal(r.headers.get('content-type'), 'application/zip');
++  assert.deepEqual(m.calls.map(c => [c.init.method, c.url]), [['GET', SUBSCRIPTION_URL], ['POST', GENERATE_URL]]);
++  const post1 = m.calls[1].init;
++  assert.equal(post1.headers.Authorization, 'Bearer test-token-not-real');
++  assert.equal(post1.redirect, 'manual');
++  const wire = JSON.parse(post1.body);
++  assert.deepEqual(Object.keys(wire).sort(), ['action', 'input', 'model', 'parameters']);
++  assert.equal(wire.action, 'generate'); assert.equal(wire.model, 'nai-diffusion-4-5-full');
++  assert.ok(!post1.body.includes('test-token-not-real'));
++  assert.deepEqual(wire.parameters, buildWire(goodJob(), wire.parameters.seed).parameters);
++});
++
++test('real clients: inactive subscription => 412 and the generate URL is never fetched', async () => {
++  const m = mockFetcher({ sub: { ...activeSub(), active: false } });
++  const r = await routeDexNovelaiOne(await post(goodJob()), env(), async () => claims, m.fetcher);
++  assert.equal(r.status, 412);
++  assert.deepEqual(m.calls.map(c => c.url), [SUBSCRIPTION_URL]);
++});
++
++test('real clients: provider 500 / html body => 502 sanitized, one POST only, slot consumed', async () => {
++  const d1 = fakeD1(); const e = env({ DEX_NAI_ONE_LEDGER: d1.db });
++  for (const gen of [() => new Response('boom', { status: 500 }), () => new Response('<html>', { status: 200, headers: { 'content-type': 'text/html' } })]) {
++    d1.rows.clear();
++    const m = mockFetcher({ gen });
++    const r = await routeDexNovelaiOne(await post(goodJob()), e, async () => claims, m.fetcher);
++    assert.equal(r.status, 502);
++    assert.equal(m.calls.filter(c => c.url === GENERATE_URL).length, 1);
++    assert.equal(d1.rows.get('example-job-01').state, 'unconfirmed');
++  }
++});
++
++test('real clients: missing NOVELAI_TOKEN => readiness reports transportReady false, POST is 503 with no fetch', async () => {
++  const m = mockFetcher();
++  const e = env({ NOVELAI_TOKEN: undefined });
++  const el = await routeDexNovelaiOne(new Request('https://w.example' + ELIGIBILITY_PATH), e, async () => claims, m.fetcher);
++  assert.equal((await el.json()).transportReady, false);
++  assert.equal((await routeDexNovelaiOne(await post(goodJob()), e, async () => claims, m.fetcher)).status, 503);
++  assert.equal(m.calls.filter(c => c.url === GENERATE_URL).length, 0);
++});
++
++/* ---- full worker.js dispatch: real dexVerifySigned with a locally generated RSA key and a mocked global fetch ---- */
++const b64u = b => Buffer.from(b).toString('base64url');
++async function signedJwt(payload) {
++  const kp = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
++  const jwk = { ...(await crypto.subtle.exportKey('jwk', kp.publicKey)), kid: 'k1', use: 'sig', alg: 'RS256' };
++  const head = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1', typ: 'JWT' })), body = b64u(JSON.stringify(payload));
++  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', kp.privateKey, new TextEncoder().encode(head + '.' + body));
++  return { token: `${head}.${body}.${b64u(sig)}`, jwk };
++}
++async function withGlobalFetch(handler, fn) {
++  const real = globalThis.fetch; const calls = [];
++  globalThis.fetch = async (url, init) => { calls.push(String(url)); return handler(String(url), init); };
++  try { return await fn(calls); } finally { globalThis.fetch = real; }
++}
++
++test('worker.js: /_dex/novelai/one is dispatched to the new handler end to end (real signature check, mock provider)', async () => {
++  const now = Math.floor(Date.now() / 1000);
++  const { token, jwk } = await signedJwt({ ...claims, iat: now, nbf: now, exp: now + 300 });
++  const d1 = fakeD1();
++  const e = env({ DEX_NAI_ONE_LEDGER: d1.db });
++  await withGlobalFetch(async url => {
++    if (url.endsWith('/.well-known/jwks')) return Response.json({ keys: [jwk] });
++    if (url === SUBSCRIPTION_URL) return Response.json(activeSub());
++    if (url === GENERATE_URL) return new Response(ZIP, { status: 200, headers: { 'content-type': 'application/zip' } });
++    throw Error('unexpected ' + url);
++  }, async calls => {
++    const el = await worker.fetch(new Request('https://w.example' + ELIGIBILITY_PATH, { headers: { authorization: 'Bearer ' + token } }), e);
++    assert.equal(el.status, 200);
++    assert.equal((await el.json()).activeSubscription, true);
++    const body = JSON.stringify(goodJob());
++    const r = await worker.fetch(new Request('https://w.example' + ONE_PATH, { method: 'POST', body,
++      headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json', 'x-payload-sha256': await sha(body) } }), e);
++    assert.equal(r.status, 201);
++    assert.deepEqual(new Uint8Array(await r.arrayBuffer()), ZIP);
++    assert.equal(d1.rows.get('example-job-01').state, 'complete');
++    assert.equal(calls.filter(c => c === GENERATE_URL).length, 1);
++    // wrong audience token (e.g. xmas) is rejected by the new route
++    const other = await signedJwt({ ...claims, aud: 'urn:parallax:creator-novelai:xmas-one', iat: now, nbf: now, exp: now + 300 });
++    const rej = await worker.fetch(new Request('https://w.example' + ELIGIBILITY_PATH, { headers: { authorization: 'Bearer ' + other.token } }), e);
++    assert.equal(rej.status, 401);
++  });
++});
++
++test('worker.js: existing routes dispatch to their own handlers exactly as before (/verify, xmas, junhee, web proxy)', async () => {
++  const e = { DEX_NAI_ONE_REPOSITORY_ID: '1234' };
++  const same = async (path, direct, method = 'GET') => {
++    const mk = () => new Request('https://parallax-api.66everlast99.workers.dev' + path, { method });
++    const viaWorker = await worker.fetch(mk(), e);
++    const viaDirect = await direct(mk(), e, async () => { throw Error('signature_unverified'); });
++    assert.equal(viaWorker.status, viaDirect.status, path);
++    assert.deepEqual(await viaWorker.json(), await viaDirect.json(), path);
++    return viaWorker;
++  };
++  await same(XMAS_ELIGIBILITY_PATH, routeDexXmas);
++  await same(XMAS_ONE_PATH, routeDexXmas, 'POST');
++  await same(JUNHEE_ELIGIBILITY_PATH, routeDexJunhee);
++  await same(JUNHEE_ONE_PATH, routeDexJunhee, 'POST');
++  const verify = await worker.fetch(new Request('https://w.example/_dex/novelai/verify'), e);
++  assert.equal(verify.status, 503);
++  assert.equal((await verify.json()).error?.code ?? 'not_configured', 'not_configured');
++  const web = await worker.fetch(new Request('https://w.example/session', { headers: { origin: 'https://evil.example' } }), e);
++  assert.equal(web.status, 403);
++  // old audiences/paths are not served by the new module and vice versa
++  assert.notEqual(XMAS_ONE_PATH, ONE_PATH); assert.notEqual(JUNHEE_ONE_PATH, ONE_PATH);
++});
+diff --git a/worker/worker.js b/worker/worker.js
+index 386050b..0025a44 100644
+--- a/worker/worker.js
++++ b/worker/worker.js
+@@ -137,6 +137,7 @@ function relay(r, h, keep) {
+ 
+ import {ELIGIBILITY_PATH, ONE_PATH, routeDexJunhee} from './dex-junhee-one.mjs';
+ import {XMAS_ELIGIBILITY_PATH, XMAS_ONE_PATH, routeDexXmas} from './dex-xmas-one.mjs';
++import {ELIGIBILITY_PATH as NAI_ONE_ELIGIBILITY_PATH, ONE_PATH as NAI_ONE_PATH, routeDexNovelaiOne} from './dex-novelai-one.mjs';
+ 
+ const DEX_ISSUER = 'https://token.actions.githubusercontent.com';
+ const DEX_AUDIENCE = 'urn:parallax:creator-novelai';
+@@ -227,6 +228,17 @@ export default {
+ async function handle(req, env) {
+   const dexPath = new URL(req.url).pathname;
+   if (dexPath === '/_dex/novelai/verify') return dexProbe(req, env);
++  if (dexPath === NAI_ONE_ELIGIBILITY_PATH || dexPath === NAI_ONE_PATH) {
++    try {
++      return await routeDexNovelaiOne(req, env, async (r, aud) => {
++        const result = await dexVerifySigned(r, aud);
++        if (result instanceof Response) throw Error('signature_unverified');
++        return result;
++      });
++    } catch {
++      return dexFailure(503, 'novelai_one_unavailable');
++    }
++  }
+   if (dexPath === XMAS_ELIGIBILITY_PATH || dexPath === XMAS_ONE_PATH) {
+     try {
+       return await routeDexXmas(req, env, async (r, aud) => {
