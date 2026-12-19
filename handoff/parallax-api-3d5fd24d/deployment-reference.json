@@ -1,0 +1,13 @@
+{
+  "worker": "parallax-api",
+  "activeVersion": "3d5fd24d-54fe-4ee2-919c-2883f9ea1148",
+  "trafficPercent": 100,
+  "observedAtKst": "2026-12-19",
+  "main": "worker/worker.js",
+  "compatibilityDate": "2026-11-01",
+  "existingD1Bindings": [
+    "DEX_NAI_JUNHEE_LEDGER",
+    "DEX_NAI_XMAS_LEDGER"
+  ],
+  "note": "Reference only. This file is not a deployable configuration."
+}
