@@ -137,6 +137,7 @@ function relay(r, h, keep) {
 
 import {ELIGIBILITY_PATH, ONE_PATH, routeDexJunhee} from './dex-junhee-one.mjs';
 import {XMAS_ELIGIBILITY_PATH, XMAS_ONE_PATH, routeDexXmas} from './dex-xmas-one.mjs';
+import {ELIGIBILITY_PATH as NAI_ONE_ELIGIBILITY_PATH, ONE_PATH as NAI_ONE_PATH, routeDexNovelaiOne} from './dex-novelai-one.mjs';
 
 const DEX_ISSUER = 'https://token.actions.githubusercontent.com';
 const DEX_AUDIENCE = 'urn:parallax:creator-novelai';
@@ -227,6 +228,17 @@ export default {
 async function handle(req, env) {
   const dexPath = new URL(req.url).pathname;
   if (dexPath === '/_dex/novelai/verify') return dexProbe(req, env);
+  if (dexPath === NAI_ONE_ELIGIBILITY_PATH || dexPath === NAI_ONE_PATH) {
+    try {
+      return await routeDexNovelaiOne(req, env, async (r, aud) => {
+        const result = await dexVerifySigned(r, aud);
+        if (result instanceof Response) throw Error('signature_unverified');
+        return result;
+      });
+    } catch {
+      return dexFailure(503, 'novelai_one_unavailable');
+    }
+  }
   if (dexPath === XMAS_ELIGIBILITY_PATH || dexPath === XMAS_ONE_PATH) {
     try {
       return await routeDexXmas(req, env, async (r, aud) => {

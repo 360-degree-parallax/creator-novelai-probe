@@ -69,7 +69,7 @@ jobs:
           CONFIG
             )"
             [[ "$code" == 200 ]] || { printf 'Readiness failed: HTTP %s. No image requested.\n' "$code"; exit 1; }
-            jq -cer 'select(.ok==true and .mode=="read_only") | {plan, ledgerReady, strictZeroDebitReady, transportReady}' "$raw"
+            jq -cer 'select(.ok==true and .mode=="read_only") | {ledgerReady, transportReady, activeSubscription, strictZeroDebitReady}' "$raw"
             exit 0
           fi
           printf 'job=%s payload_sha256=%s\n' "$JOB" "$payload_sha"
