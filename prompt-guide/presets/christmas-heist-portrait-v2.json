@@ -1,0 +1,47 @@
+{
+  "name": "christmas-heist portrait preset v2",
+  "status": "사용자 확정 2026-12-19: 다음 장부터 사전 표기로 고친 태그 사용",
+  "order": "appearance(인물·샷) → style → artist(맨 아래, 기존 순서)",
+  "changes_from_v1": [
+    "three-quarter view → three quarter view",
+    "cross-hatching → crosshatching",
+    "muted colors → muted color",
+    "작가 블록 안의 'defined jawline, close mouth'를 블록 앞으로 옮기고 오타 close mouth 삭제(인물 블록에 closed mouth가 이미 있음)"
+  ],
+  "style": "1935 Gyeongseong, 1930s menswear, plain ivory background, vintage Korean webtoon, hand-drawn ink illustration, crosshatching, fine paper grain, muted color, deep black shadows, matte finish, high contrast, noir illustration, detailed face, defined jawline, very aesthetic",
+  "artist": "2::artist:bloodybeni::, 2::artist:mery (yangmalgage)::, 1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::, 1.2::artist:blackbox(blackbox9158),artist:sukja::, 0.8::artist:duckchuni,artist:dreaming_oor::, 0.5::artist:zeka_(skzk_cm),artist:suwabe::, 0.3::artist:zero_q_0q::, year 2024, year 2025, -5::artist collaboration::, -5::unfinished::, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+  "characters": {
+    "kwon-jaeha": {
+      "appearance": "1boy, solo, adult male, portrait, waist up, three quarter view, looking at viewer, slight smile, closed mouth, mature face, defined jawline, fair skin, thick eyebrows, narrow eyes, 1.2::auburn hair, wavy hair, swept-back hair::, loose forelock, 1.15::amber eyes::, brown pinstripe suit, burgundy waistcoat, ivory collared shirt, brown necktie, holding trumpet, brass trumpet, jazz musician",
+      "negative": "fang, fangs, vampire, visible teeth, open mouth, child, teenager, round baby face, black hair, blue eyes, glowing eyes, neon colors, saxophone, trombone, playing trumpet, duplicate instrument, extra fingers, bad anatomy, blurry, pixel art, 3d, photorealistic, glossy digital render, modern clothes, accessories not in reference, text, signature, watermark, logo"
+    },
+    "seo-yiheon": {
+      "appearance": "1boy, solo, adult male, portrait, waist up, three quarter view, looking to the side, closed mouth, composed expression, fair skin, slender angular face, long narrow upturned eyes, 1.2::silver beige hair, ash blond hair, swept-back wavy hair::, side part, loose side-swept forelock, 1.15::amber eyes, mole under eye::, navy double-breasted suit, brass buttons, vertically striped collared shirt, muted ochre necktie, dark brown gloves, gold wristwatch, hand in pocket",
+      "negative": "jet black hair, red hair, bright golden yellow hair, blue eyes, round eyes, cat ears, multiple moles, grin, visible teeth, fedora, glasses, modern clothes, blurry, bad anatomy, extra fingers, pixel art, 3d, photorealistic, glossy digital render, neon colors, text, signature, watermark, logo"
+    },
+    "yoon-taeo": {
+      "appearance": "1boy, solo, adult male, portrait, waist up, three quarter view, looking at viewer, subtle closed-mouth smile, elegant mature face, straight angular jawline, fair skin, straight eyebrows, narrow eyes, 1.2::black hair with dark green sheen, swept-back wavy hair::, side part, long loose forelock, 1.15::muted green eyes::, dark forest green three-piece suit, matching overcoat draped on shoulders, white collared shirt, dark green necktie, adjusting necktie, silver pocket watch and chain",
+      "negative": "vivid lime green hair, neon green eyes, brown eyes, completely slicked-back hair, icy scowl, broad grin, visible teeth, red tie, gold jewelry, glasses, cigarette, modern clothes, blurry, bad anatomy, extra fingers, pixel art, 3d, photorealistic, glossy digital render, neon colors, text, signature, watermark, logo"
+    },
+    "jang-taegeon": {
+      "appearance": "1boy, solo, adult male, portrait, waist up, three quarter view, looking at viewer, serious expression, closed mouth, clean-shaven, mature face, square jaw, thick brows, broad shoulders, 1.2::tan skin, grey hair, tousled layered short wolf cut::, dark short sides, messy forelock, 1.15::blue-grey eyes::, subtle thin diagonal scar across bridge of nose and upper cheek, brown shearling coat, large cream shearling collar, ivory open-collar shirt, wide dark leather belt, black leather gloves, winter coat",
+      "negative": "beard, moustache, stubble, facial hair, long mullet, fully shaved head, ivory pale skin, black hair, brown eyes, bright cyan eyes, huge scar, fresh wound, eyepatch, gun, holster, hat, military uniform, modern clothes, blurry, bad anatomy, extra fingers, pixel art, 3d, photorealistic, glossy digital render, neon colors, text, signature, watermark, logo"
+    }
+  },
+  "settings": {
+    "model": "nai-diffusion-4-5-full",
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "scale": 5,
+    "sampler": "k_euler_ancestral",
+    "noise_schedule": "karras"
+  },
+  "seeds": {
+    "kwon-jaeha": 429155418,
+    "seo-yiheon": 1450254725,
+    "yoon-taeo": 2083168437,
+    "jang-taegeon": 3775940141
+  },
+  "source": "parallax-api 3d5fd24d dex-xmas-one.mjs approved manifest (어제 승인분)"
+}
