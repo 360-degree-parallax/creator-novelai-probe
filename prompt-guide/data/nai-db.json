@@ -1,0 +1,1875 @@
+{
+ "ver": "2026-12-09",
+ "nai": {
+  "src": "arca.live aiart 그림체 총정리 (NovelAI V4.5 Full 기준, 25/11/20)",
+  "parts": [
+   "기본 설정(Sampler·Prompt Guidance 등)",
+   "작가 태그(artist:)",
+   "드로잉 스타일(매체·선·채색·화풍·분위기·색감·조명)",
+   "퀄리티 태그 / 네거티브"
+  ],
+  "tips": [
+   [
+    "기본 설정",
+    "Steps",
+    "몇 번 덧칠할지. 선명도·디테일. 보통 28"
+   ],
+   [
+    "기본 설정",
+    "Prompt Guidance",
+    "프롬을 얼마나 엄격하게 따를지. 보통 5~7. 낮으면 부드럽고 몽환적(안 쓴 게 튀어나옴), 너무 높으면 색이 과포화·깨짐"
+   ],
+   [
+    "기본 설정",
+    "Seed",
+    "같은 시드에 프롬만 고치면 그림체·캐릭터를 유지한 채 의상·표정만 바꾸기 쉬움"
+   ],
+   [
+    "기본 설정",
+    "Sampler",
+    "선이 부드럽거나 날카로움이 샘플러마다 다름. 써 보고 고르기"
+   ],
+   [
+    "기본 설정",
+    "Prompt Guidance Rescale",
+    "과포화·깨짐 보정. 색감도 같이 바뀜. 그림이 너무 쨍하면 올림"
+   ],
+   [
+    "기본 설정",
+    "Noise Schedule",
+    "덧칠 방식. 보통 karras"
+   ],
+   [
+    "기본 설정",
+    "Undesired Content Preset",
+    "입력창 톱니바퀴 → None으로 두고 네거티브는 Undesired Content 탭에 직접"
+   ],
+   [
+    "바이브 트랜스퍼",
+    "하는 일",
+    "참조 그림의 색감·질감·톤·붓 터치를 결과에 덧씌움. 장당 2 Anlas"
+   ],
+   [
+    "바이브 트랜스퍼",
+    "Reference Strength",
+    "참조 그림체(특히 색감·질감)를 얼마나 세게 따를지"
+   ],
+   [
+    "바이브 트랜스퍼",
+    "Information Extracted",
+    "포즈·얼굴 비율·의상까지 얼마나 읽을지. 공식 권장 0.7. 높으면 소품·배경 노이즈까지 따라옴"
+   ],
+   [
+    "바이브 트랜스퍼",
+    "여러 장",
+    "한 장이 안정적. 비슷한 그림 여러 장을 넣어 그림체를 흉내 낼 수도 있음"
+   ],
+   [
+    "바이브 트랜스퍼",
+    "배경 재현",
+    "원하는 배경 그림을 넣고 배율 1이면 잘 따라옴"
+   ],
+   [
+    "바이브 트랜스퍼",
+    "흰머리가 안 나올 때",
+    "흰 종이(255,255,255) 그림을 넣기. 또는 네거티브에 pink hair, blonde hair"
+   ],
+   [
+    "캐릭터 레퍼런스",
+    "하는 일",
+    "얼굴·체형·비례·의상·장신구를 뽑아 캐릭터를 유지. 장당 5 Anlas"
+   ],
+   [
+    "캐릭터 레퍼런스",
+    "좋은 참조 그림",
+    "크고 깨끗하게. 단순 배경 + 여러 시점 레퍼런스 시트, 또는 중립 자세 전신"
+   ],
+   [
+    "캐릭터 레퍼런스",
+    "언제 쓰나",
+    "자캐·NAI가 모르는 캐릭터만. 아는 캐릭터를 시트로 만들어 다시 넣으면 두 번 열화돼 오히려 흔들림"
+   ],
+   [
+    "캐릭터 레퍼런스",
+    "Style aware",
+    "켜면 참조 그림체까지 따름. 끄면 머리색·눈색·얼굴형만 가져오고 그림체는 프롬·모델을 따름"
+   ],
+   [
+    "캐릭터 레퍼런스",
+    "Fidelity",
+    "높으면 세부까지 그대로, 낮으면 세부는 뭉개지지만 구도·스타일이 자유로움"
+   ],
+   [
+    "캐릭터 레퍼런스",
+    "시트 만들기",
+    "베이스에 그림체 + reference sheet, turnaround, simple background. 캐릭터 칸엔 포즈·표정 빼고 외형만(옷은 선택). 앞·뒤·옆과 색 팔레트가 또렷한 서 있는 자세가 나올 때까지"
+   ],
+   [
+    "캐릭터 레퍼런스",
+    "머리만 / 옷만",
+    "머리~어깨만 잘라 넣으면 헤어만 유지. 목 아래만 잘라 넣으면 옷만 유지(Style aware 켜면 옷 재현 ↑, 의상 상세 프롬 꼭)"
+   ],
+   [
+    "캐릭터 레퍼런스",
+    "소품 바꾸기",
+    "참조 그림에 포토샵으로 소품·장식을 넣고 쓰면 쉽게 바뀜"
+   ],
+   [
+    "캐릭터 레퍼런스",
+    "그림과 태그가 다를 때",
+    "체형·성별 등이 다르면 불안정 → Fidelity·Style aware로 조절"
+   ],
+   [
+    "작가 태그",
+    "쓰는 법",
+    "artist:이름 (단보루 이름, _는 떼도 됨. 떼는 걸 추천). artist: 없이도 비슷하지만 공식은 붙이기 권장"
+   ],
+   [
+    "작가 태그",
+    "이름이 둘",
+    "alexi (tits!)처럼 괄호 이름이 있으면 artist:alexi (tits!)로 통째로"
+   ],
+   [
+    "작가 태그",
+    "배치 순서",
+    "앞 = 큰 틀, 뒤 = 남은 세부. 초반: 몸매·구도 잘 그리는 작가 → 중반: 채색·분위기 → 후반: 눈·디테일"
+   ],
+   [
+    "작가 태그",
+    "가중치",
+    "그림 많은 작가는 순서를 씹고 물들임 → 가중치(숫자::태그::, {} [])로 조절. 묶지 말고 태그마다 따로 줘야 노이즈가 적음"
+   ],
+   [
+    "작가 태그",
+    "한 작가만 튀어나올 때",
+    "-3::artist collaboration::, solo artist"
+   ],
+   [
+    "작가 태그",
+    "V4.5 과적합",
+    "V3/V4 그림체로 돌리려면 가중치를 0.n으로 낮춤(완벽 복원은 어려움)"
+   ],
+   [
+    "작가 태그",
+    "찾기",
+    "nax.moe(작가·캐릭터·작품 태그 견본) · downloadmost NoobAI-XL 작가 목록 · gamegirlps.netlify.app · Kaloscope(그림 넣으면 비슷한 작가, Threshold 0)"
+   ],
+   [
+    "프롬 배치",
+    "캐릭터 태그",
+    "몸매 관련은 앞, 눈색 같은 세부는 뒤"
+   ],
+   [
+    "프롬 배치",
+    "여러 인물",
+    "메인 프롬에 1girl, 1boy처럼 인원 수를 적기"
+   ],
+   [
+    "상호작용",
+    "누가 누구에게",
+    "source#hug(하는 쪽) · target#hug(당하는 쪽) · mutual#hug(서로)"
+   ],
+   [
+    "그림 비율",
+    "세로(2:3~9:16)",
+    "인물 집중. 얼굴·의상 디테일 ↑, 배경 좁음. 배경 살리기: wide angle lens, zoom out, from below. 인물이 너무 크면 far away, full body 가중치 ↑"
+   ],
+   [
+    "그림 비율",
+    "가로(3:2~16:9)",
+    "배경·상황 집중. 얼굴 픽셀이 적어 뭉개짐(Enhance). 인물이 하나 더 생기면 네거티브 multiple girls, extra girls + 1girl, solo, solo focus ↑. 인물 키우기: cowboy shot·close-up, rule of thirds"
+   ],
+   [
+    "그림 비율",
+    "정사각(1:1)",
+    "안정적이지만 심심. three quarter view로 움직임"
+   ],
+   [
+    "오류 대처",
+    "색 번짐",
+    "머리색이 옷에 물들면 multicolored hair. 배경색이 묻으면 simple background·white background로 뽑고 배경은 인페인트"
+   ],
+   [
+    "오류 대처",
+    "팔다리·손",
+    "네거티브 bad hands, extra digits, amputee + 포지티브 detailed hands, anatomically correct. 네거티브가 너무 세면 구도가 굳음"
+   ],
+   [
+    "오류 대처",
+    "유령처럼 투명",
+    "네거티브에 translucent가 있는지 보고 포지티브에 solid skin, opaque"
+   ],
+   [
+    "오류 대처",
+    "muscular가 괴물로",
+    "네거티브 deformed, mutated, bad anatomy, extra limbs, ugly, monster, grotesque, alien skin, weird texture, veiny overload, low quality, bad proportions, eldritch horror, non-human"
+   ],
+   [
+    "오류 대처",
+    "뿔",
+    "curled horns 대신 succubus가 디자인이 일정. 뿔이 여러 개면 -1::simple horns::"
+   ],
+   [
+    "네거티브",
+    "줄여 쓰기",
+    "네거티브는 넓게 지움 → 과용 말고 음수 가중치(-1::heart::)로 정밀하게"
+   ],
+   [
+    "네거티브",
+    "노이즈",
+    "가중치는 2.0::XXX::, 2.0::YYY::처럼 따로. 묶지 말기"
+   ],
+   [
+    "글자",
+    "말풍선·효과음",
+    "자연어로: speech bubble with 'Hello' in red font, comic style text 'Boom!' · 위치 text on top left, floating text"
+   ],
+   [
+    "글자",
+    "글자가 깨질 때",
+    "퀄리티 태그를 끄거나 1.5::very clear text::"
+   ],
+   [
+    "글자",
+    "글자가 안 나오게",
+    "네거티브 text, speech bubble, signature, watermark. V4.5는 no text 하나로도 꽤 잡힘"
+   ],
+   [
+    "구도",
+    "POV",
+    "남자 POV는 남자 얼굴 프롬 빼기. 여자 POV는 female pov, lower body + 여자 얼굴 프롬 빼기"
+   ],
+   [
+    "구도",
+    "정면·넓게",
+    "1.5::wide shot, straight-on, pov:: (옆·누운 자세 막기)"
+   ],
+   [
+    "구도",
+    "원근감",
+    "네거티브 bad perspective + 포지티브 perspective"
+   ],
+   [
+    "캐릭터 시트",
+    "기반",
+    "reference sheet, turnaround, character image, character profile, border"
+   ],
+   [
+    "캐릭터 시트",
+    "전신",
+    "reference sheet, turnaround, character image, full body, multiple views"
+   ],
+   [
+    "캐릭터 시트",
+    "표정",
+    "reference sheet, turnaround, sprite sheet, portrait, cropped shoulders, head only, close-up, multiple views, full body"
+   ],
+   [
+    "캐릭터 유지(레퍼런스 없이)",
+    "표정·옷",
+    "시드 유지 + 인페인트로 바꿀 곳만 칠하고 프롬 고치기"
+   ],
+   [
+    "캐릭터 유지(레퍼런스 없이)",
+    "자세",
+    "바이브(포즈 조각 붙인 그림 → i2i) 또는 세기/정보 1.0/0.25 · 0.25/1.0 · 1.0/0.6으로 여러 번"
+   ],
+   [
+    "특이 태그",
+    "fur dataset",
+    "맨 앞에 넣으면 e621 스타일·태그를 잘 따름"
+   ],
+   [
+    "특이 태그",
+    "background dataset",
+    "맨 앞. 사람 없는 풍경·동물·물체 그림용. anime dataset은 없음"
+   ],
+   [
+    "AI 쓰기",
+    "태그를 AI에게 시킬 때",
+    "단보루 태그로 잘 짜 주지만 그럴듯한 가짜 태그를 섞음 → 의심하고 확인"
+   ],
+   [
+    "사이트",
+    "태그 뽑기",
+    "SmilingWolf/wd-tagger(huggingface): 그림 → 태그. Threshold 낮을수록 세세하지만 비슷한 색까지 나와 정리 필요"
+   ],
+   [
+    "사이트",
+    "태그 설명",
+    "danbooru-tag.mephistopheles.moe · 일본 NAI 위키 seesaawiki.jp/naich"
+   ],
+   [
+    "사이트",
+    "자동 생성",
+    "NAIA(arca aiart 146196193, 시작 안내 154179363) · 가중치 조합 뽑기(arca aiart 140408310)"
+   ]
+  ],
+  "tags": [
+   [
+    "매체(전반)",
+    "traditional media",
+    "종이·물감 아날로그 느낌 (잘 안 먹어서 음수로 많이 씀)"
+   ],
+   [
+    "매체(전반)",
+    "faux traditional media",
+    "디지털로 흉내 낸 아날로그"
+   ],
+   [
+    "매체(전반)",
+    "mixed media",
+    "사진+그림, 잉크+파스텔 등 섞인 재료"
+   ],
+   [
+    "매체(전반)",
+    "unconventional media",
+    "커피·꽃잎 같은 이색 재료 질감 (음수 -2일 때 변화가 가장 큼)"
+   ],
+   [
+    "매체",
+    "blender (medium)",
+    "3D 렌더링"
+   ],
+   [
+    "매체",
+    "3d (medium)",
+    "3D 느낌"
+   ],
+   [
+    "매체",
+    "ai-generated",
+    "AI 특유의 매끈하고 복잡한 패턴"
+   ],
+   [
+    "매체",
+    "pixel art",
+    "도트 그래픽"
+   ],
+   [
+    "매체",
+    "acrylic paint (medium)",
+    "아크릴. 붓 자국, 쨍한 색"
+   ],
+   [
+    "매체",
+    "ballpoint pen (medium)",
+    "볼펜. 얇고 날카로운 낙서 선"
+   ],
+   [
+    "매체",
+    "calligraphy brush (medium)",
+    "서예 붓. 필압 큰 동양적 선"
+   ],
+   [
+    "매체",
+    "colored pencil (medium)",
+    "색연필. 종이 질감, 사각거림"
+   ],
+   [
+    "매체",
+    "graphite (medium)",
+    "연필 소묘. monochrome과 잘 맞음"
+   ],
+   [
+    "매체",
+    "ink (medium)",
+    "잉크. 명확한 명암 대비"
+   ],
+   [
+    "매체",
+    "marker (medium)",
+    "코픽 마커. 겹친 자국, 맑은 발색"
+   ],
+   [
+    "매체",
+    "millipen (medium)",
+    "라이너. 굵기 일정한 아주 얇은 선"
+   ],
+   [
+    "매체",
+    "nib pen (medium)",
+    "G펜. 만화 원고 같은 강약"
+   ],
+   [
+    "매체",
+    "oil painting (medium)",
+    "유화. 두꺼운 질감, 깊은 색"
+   ],
+   [
+    "매체",
+    "painting (medium)",
+    "일반 붓 그림 (모호해서 섞어 쓰기)"
+   ],
+   [
+    "매체",
+    "pastel (medium)",
+    "파스텔. 포슬포슬 몽환적"
+   ],
+   [
+    "매체",
+    "pen (medium)",
+    "일반 펜화"
+   ],
+   [
+    "매체",
+    "watercolor (medium)",
+    "수채화. 물 번짐, 투명한 색"
+   ],
+   [
+    "매체",
+    "watercolor pencil (medium)",
+    "수채 색연필. 살짝 번진 색연필"
+   ],
+   [
+    "매체",
+    "gouache (medium)",
+    "구아슈. 매트하고 또렷하게 쌓인 색"
+   ],
+   [
+    "매체",
+    "digital painting",
+    "깔끔한 디지털 채색. 현대 웹툰·일러스트"
+   ],
+   [
+    "매체",
+    "crayon (medium)",
+    "크레용. 뭉툭하고 거친 아동화"
+   ],
+   [
+    "매체",
+    "collage (medium)",
+    "콜라주. 오려 붙인 경계"
+   ],
+   [
+    "매체",
+    "anime screencap",
+    "애니 방송 캡처"
+   ],
+   [
+    "매체",
+    "encaustic (medium)",
+    "밀랍화. 두껍고 반질거림"
+   ],
+   [
+    "매체",
+    "fresco (medium)",
+    "프레스코. 오래된 벽화"
+   ],
+   [
+    "매체",
+    "chalk (medium)",
+    "분필. 건조하고 가루 날림"
+   ],
+   [
+    "매체",
+    "conte (medium)",
+    "콘테. 묵직한 드로잉"
+   ],
+   [
+    "매체",
+    "silverpoint (medium)",
+    "은필화. 섬세한 회색 톤"
+   ],
+   [
+    "매체",
+    "airbrush (medium)",
+    "에어브러시. 아주 부드러운 그라데이션"
+   ],
+   [
+    "매체",
+    "spray paint (medium)",
+    "스프레이. 거칠고 흘러내림"
+   ],
+   [
+    "매체",
+    "vector (medium)",
+    "벡터. 깔끔한 면"
+   ],
+   [
+    "매체",
+    "casein (medium)",
+    "카세인. 유화와 수채 사이 매트"
+   ],
+   [
+    "매체",
+    "egg tempera (medium)",
+    "에그 템페라. 은은한 광택, 중세 성화"
+   ],
+   [
+    "매체",
+    "impasto (medium)",
+    "임파스토. 두껍게 바른 입체감"
+   ],
+   [
+    "매체",
+    "glazing (medium)",
+    "글레이징. 얇게 겹친 깊이감"
+   ],
+   [
+    "매체",
+    "sgraffito (medium)",
+    "스그라피토. 긁어낸 밑색"
+   ],
+   [
+    "매체",
+    "charcoal (medium)",
+    "목탄. 거칠고 짙은 흑백"
+   ],
+   [
+    "매체",
+    "tempera (medium)",
+    "템페라. 매트한 고전 회화"
+   ],
+   [
+    "선화",
+    "no lineart",
+    "선화 없음(무테)"
+   ],
+   [
+    "선화",
+    "lineart",
+    "선화 있음(유테)"
+   ],
+   [
+    "선화",
+    "outline",
+    "외곽선 강조"
+   ],
+   [
+    "선화",
+    "jaggy lines",
+    "계단 현상 픽셀 선(레트로·오에카키)"
+   ],
+   [
+    "선화",
+    "sketch",
+    "완성 직전의 깔끔한 스케치"
+   ],
+   [
+    "선화",
+    "rough lines",
+    "쓱쓱 그린 거친 선"
+   ],
+   [
+    "선화",
+    "sketch lines",
+    "겹쳐 그린 탐색선이 남음"
+   ],
+   [
+    "선화",
+    "shaky lines",
+    "떨리는 선(불안·공포)"
+   ],
+   [
+    "선화",
+    "thick lines",
+    "두꺼운 선"
+   ],
+   [
+    "선화",
+    "thin lines",
+    "얇은 선"
+   ],
+   [
+    "선화",
+    "clean lines",
+    "정리된 깔끔한 선"
+   ],
+   [
+    "선화",
+    "precise lineart",
+    "도면처럼 정밀한 선"
+   ],
+   [
+    "선화",
+    "bold outlines",
+    "아주 굵은 테두리(스티커·카툰)"
+   ],
+   [
+    "선화",
+    "borderless",
+    "테두리 없이 색면만"
+   ],
+   [
+    "선화",
+    "crosshatching",
+    "격자 명암"
+   ],
+   [
+    "선화",
+    "hatching shading",
+    "빗금 명암"
+   ],
+   [
+    "선화",
+    "speed lines",
+    "배경 집중선"
+   ],
+   [
+    "선화",
+    "motion lines",
+    "움직임 선"
+   ],
+   [
+    "선화",
+    "dotted lines",
+    "점선"
+   ],
+   [
+    "선화",
+    "dashed lines",
+    "파선"
+   ],
+   [
+    "선화",
+    "wavy lines",
+    "물결 선"
+   ],
+   [
+    "선화",
+    "scribble",
+    "휘갈긴 낙서"
+   ],
+   [
+    "선화",
+    "messy lines",
+    "지저분한 선"
+   ],
+   [
+    "선화",
+    "hard edges",
+    "경계가 칼같이 떨어짐"
+   ],
+   [
+    "선화",
+    "soft edges",
+    "경계가 부드럽게 풀림"
+   ],
+   [
+    "선화",
+    "ink drawing",
+    "잉크 펜화"
+   ],
+   [
+    "선화",
+    "charcoal drawing",
+    "목탄 소묘"
+   ],
+   [
+    "선화",
+    "sharp focus lines",
+    "초점 맞은 선명한 선"
+   ],
+   [
+    "선화",
+    "blurred edges",
+    "가장자리가 흐릿"
+   ],
+   [
+    "선화",
+    "hand-drawn",
+    "손그림 느낌"
+   ],
+   [
+    "선화",
+    "visible lineart",
+    "선화가 보임"
+   ],
+   [
+    "선화",
+    "invisible lineart",
+    "선화가 채색에 묻힘"
+   ],
+   [
+    "선화",
+    "delicate lineart",
+    "아주 가늘고 섬세한 선"
+   ],
+   [
+    "선화",
+    "loose lines",
+    "힘 뺀 자유로운 선"
+   ],
+   [
+    "선화",
+    "vector trace",
+    "벡터로 딴 매끄러운 곡선"
+   ],
+   [
+    "채색·명암",
+    "flat color",
+    "명암 없는 단색(포스터·아이콘)"
+   ],
+   [
+    "채색·명암",
+    "cell shading",
+    "경계 뚜렷한 셀 그림자"
+   ],
+   [
+    "채색·명암",
+    "soft shading",
+    "부드러운 그라데이션 명암"
+   ],
+   [
+    "채색·명암",
+    "hard shading",
+    "대비 강하고 딱딱한 명암"
+   ],
+   [
+    "채색·명암",
+    "airbrushed",
+    "뽀샤시한 에어브러시"
+   ],
+   [
+    "채색·명암",
+    "painterly",
+    "붓 터치가 보이는 회화 느낌"
+   ],
+   [
+    "채색·명암",
+    "blotchy painting",
+    "얼룩덜룩 번진 물감"
+   ],
+   [
+    "채색·명암",
+    "textured",
+    "종이·캔버스 질감"
+   ],
+   [
+    "채색·명암",
+    "grainy",
+    "필름 노이즈 같은 자글자글함"
+   ],
+   [
+    "채색·명암",
+    "noisy",
+    "자글자글한 질감 2"
+   ],
+   [
+    "채색·명암",
+    "dithering",
+    "점으로 중간색(레트로)"
+   ],
+   [
+    "채색·명암",
+    "halftone",
+    "망점 패턴(만화 톤·신문)"
+   ],
+   [
+    "채색·명암",
+    "halftone dots",
+    "망점 도트풍"
+   ],
+   [
+    "채색·명암",
+    "blocky shading",
+    "덩어리진 명암"
+   ],
+   [
+    "채색·명암",
+    "soft cel shading",
+    "경계를 살짝 뭉갠 셀"
+   ],
+   [
+    "채색·명암",
+    "gooch shading",
+    "밝은 면 따뜻, 어두운 면 차갑게"
+   ],
+   [
+    "채색·명암",
+    "watercolor edges",
+    "물감 마른 진한 테두리"
+   ],
+   [
+    "채색·명암",
+    "dry brush",
+    "물기 없는 붓 긁힘"
+   ],
+   [
+    "채색·명암",
+    "screentones",
+    "만화 스크린톤"
+   ],
+   [
+    "채색·명암",
+    "stippling",
+    "점묘 명암"
+   ],
+   [
+    "채색·명암",
+    "anime shading",
+    "애니풍 명암"
+   ],
+   [
+    "채색·명암",
+    "realistic shading",
+    "사실적 명암"
+   ],
+   [
+    "채색·명암",
+    "anime coloring",
+    "전형적인 애니 채색(셀 바탕)"
+   ],
+   [
+    "화풍",
+    "art nouveau",
+    "아르누보. 식물 곡선, 장식 프레임(무하)"
+   ],
+   [
+    "화풍",
+    "art deco",
+    "아르데코. 기하학 패턴, 1920년대"
+   ],
+   [
+    "화풍",
+    "abstract",
+    "추상화"
+   ],
+   [
+    "화풍",
+    "ligne claire",
+    "균일한 검은 윤곽 + 평면 채색(틴틴)"
+   ],
+   [
+    "화풍",
+    "nihonga",
+    "일본화. 광물 안료, 여백"
+   ],
+   [
+    "화풍",
+    "ukiyo-e",
+    "우키요에. 목판화, 납작한 색면"
+   ],
+   [
+    "화풍",
+    "realistic",
+    "현실처럼 (가중치 1.5로 실험)"
+   ],
+   [
+    "화풍",
+    "photorealistic",
+    "사진처럼 (가중치 1.5로 실험)"
+   ],
+   [
+    "화풍",
+    "color trace",
+    "애니 설정화. 선에 색이 들어감"
+   ],
+   [
+    "화풍",
+    "game cg",
+    "미연시·RPG 이벤트 CG"
+   ],
+   [
+    "화풍",
+    "official art",
+    "공식 굿즈·홍보 일러스트"
+   ],
+   [
+    "화풍",
+    "shikishi",
+    "사인용 색지 그림, 금색 테두리"
+   ],
+   [
+    "화풍",
+    "oekaki",
+    "2000년대 웹 그림판"
+   ],
+   [
+    "화풍",
+    "tegaki",
+    "마우스로 그린 손그림 블로그"
+   ],
+   [
+    "화풍",
+    "surrealism",
+    "초현실주의(달리)"
+   ],
+   [
+    "화풍",
+    "cubism",
+    "입체파(피카소)"
+   ],
+   [
+    "화풍",
+    "pop art",
+    "팝 아트(워홀)"
+   ],
+   [
+    "화풍",
+    "expressionism",
+    "표현주의(뭉크)"
+   ],
+   [
+    "화풍",
+    "baroque",
+    "바로크. 극적인 명암"
+   ],
+   [
+    "화풍",
+    "minimalist",
+    "미니멀리즘"
+   ],
+   [
+    "화풍",
+    "rococo",
+    "로코코. 파스텔, 우아함"
+   ],
+   [
+    "화풍",
+    "dada",
+    "다다이즘"
+   ],
+   [
+    "화풍",
+    "impressionism",
+    "인상주의(모네)"
+   ],
+   [
+    "장르·분위기",
+    "cyberpunk",
+    "네온, 기계화"
+   ],
+   [
+    "장르·분위기",
+    "steampunk",
+    "증기기관, 톱니, 구리빛"
+   ],
+   [
+    "장르·분위기",
+    "gothic",
+    "중세의 어둠, 첨탑, 검은색"
+   ],
+   [
+    "장르·분위기",
+    "arcanepunk",
+    "마법 + 과학, 근대"
+   ],
+   [
+    "장르·분위기",
+    "noir",
+    "누아르. 어둡고 그림자 강조"
+   ],
+   [
+    "장르·분위기",
+    "horror visual",
+    "기괴하고 불안함"
+   ],
+   [
+    "장르·분위기",
+    "psychedelic",
+    "환각 같은 형광 소용돌이"
+   ],
+   [
+    "장르·분위기",
+    "surreal",
+    "비현실적이고 몽환적"
+   ],
+   [
+    "장르·분위기",
+    "ethereal",
+    "가볍고 빛나는 성스러운"
+   ],
+   [
+    "장르·분위기",
+    "gritty",
+    "거칠고 먼지 묻은 하드보일드"
+   ],
+   [
+    "장르·분위기",
+    "dreamy",
+    "흐릿하고 부드러운 꿈"
+   ],
+   [
+    "장르·분위기",
+    "ominous",
+    "불길한 긴장감"
+   ],
+   [
+    "장르·분위기",
+    "serene",
+    "고요하고 평화로운"
+   ],
+   [
+    "장르·분위기",
+    "vibrant atmosphere",
+    "활기찬 공기감"
+   ],
+   [
+    "장르·분위기",
+    "foggy",
+    "안개 자욱"
+   ],
+   [
+    "장르·분위기",
+    "starry night",
+    "별 밤(고흐 또는 진짜 밤하늘)"
+   ],
+   [
+    "장르·분위기",
+    "melancholic",
+    "우울하고 차분"
+   ],
+   [
+    "장르·분위기",
+    "nostalgic",
+    "옛날 생각나는 따뜻함"
+   ],
+   [
+    "디지털·레트로",
+    "8-bit",
+    "패미컴 그래픽"
+   ],
+   [
+    "디지털·레트로",
+    "16-bit",
+    "슈퍼패미컴 그래픽"
+   ],
+   [
+    "디지털·레트로",
+    "retro art",
+    "포괄적 레트로"
+   ],
+   [
+    "디지털·레트로",
+    "vectored",
+    "벡터 그래픽"
+   ],
+   [
+    "디지털·레트로",
+    "vector art",
+    "로고·아이콘처럼 깔끔한 면"
+   ],
+   [
+    "디지털·레트로",
+    "chibi",
+    "SD 비율"
+   ],
+   [
+    "디지털·레트로",
+    "super deformed",
+    "SD 비율"
+   ],
+   [
+    "디지털·레트로",
+    "ms paint",
+    "그림판 느낌 (mspaint와 결과가 다름)"
+   ],
+   [
+    "디지털·레트로",
+    "mspaint",
+    "그림판 느낌 (ms paint와 결과가 다름)"
+   ],
+   [
+    "디지털·레트로",
+    "lowres",
+    "저해상도 느낌(퀄리티 태그 빼고)"
+   ],
+   [
+    "디지털·레트로",
+    "low poly",
+    "각진 초기 3D(퀄리티 태그 빼고)"
+   ],
+   [
+    "디지털·레트로",
+    "diorama",
+    "축소 모형 전시"
+   ],
+   [
+    "디지털·레트로",
+    "tilt-shift",
+    "미니어처처럼 위아래 흐림"
+   ],
+   [
+    "디지털·레트로",
+    "fisheye",
+    "어안 렌즈"
+   ],
+   [
+    "디지털·레트로",
+    "anamorphic",
+    "와이드 렌즈 가로 빛 번짐"
+   ],
+   [
+    "디지털·레트로",
+    "glitch art",
+    "화면 깨짐 예술"
+   ],
+   [
+    "디지털·레트로",
+    "datamosh",
+    "동영상 압축 오류 뭉개짐"
+   ],
+   [
+    "디지털·레트로",
+    "vaporwave",
+    "80년대, 석고상, 네온 핑크"
+   ],
+   [
+    "디지털·레트로",
+    "frutiger aero",
+    "2000년대 중반 물방울·유리 질감"
+   ],
+   [
+    "디지털·레트로",
+    "y2k",
+    "2000년 전후 메탈릭·사이버"
+   ],
+   [
+    "디지털·레트로",
+    "skeumorphism",
+    "실제 재질을 흉내 낸 UI"
+   ],
+   [
+    "디지털·레트로",
+    "flat design",
+    "평면 디자인"
+   ],
+   [
+    "디지털·레트로",
+    "material design",
+    "종이 층·그림자 디자인"
+   ],
+   [
+    "디지털·레트로",
+    "90s style",
+    "90년대 애니·일러스트"
+   ],
+   [
+    "디지털·레트로",
+    "2000s style",
+    "2000년대 애니·일러스트"
+   ],
+   [
+    "디지털·레트로",
+    "doodle",
+    "끄적인 낙서"
+   ],
+   [
+    "디지털·레트로",
+    "rough sketch",
+    "형태만 잡은 스케치"
+   ],
+   [
+    "디지털·레트로",
+    "monochrome sketch",
+    "단색 스케치"
+   ],
+   [
+    "디지털·레트로",
+    "messy",
+    "정리 안 된"
+   ],
+   [
+    "디지털·레트로",
+    "graffiti",
+    "그라피티"
+   ],
+   [
+    "디지털·레트로",
+    "stencil",
+    "스텐실(뱅크시)"
+   ],
+   [
+    "디지털·레트로",
+    "woodblock print style",
+    "목판화"
+   ],
+   [
+    "디지털·레트로",
+    "kirigami",
+    "종이 오려 만든 입체"
+   ],
+   [
+    "디지털·레트로",
+    "papercraft",
+    "종이 모형"
+   ],
+   [
+    "디지털·레트로",
+    "origami style",
+    "종이접기"
+   ],
+   [
+    "디지털·레트로",
+    "illustration",
+    "일반 삽화"
+   ],
+   [
+    "디지털·레트로",
+    "year 2021, year 2022, year 2023, year 2024, year 2025",
+    "그해 유행한 화풍·패션"
+   ],
+   [
+    "색감",
+    "colorful",
+    "알록달록"
+   ],
+   [
+    "색감",
+    "dark",
+    "어둡고 무거운 톤"
+   ],
+   [
+    "색감",
+    "limited palette",
+    "2~3색 제한, 세련됨"
+   ],
+   [
+    "색감",
+    "partially colored",
+    "흑백에 일부만 채색"
+   ],
+   [
+    "색감",
+    "spot color",
+    "눈·피 등 한 곳만 강한 색"
+   ],
+   [
+    "색감",
+    "monochrome",
+    "한 색 계열"
+   ],
+   [
+    "색감",
+    "greyscale",
+    "완전 흑백"
+   ],
+   [
+    "색감",
+    "monochromatic",
+    "단색 계열 배색"
+   ],
+   [
+    "색감",
+    "pale color",
+    "창백하고 옅음"
+   ],
+   [
+    "색감",
+    "pastel colors",
+    "파스텔"
+   ],
+   [
+    "색감",
+    "high contrast",
+    "대비 강함"
+   ],
+   [
+    "색감",
+    "sepia",
+    "빛바랜 갈색"
+   ],
+   [
+    "색감",
+    "desaturated",
+    "물 빠진 색"
+   ],
+   [
+    "색감",
+    "duotone",
+    "대비되는 두 색"
+   ],
+   [
+    "색감",
+    "gradient",
+    "그라데이션 강조"
+   ],
+   [
+    "색감",
+    "muted color",
+    "차분하고 탁함"
+   ],
+   [
+    "색감",
+    "warm colors",
+    "난색"
+   ],
+   [
+    "색감",
+    "cool colors",
+    "한색"
+   ],
+   [
+    "색감",
+    "low contrast",
+    "흐릿하고 부드러움"
+   ],
+   [
+    "색감",
+    "iridescent",
+    "무지개 광택"
+   ],
+   [
+    "색감",
+    "neon theme",
+    "형광 야광"
+   ],
+   [
+    "색감",
+    "black theme, white theme, red theme, orange theme, yellow theme, green theme, skyblue theme, navy theme, purple theme, pink theme, gold theme, silver theme, grey theme",
+    "그 색 위주 테마"
+   ],
+   [
+    "색감",
+    "greyscale, partially colored, spot color on eyes",
+    "흑백에 눈만 색"
+   ],
+   [
+    "색감 보정",
+    "0.7::vibrant colors::, 1.3::soft colors::, 1.1::muted tones::",
+    "너무 쨍할 때"
+   ],
+   [
+    "색감 보정",
+    "1.4::vivid colors::, 1.2::rich colors::",
+    "너무 탁할 때"
+   ],
+   [
+    "색감 보정",
+    "1.5::pastel colors::, -1.0::vibrant colors::, -1.0::high contrast::",
+    "파스텔 강제"
+   ],
+   [
+    "조명·효과",
+    "backlighting",
+    "역광, 후광·실루엣"
+   ],
+   [
+    "조명·효과",
+    "bloom",
+    "빛 번짐"
+   ],
+   [
+    "조명·효과",
+    "bokeh",
+    "빛망울"
+   ],
+   [
+    "조명·효과",
+    "chromatic aberration",
+    "색수차"
+   ],
+   [
+    "조명·효과",
+    "depth of field",
+    "배경 흐림"
+   ],
+   [
+    "조명·효과",
+    "diffraction spikes",
+    "십자 빛 갈라짐"
+   ],
+   [
+    "조명·효과",
+    "drop shadow",
+    "디자인적 그림자"
+   ],
+   [
+    "조명·효과",
+    "emphasis lines",
+    "만화 강조선"
+   ],
+   [
+    "조명·효과",
+    "glitch",
+    "디지털 노이즈"
+   ],
+   [
+    "조명·효과",
+    "lens flare",
+    "렌즈 플레어"
+   ],
+   [
+    "조명·효과",
+    "motion blur",
+    "움직임 흐림"
+   ],
+   [
+    "조명·효과",
+    "soft focus",
+    "뿌연 몽환 필터"
+   ],
+   [
+    "조명·효과",
+    "vignette",
+    "네 귀퉁이 어둡게"
+   ],
+   [
+    "조명·효과",
+    "film grain",
+    "필름 입자"
+   ],
+   [
+    "조명·효과",
+    "film emulation",
+    "영화 필름 색감"
+   ],
+   [
+    "조명·효과",
+    "glow",
+    "물체 발광"
+   ],
+   [
+    "조명·효과",
+    "distortion",
+    "공간 왜곡"
+   ],
+   [
+    "조명·효과",
+    "cinematic lighting",
+    "영화 같은 조명 (생각 없이 써도 좋음)"
+   ],
+   [
+    "조명·효과",
+    "dramatic lighting",
+    "극적인 명암"
+   ],
+   [
+    "조명·효과",
+    "rim lighting",
+    "테두리 하이라이트"
+   ],
+   [
+    "조명·효과",
+    "soft lighting",
+    "부드럽게 퍼지는 빛"
+   ],
+   [
+    "조명·효과",
+    "natural lighting",
+    "자연광"
+   ],
+   [
+    "조명·효과",
+    "volumetric lighting",
+    "먼지·안개에 산란되는 빛 (생각 없이 써도 좋음)"
+   ],
+   [
+    "조명·효과",
+    "god rays",
+    "빛 기둥"
+   ],
+   [
+    "조명·효과",
+    "neon lighting",
+    "네온 조명"
+   ],
+   [
+    "조명·효과",
+    "dramatic shadows",
+    "깊고 짙은 그림자"
+   ],
+   [
+    "조명·효과",
+    "glowing edges",
+    "네온처럼 빛나는 외곽"
+   ],
+   [
+    "조명·효과",
+    "scanlines",
+    "브라운관 가로줄"
+   ],
+   [
+    "조명·효과",
+    "vhs",
+    "비디오테이프 노이즈"
+   ],
+   [
+    "조명·효과",
+    "sunset lighting",
+    "노을빛"
+   ],
+   [
+    "배경",
+    "location",
+    "실내든 밖이든 \"아무튼 배경 그려\""
+   ],
+   [
+    "배경",
+    "3::3d background, photo background, ai-generated background, back lighting, screenshot background, game screenshot background, morning, atmospheric perspective::",
+    "배경 퀄 올리기"
+   ],
+   [
+    "배경",
+    "transparent background, simple background, studio lighting, -2.0::detailed background::",
+    "배경 지우고 인물 집중"
+   ],
+   [
+    "배경",
+    "1.5::intricate background::, photo background, volumetric fog",
+    "배경 강조"
+   ],
+   [
+    "샷",
+    "extreme close-up",
+    "눈·입 등 한 부위를 꽉 채움"
+   ],
+   [
+    "샷",
+    "close-up",
+    "얼굴 위주, 표정"
+   ],
+   [
+    "샷",
+    "bust shot",
+    "가슴 위~얼굴 1"
+   ],
+   [
+    "샷",
+    "portrait",
+    "가슴 위~얼굴 2"
+   ],
+   [
+    "샷",
+    "upper body",
+    "허리 위 상반신. 가장 무난"
+   ],
+   [
+    "샷",
+    "cowboy shot",
+    "무릎·허벅지 중간 위"
+   ],
+   [
+    "샷",
+    "kneeling",
+    "무릎 꿇은 모습 전체"
+   ],
+   [
+    "샷",
+    "full body",
+    "머리부터 발끝까지"
+   ],
+   [
+    "샷",
+    "long shot",
+    "인물 작게, 배경 넓게 1"
+   ],
+   [
+    "샷",
+    "wide shot",
+    "인물 작게, 배경 넓게 2"
+   ],
+   [
+    "앵글",
+    "eye-level shot",
+    "눈높이"
+   ],
+   [
+    "앵글",
+    "high angle",
+    "내려다봄"
+   ],
+   [
+    "앵글",
+    "from above",
+    "내려다봄"
+   ],
+   [
+    "앵글",
+    "bird's-eye view",
+    "아주 높은 곳에서 수직으로"
+   ],
+   [
+    "앵글",
+    "low angle",
+    "올려다봄"
+   ],
+   [
+    "앵글",
+    "from below",
+    "올려다봄"
+   ],
+   [
+    "앵글",
+    "worm's-eye view",
+    "바닥에서 극단적으로 올려다봄"
+   ],
+   [
+    "앵글",
+    "dutch angle",
+    "기울인 화면. 불안·긴장·역동"
+   ],
+   [
+    "앵글",
+    "profile",
+    "옆모습"
+   ],
+   [
+    "앵글",
+    "from side",
+    "옆모습"
+   ],
+   [
+    "앵글",
+    "from behind",
+    "등 뒤에서 (얼굴 프롬 빼기)"
+   ],
+   [
+    "앵글",
+    "back view",
+    "등 뒤에서 (얼굴 프롬 빼기)"
+   ],
+   [
+    "앵글",
+    "dynamic angle",
+    "역동적이고 과장된 앵글"
+   ],
+   [
+    "앵글",
+    "three quarter view",
+    "3/4 각도. 정사각 그림에 움직임"
+   ],
+   [
+    "시선",
+    "looking at viewer",
+    "보는 사람을 똑바로"
+   ],
+   [
+    "시선",
+    "looking away",
+    "다른 곳을 봄"
+   ],
+   [
+    "시선",
+    "looking back",
+    "뒤돌아봄"
+   ],
+   [
+    "시선",
+    "eye contact",
+    "눈 맞춤"
+   ],
+   [
+    "특수 구도",
+    "dating sim",
+    "미연시 대화창 구도"
+   ],
+   [
+    "특수 구도",
+    "selfie",
+    "셀카"
+   ],
+   [
+    "특수 구도",
+    "mirror",
+    "거울에 비친 모습 찍기"
+   ],
+   [
+    "특수 구도",
+    "reflection",
+    "유리·물·거울에 비침"
+   ],
+   [
+    "특수 구도",
+    "across table",
+    "테이블 사이 마주 앉음"
+   ],
+   [
+    "특수 구도",
+    "upside-down",
+    "거꾸로"
+   ],
+   [
+    "특수 구도",
+    "rule of thirds",
+    "3분할. 인물을 한쪽에, 가로 그림에 좋음"
+   ],
+   [
+    "눈·피부·체형",
+    "-1.2::white highlight in eyes::, detailed iris",
+    "눈빛이 과할 때 차분하고 깊은 눈"
+   ],
+   [
+    "눈·피부·체형",
+    "mature eye",
+    "눈가 잔주름"
+   ],
+   [
+    "눈·피부·체형",
+    "tear troughs",
+    "눈물 고랑"
+   ],
+   [
+    "눈·피부·체형",
+    "harame",
+    "날카로운 눈매"
+   ],
+   [
+    "눈·피부·체형",
+    "bags under eyes",
+    "다크서클"
+   ],
+   [
+    "눈·피부·체형",
+    "cloud shaped eyebrows",
+    "구름 눈썹"
+   ],
+   [
+    "눈·피부·체형",
+    "1.3::matte skin::",
+    "뽀송한 무광 피부"
+   ],
+   [
+    "눈·피부·체형",
+    "1.3::glossy skin::",
+    "오일 바른 광택 피부"
+   ],
+   [
+    "눈·피부·체형",
+    "subsurface scattering, realistic skin texture, pores",
+    "리얼한 피부 (pores가 세면 노안 → young과 같이)"
+   ],
+   [
+    "눈·피부·체형",
+    "small head, curvy, venus body, broad shoulders, wide hips, thick thighs",
+    "체형 모음 (curvy·chubby·fat 순으로 살집)"
+   ],
+   [
+    "레트로 느낌",
+    "faux retro artstyle, retro artstyle, film grain, 2000s (style), ligne claire, -1.5::flat color::",
+    "레트로 그림체"
+   ],
+   [
+    "퀄리티",
+    "masterpiece",
+    "걸작 수준"
+   ],
+   [
+    "퀄리티",
+    "best quality",
+    "가장 흔한 품질 태그"
+   ],
+   [
+    "퀄리티",
+    "amazing quality",
+    "best quality와 비슷"
+   ],
+   [
+    "퀄리티",
+    "very aesthetic",
+    "균형 잡힌 미감"
+   ],
+   [
+    "퀄리티",
+    "best illustration",
+    "최고의 일러스트"
+   ],
+   [
+    "퀄리티",
+    "novel illustration",
+    "소설 삽화처럼 정돈"
+   ],
+   [
+    "퀄리티",
+    "highres",
+    "고해상도"
+   ],
+   [
+    "퀄리티",
+    "absurdres, incredibly absurdres",
+    "초고해상도"
+   ],
+   [
+    "퀄리티",
+    "ultra-detailed",
+    "매우 세밀"
+   ],
+   [
+    "퀄리티",
+    "intricate details",
+    "정교한 디테일"
+   ],
+   [
+    "퀄리티",
+    "solo artist",
+    "한 작가가 그린 듯 일관된 그림체"
+   ],
+   [
+    "퀄리티",
+    "artist collaboration",
+    "여러 작가 섞임 (음수 가중치·네거티브로 씀)"
+   ],
+   [
+    "네거티브",
+    "worst quality, bad quality, low quality, lowres, blurry",
+    "저품질·흐림"
+   ],
+   [
+    "네거티브",
+    "jpeg artifacts, scan artifacts",
+    "압축·스캔 노이즈"
+   ],
+   [
+    "네거티브",
+    "dithering, halftone, screentones",
+    "인쇄·도트 패턴"
+   ],
+   [
+    "네거티브",
+    "film grain, chromatic aberration",
+    "필름 노이즈·색수차"
+   ],
+   [
+    "네거티브",
+    "text, logo, watermark, signature, artist name",
+    "글자·서명"
+   ],
+   [
+    "네거티브",
+    "blank page",
+    "흰 페이지"
+   ],
+   [
+    "네거티브",
+    "bad anatomy, mutation, deformed, distorted, disfigured",
+    "인체 이상"
+   ],
+   [
+    "네거티브",
+    "bad hands, extra digits, fewer digits",
+    "손·손가락 개수"
+   ],
+   [
+    "네거티브",
+    "bad face, mob face, bad eyes",
+    "어색한·개성 없는 얼굴, 이상한 눈"
+   ],
+   [
+    "네거티브",
+    "bad proportions, amputee, bad perspective",
+    "비율·절단·원근"
+   ],
+   [
+    "네거티브",
+    "multiple views",
+    "여러 시점이 섞임"
+   ],
+   [
+    "네거티브",
+    "unfinished, incomplete, displeasing, unsatisfactory",
+    "미완성·불만족"
+   ],
+   [
+    "네거티브",
+    "toon (style), 4koma, 2koma",
+    "특정 만화 연출"
+   ],
+   [
+    "네거티브",
+    "too many watermarks, variant set",
+    "워터마크·체형/얼굴/색 변형"
+   ],
+   [
+    "네거티브",
+    "multiple girls, extra girls",
+    "가로 그림에 인물이 하나 더 생길 때"
+   ]
+  ],
+  "presets": {
+   "pos": "solo artist, -5.3:artist collaboration::, year 2024, year 2023, year 2022, year 2021, -1::clean text::, -1::flat color::, natural, incredibly absurdres, very aesthetic, highres, masterpiece, best quality, amazing quality, -3::simple illustration::, best illustration, novel illustration",
+   "neg": "blank page, text, logo, watermark, too many watermarks, reference, signature, artist name, dated, artistic error, scan artifacts, jpeg artifacts, upscaled, aliasing, film grain, heavy film grain, dithering, chromatic aberration, digital dissolve, halftone, screentones, artist:xinzoruo, artist:milkpanda, artist:kurukurumagical, artist collaboration, one-hour drawing challenge, toon (style), 1990s (style), 4koma, 2koma, mutation, deformed, distorted, disfigured, bad anatomy, unnatural hair, bad face, mob face, bad eyes, empty eyes, bad proportions, bad limbs, amputee, bad arm, bad hands, bad hand structure, extra digits, fewer digits, bad leg, extra leg, distorted composition, bad perspective, multiple views, disorganized colors, unfinished, incomplete, displeasing, very displeasing, unsatisfactory, inadequate, deficient, subpar, poor, blurry, lowres, worst quality, bad quality, fewer details, bad portrait, bad illustration"
+  }
+ }
+}
