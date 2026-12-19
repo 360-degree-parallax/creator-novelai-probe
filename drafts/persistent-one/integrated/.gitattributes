@@ -1,0 +1,4 @@
+worker/* -text whitespace=cr-at-eol
+SHA256SUMS -text
+BASELINE-README.md -text whitespace=cr-at-eol
+deployment-reference.json -text whitespace=cr-at-eol
