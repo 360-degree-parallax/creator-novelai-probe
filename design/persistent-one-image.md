@@ -19,7 +19,7 @@
 ## 2. 바꾼 뒤의 구조
 
 ```
-jobs/<job-id>.json  ──PR 검토·병합(=프롬프트 승인)──▶ main
+대화에서 무트 승인(=프롬프트 승인) ──듀가 jobs/<job-id>.json을 main에 직접 커밋──▶ main
 무트: Actions ▸ "NovelAI one image" ▸ job-id 입력 ▸ confirm 칸에 job-id 재입력 ▸ Run   (=한 장 실행 승인)
 워크플로 ─OIDC(고정 audience)─▶ Worker /_dex/novelai/one ─▶ NovelAI
                                    └ D1 원장: job-id당 1회만 통과
@@ -35,11 +35,11 @@ jobs/<job-id>.json  ──PR 검토·병합(=프롬프트 승인)──▶ main
   - audience는 `urn:parallax:creator-novelai:one` 하나로 고정한다.
 - **Worker 핀:**
   - 유지: 저장소 id, private, `workflow_ref = …/novelai-one.yml@refs/heads/main`, 소유자 actor_id.
-  - 제거: **워크플로 SHA 핀.** 커밋할 때마다 재배포해야 하는 원인이기 때문이다. 대신 main 브랜치 보호(PR 필수, 강제 push 금지)로 같은 수준의 통제를 한다.
+  - 제거: **워크플로 SHA 핀.** 커밋할 때마다 재배포해야 하는 원인이기 때문이다. 대신 main 브랜치 보호(force-push·삭제 차단)와 무트의 대화 승인·직접 Run으로 통제한다.
 - **D1 원장 1개:** `ledger.sql`을 확장한다. 키는 `job_id`이고 `payload_sha256`과 `run_id`를 함께 기록한다. 같은 job-id는 영구히 1회만 통과하며, 타임아웃이 나도 슬롯은 소비된 것으로 본다.
 
 ### 이미지마다 하는 것 (Cloudflare 로그인 없음)
-1. 듀가 `jobs/<job-id>.json`을 PR로 올린다. 무트가 프롬프트를 보고 병합한다.
+1. 듀가 대화에 대상·프롬프트·negative·해상도·Anlas 차감 가능성을 보여준다. 무트가 대화에서 승인하면 듀가 `jobs/<job-id>.json`을 main에 직접 커밋한다. (PR 없음)
 2. 무트가 Actions 화면에서 한 번 실행한다. NovelAI가 요구하는 사람 주도 실행 조건을 여기서 충족한다.
 3. 듀가 Artifact를 받아서 해상도와 외형을 확인하고 원래 대화에 첨부한다.
 
@@ -69,6 +69,8 @@ jobs/<job-id>.json  ──PR 검토·병합(=프롬프트 승인)──▶ main
 **검토된 job인지 확인하는 방법:** Worker는 요청 본문을 그대로 믿지 않는다. 워크플로가 체크아웃한 main의 `jobs/<id>.json` 내용 해시(`payload_sha256`)를 원장에 기록하고 응답에도 돌려준다. 그래서 어떤 파일로 실행됐는지 사후에 추적할 수 있다.
 
 ## 4. 아직 남은 위험 (승인이 필요한 부분)
+
+- **`actor_id` 확인은 GitHub 계정을 증명할 뿐 사람을 증명하지 않는다.** 무트와 에이전트가 같은 계정을 쓰므로, 에이전트는 `generate`를 절대 실행하지 않는다. Run은 무트가 직접 누른다.
 
 - **NovelAI가 "0 Anlas 보장" API를 제공하지 않는다.** 기존 HANDOFF와 같은 결론이다. 3절의 파라미터 제한은 조건을 맞추는 장치일 뿐 차감이 없다는 보증은 아니다. 실행 전에 Anlas가 차감될 수 있다고 알리는 확인 단계를 유지한다.
 - **배포 전에 할 일:**
