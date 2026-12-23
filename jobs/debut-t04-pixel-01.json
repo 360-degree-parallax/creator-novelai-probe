@@ -1,0 +1,14 @@
+{
+  "id": "debut-t04-pixel-01",
+  "purpose": "DEBUT 탁이현 픽셀 인장 시안",
+  "model": "nai-diffusion-4-5-full",
+  "steps": 28,
+  "scale": 4.7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "width": 1024,
+  "height": 1024,
+  "seed": 24041221,
+  "prompt": "3::pixel art::, 2::dithering, limited palette, hard pixel edges::, 1.5::retro game portrait, black outline, cel shading::, checkerboard shadows, crisp stepped contours, 1boy, solo, adult male, handsome korean idol, anime style, bust, three-quarter view, looking at viewer, full hair visible, white background, black tousled wavy hair, long bangs over brows, heavy-lidded large dark eyes, thin round silver glasses, single wired earbud, oversized black hoodie",
+  "negative": "photorealistic, 3d, painterly, smooth gradients, airbrush, blurry, anti-aliasing, noise, chibi, full body, cropped head, multiple views, text, logo, watermark, frame"
+}
