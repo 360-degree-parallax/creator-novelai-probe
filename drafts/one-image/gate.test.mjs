@@ -52,7 +52,7 @@ test('preflight gives only normalized eligibility, never claims an enforced free
 test('browser, host options, bad signatures, wrong owner, workflow pin, repeated runner and scheduled claims are denied',async()=>{
  const f=fixture();assert.equal((await f.handler(request('eligibility',{}, {Origin:'https://public.example'}))).status,403);
  assert.equal((await f.handler(request('eligibility?x=1'))).status,403);
- for(const patch of [{actor_id:'9'},{repository_id:'9'},{repository_visibility:'public'},{workflow_sha:'b'.repeat(40)},
+ for(const patch of [{actor_id:'9'},{repository_id:'9'},{repository_visibility:'internal'},{repository_visibility:undefined},{workflow_sha:'b'.repeat(40)},
   {workflow_ref:config.workflowRef.replace('one','verify')},{run_attempt:'2'},{event_name:'schedule'},{aud:'other'}]){
    const f=fixture({verifySignedClaims:async()=>({...claims,...patch})});
    assert.equal((await f.handler(request())).status,403);assert.equal(f.counts.subscription,0);

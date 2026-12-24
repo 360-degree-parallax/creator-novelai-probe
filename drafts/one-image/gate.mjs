@@ -13,7 +13,7 @@ const configured=c=>num(c.repositoryId)&&num(c.ownerActorId)&&/^[a-f0-9]{40}$/.t
   /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/\.github\/workflows\/novelai-one\.yml@refs\/heads\/main$/.test(c.workflowRef??'');
 function allowed(c,p){
   return p?.iss==='https://token.actions.githubusercontent.com' && p.aud===AUDIENCE
-    && p.repository_visibility==='private' && p.repository_id===c.repositoryId
+    && (p.repository_visibility==='private'||p.repository_visibility==='public') && p.repository_id===c.repositoryId
     && p.actor_id===c.ownerActorId && p.workflow_ref===c.workflowRef && p.workflow_sha===c.workflowSha
     && p.ref==='refs/heads/main' && p.event_name==='workflow_dispatch' && p.run_attempt==='1' && num(p.run_id);
 }
