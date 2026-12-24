@@ -23,6 +23,7 @@
 357,작업,LINK 인연 프로필 p07-later,건반을 치는 프로필 사진,"작업실, 낮",original/357.png,background/studio-S.png,1024x1024,
 365,작업,LINK 인연 프로필 p15-later,프로필 사진. 책을 든 인물,"책장 있는 방, 낮",original/365.png,background/study-S.png,1024x1024,
 378,작업,촬영 스태프,촬영 스태프 얼굴,촬영장,original/378.png,background/set-S.png,1024x1024,
+379,작업,기획자,방송 기획자 얼굴,방송국 회의실,original/379.png,background/meeting-S.png,1024x1024,
 385,작업,작가,작가 얼굴,"책장 있는 방, 낮",original/385.png,background/study-S.png,1024x1024,
 2,작업,b01,촬영 사이 승재가 휴대폰 게임을 하는 낮 장면,"대기실 소파, 낮",original/002.png,background/wait-W.png,1216x832,검은 옷이 배경과 붙음
 3,작업,b02,촬영이 끝나고 짐을 싣는 동안 차 뒷자리에서 노트북을 연 장면,"승합차 뒷자리, 낮",original/003.png,background/van-W.png,1216x832,검은 옷이 배경과 붙음
@@ -38,7 +39,6 @@
 380,작업,프로듀서,프로듀서 얼굴,녹음 조정실,original/380.png,background/control-S.png,1024x1024,검은 옷이 배경과 붙음
 82,배경 대기,작업실 흡음재 앞에서 얼굴만 크게 찍은 승재,작업실 흡음재 앞에서 찍은 얼굴 사진,"녹음 부스, 낮",original/082.png,,1024x1024,
 166,배경 대기,녹음,녹음 장면. 지금은 갈색 벽,"녹음 부스, 낮",original/166.png,,1216x832,
-379,배경 대기,기획자,방송 기획자 얼굴,방송국 회의실,original/379.png,,1024x1024,
 1,배경 대기,take-t01,녹음실 장면,"녹음 부스, 낮",original/001.png,,1216x832,검은 옷이 배경과 붙음
 12,확인 필요,t01-0,영상 편집 중 조는 장면. 밤이라면 그대로,"작업실, 낮",original/012.png,background/studio-W.png,1216x832,
 37,확인 필요,b17-t03,작가와 통화하는 사무실 장면. 창밖 야경이 보여 그대로 둬도 됨,"사무실, 저녁 불빛",original/037.png,background/officepm-W.png,1216x832,
