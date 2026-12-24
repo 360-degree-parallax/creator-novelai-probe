@@ -12,5 +12,5 @@
 ## 규칙
 - 한 번 쓴 job-id는 영구히 소모된다(타임아웃 포함). 다시 만들려면 새 id의 새 파일을 쓴다.
 - 허용 필드는 `id, purpose(선택), model, width, height, steps, scale, sampler, noise_schedule, seed, prompt, negative`뿐이다. 그 밖의 필드(이미지·레퍼런스·n_samples 등)가 있으면 Worker가 400으로 거절한다.
-- 크기는 832x1216, 1216x832, 1024x1024만, `steps`는 28 이하, 프롬프트는 각 2000자 이하.
+- 크기는 832x1216, 1216x832, 1024x1024만, `steps`는 28 이하, 프롬프트와 네거티브는 각 4000자 이하(2026-12-24 한도 상향). V4.5는 약 512토큰까지만 읽는다.
 - `jobs/example-*.json`은 형식 예시일 뿐이며 승인된 프롬프트가 아니다.
