@@ -1,0 +1,14 @@
+{
+  "id": "debut-t20-retro-01",
+  "purpose": "안준희 레트로 반신 시안",
+  "model": "nai-diffusion-4-5-full",
+  "width": 832,
+  "height": 1216,
+  "scale": 5,
+  "steps": 28,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 24041220,
+  "prompt": "1boy, solo, 3.6::pixel art::, 1990s Japanese PC-98 visual novel character sprite, 2::cowboy shot, standing, from head to mid thighs, hips visible, both elbows in frame::, centered, entire hair visible, 1.35::handsome adult man, athletic lean build, small head, wide shoulders, long torso, masculine angular jawline, narrow eyes, straight nose::, fair peach skin, slight blush, 1.55::bright crimson red swept tousled waves, short nape, amber eyes, relaxed brows, witty gentle closed smile, facing viewer, both hands in pants pockets, black zip track jacket with grey shoulder panels over black tee, black track pants::, simple white background, 2.6::crisp dark pixel outlines, stair stepped jaw and eyelids, clustered square pixels, checkerboard dithering::, limited color ramps, three tone cel shadows, solid dark hair shadows, broken pixel highlights, small dither patches on neck and fabric, clean facial planes, full color, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, -5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+  "negative": "blurry outlines, airbrush, smooth gradients, anti-aliasing, glossy skin, watercolor, painterly rendering, vector art, photorealistic, 3d, film grain, noise overlay, freckles, chibi, oversized head, cropped hair, cropped elbows, cropped hips, multiple views, duplicate, text, watermark, logos, extra fingers, malformed hands, close-up, headshot, bowl cut, beard, stubble, sneer, angry, delinquent, tattoos, piercings, red jacket"
+}
