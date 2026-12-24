@@ -1,0 +1,14 @@
+{
+  "id": "debut-w01-ceo-call-01",
+  "purpose": "DEBUT Week 1 first CG - stairwell phone call",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1408,
+  "height": 704,
+  "steps": 28,
+  "scale": 4.7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 24412026,
+  "prompt": "3.4::pixel art::,\n\n1boy, solo, mature male, broad shoulders, short messy swept back black hair, blue highlights, loose forelock, thick black eyebrows, narrow blue eyes, light chin stubble, navy suit jacket, light blue dress shirt, open collar, loose blue necktie,\n\nholding a black smartphone to his left ear, looking at viewer, closed mouth, one corner of his mouth raised, relaxed eyebrows, upper body, standing on an indoor stair landing, off-center to the right, bare teal metal door, worn cream walls, window on the left, dappled morning sunlight\n\n, 2.2::pixelated, crisp dark pixel outlines, dithering::, sharp stepped edges, checkerboard shading, full color, clean lines, lineart, flat color, cell shading, korean webtoon, bright neutral lighting, warm cel shadows, flat cel shading, detailed face, detailed eyes, very aesthetic, masterpiece, \n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+  "negative": "low quality, blurry, bad anatomy, bad hands, extra fingers, multiple boys, angry, frown, clenched teeth, open mouth, text, watermark, signature, speech bubble, poster, notice, paper on door"
+}
