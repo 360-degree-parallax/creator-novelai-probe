@@ -1,0 +1,14 @@
+{
+  "id": "debut-t03-acting-b-01",
+  "purpose": "남도하 · 자기 흉내를 누가 따라 했을 때",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1024,
+  "height": 1024,
+  "scale": 5,
+  "steps": 28,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 24041203,
+  "prompt": "1boy, solo, handsome adult male idol, masculine facial structure, 2.8::pixel art::, square visual novel bust portrait, entire hair silhouette visible, head and shoulders, white background, crisp near-black stepped outlines, flat cel shading, sparse checkerboard dithering in clothing shadows, warm peach fair skin, small hatched blush, clean hair highlight clusters, full color, expressive eyes, clean shaven, 1.35::champagne blonde hair, voluminous swept bangs covering the eye on the right side of the image, one visible ice blue eye, long lashes, delicate sharp jawline, navy basketball jersey with white trim over a white short sleeve t-shirt::, 1.2::near frontal, head tilted back slightly, visible eyebrow arched, amused surprise, parted lips::",
+  "negative": "photorealistic, 3d render, airbrush, painterly, smooth gradients, sketch, blurry, monochrome, neon lighting, magenta skin, orange skin, beard, stubble, chibi, child, multiple people, multiple views, cut off hair, text, lettering, watermark, logo"
+}

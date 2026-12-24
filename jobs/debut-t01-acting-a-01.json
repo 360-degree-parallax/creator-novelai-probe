@@ -1,0 +1,14 @@
+{
+  "id": "debut-t01-acting-a-01",
+  "purpose": "표승재 · 재생을 멈춘 순간",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1024,
+  "height": 1024,
+  "scale": 5,
+  "steps": 28,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 24041201,
+  "prompt": "1boy, solo, handsome adult male idol, masculine facial structure, 2.8::pixel art::, square visual novel bust portrait, entire hair silhouette visible, head and shoulders, white background, crisp near-black stepped outlines, flat cel shading, sparse checkerboard dithering in clothing shadows, warm peach fair skin, small hatched blush, clean hair highlight clusters, full color, expressive eyes, clean shaven, 1.35::silver white hair, tousled small loose curls, flyaway locks, wispy bangs between brows, grey violet irises, heavy upper eyelids, slender tapered chin, black headphones around neck, black basketball jersey with double white piping over a white t-shirt::, 1.2::three-quarter view facing right, head level, eyes lowered off frame, relaxed brows, closed flat mouth::",
+  "negative": "photorealistic, 3d render, airbrush, painterly, smooth gradients, sketch, blurry, monochrome, neon lighting, magenta skin, orange skin, beard, stubble, chibi, child, multiple people, multiple views, cut off hair, text, lettering, watermark, logo"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "debut-t02-acting-c-01",
+  "purpose": "진태건 · 자기 차례가 돌아왔을 때",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1024,
+  "height": 1024,
+  "scale": 5,
+  "steps": 28,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 24041202,
+  "prompt": "1boy, solo, handsome adult male idol, masculine facial structure, 2.8::pixel art::, square visual novel bust portrait, entire hair silhouette visible, head and shoulders, white background, crisp near-black stepped outlines, flat cel shading, sparse checkerboard dithering in clothing shadows, warm peach fair skin, small hatched blush, clean hair highlight clusters, full color, expressive eyes, clean shaven, 1.35::black softly wavy layered hair, loose bangs between eyebrows, deep olive green irises, elongated gentle eyes, straight defined jaw, athletic broad shoulders, black track jacket with white shoulder stripes unzipped over a white t-shirt::, 1.2::front view, slightly lowered chin, steady direct gaze, focused brow, firm lower lip::",
+  "negative": "photorealistic, 3d render, airbrush, painterly, smooth gradients, sketch, blurry, monochrome, neon lighting, magenta skin, orange skin, beard, stubble, chibi, child, multiple people, multiple views, cut off hair, text, lettering, watermark, logo"
+}
