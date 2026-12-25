@@ -1,0 +1,14 @@
+{
+  "id": "debut-t84-284",
+  "purpose": "new scene 284 take 84",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1344,
+  "height": 768,
+  "steps": 28,
+  "scale": 7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 1209972748,
+  "prompt": "2.5::no humans::, scenery,\n\n1.4::lived-in apartment living room, sofa with cushions and blanket, low table with mugs and remote, bookshelf, floor fan, slippers, curtain, balcony with laundry rack and plants, trees outside::, 1.4::morning sunlight, soft green grey shadows::\n\n1.6::highly detailed background, intricate details, realistic materials, worn textures::, 1.3::foreground object framing, layered depth::, accurate perspective, visual novel background, 1.7::g-pen ink lineart, crisp dark outlines, varied line weight::, 1.4::natural colors, soft gradient light, light rays through window, reflections on metal and glass::, painterly cell shading, fine grain, cinematic composition, very aesthetic, masterpiece, absurdres,",
+  "negative": "3::1boy, 1girl, person, people, face, hands, silhouette::, 2::text, letters, logo, poster::, 1.8::empty room, minimalist, simple background, abstract, neon colors, monochrome tint::, 1.5::pixel art, mosaic, jagged edges::, photo, 3d render, sketch, unfinished, blurry, bloom, fisheye, warped lines, skewed perspective, floating objects, lowres, worst quality, bad quality, jpeg artifacts, watermark, signature, tatami, japanese room"
+}
