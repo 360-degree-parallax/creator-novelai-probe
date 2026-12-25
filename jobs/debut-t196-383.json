@@ -1,0 +1,14 @@
+{
+ "id": "debut-t196-383",
+ "purpose": "new scene 383 take 177",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1216,
+ "height": 832,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 4023185843,
+ "prompt": "1girl, solo, 2::pixel art::, 2::upper body::, centered, entire hair visible, 1.35::beautiful adult woman, 42 years old, narrow eyes, straight nose::, 1.5::fair peach skin, colored skin::, slight blush,\n\nshort black bob hair, rimless glasses, pearl earrings, navy suit jacket, white blouse,\n\noffice, warm lamp, white wall, wooden furniture, afternoon sunlight, bookshelf, colorful binders, green plants, window, blue sky, 1.6::holding pen, hand on chin::, calm smile, looking at viewer, detailed background, 1.3::rich colors, soft brown shadows::, 2.2::pixelated, crisp dark pixel outlines, dithering::, sharp stepped edges, checkerboard shading, full color, clean lines, lineart, flat color, cell shading, korean webtoon, bright neutral lighting, soft brown shadows, flat cel shading, detailed face, detailed eyes, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2025,-5::artist collaboration::,-5::unfinished::,1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::",
+ "negative": "1.8::yellow wall, orange background, yellow tint::, 1.5::pink skin, purple skin::, 1.5::fangs, logo::, lowres, artistic error, scan artifacts, worst quality, bad quality, jpeg artifacts, very displeasing, too many watermarks, blank page, blurry, photorealistic, 3d render, chibi, multiple boys, multiple views, oversized eyes, red eyes, text, signature, watermark, monochrome, greyscale, flat black hair silhouette, baby face, round cheeks, thin neck, child, opaque glasses, painterly, gradient shading, blurry outlines, sketch, monochrome, 2::orange skin, yellow skin, sunset, warm lighting::, airbrush, smooth gradients, turquoise hair, teal hair, orange face"
+}
