@@ -1,0 +1,14 @@
+{
+  "id": "debut-t55-321",
+  "purpose": "new scene 321 take 55",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1344,
+  "height": 768,
+  "steps": 28,
+  "scale": 7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 2479515524,
+  "prompt": "2.5::no humans::, scenery, wide shot,\n\n1.6::small dance practice room, wall mirror, natural oak wood floor, white wall, ballet bar, speaker, water bottles, window, bright daylight::, straight-on view, eye level, 1.3::natural local colors, soft contrast, neutral white light::, -2::blue tint, monochrome, neon colors::\n\n, 1.6::visual novel background, visual novel cg::, 2.6::g-pen lineart, ink lineart, crisp black outlines, varied line weight::, realistic proportions, accurate perspective, highly detailed, flat cell shading, korean webtoon, full color, very aesthetic, masterpiece,\n\n2::artist:bloodybeni::,1::artist:mery (yangmalgage)::,0.4::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,0.5::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+  "negative": "3::1boy, 1girl, person, people, face, hands, silhouette::, 2::text, letters, logo, poster::, 1.5::pixel art, mosaic, jagged edges::, photo, 3d render, painterly, watercolor, oil painting, sketch, unfinished, blurry, bloom, depth of field, film grain, fisheye, skewed perspective, warped lines, floating objects, cluttered, 2::blue theme, monochrome, limited palette, uncolored::, neon colors, oversaturated, lowres, worst quality, bad quality, jpeg artifacts, watermark, signature"
+}
