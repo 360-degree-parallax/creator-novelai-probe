@@ -1,0 +1,14 @@
+{
+ "id": "debut-t192b-704",
+ "purpose": "week one scene 704",
+ "model": "nai-diffusion-4-5-full",
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "width": 1216,
+ "height": 832,
+ "seed": 772500870,
+ "prompt": "1boy, solo, 3.25::pixel art::, 16-bit visual novel portrait, 2::close-up, face focus::, eye level, handsome adult man, 1.3::masculine face, angular jawline, straight nose, broad shoulders::, 1.65::light tan skin::, short dark brown hair, 1.8::hair slicked back, forehead::, olive green eyes, 1.5::jet black track jacket, white stripes on sleeves::, 1.6::one hand sweeping own hair back, looking at viewer::, 1.4::expectant smile, parted lips::, light sweat, simple background, off-white background, faint window frame, white halftone dots, no text, 2.2::pixelated, crisp dark pixel outlines, dithering::, sharp stepped edges, checkerboard shading, full color, clean lines, lineart, flat color, cell shading, korean webtoon, bright neutral lighting, soft brown shadows, flat cel shading, detailed face, detailed eyes, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline,close mouth, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "1.4::logo, emblem, jagged zipper::, 1.6::pink skin, purple skin, magenta::, lowres, artistic error, scan artifacts, worst quality, bad quality, jpeg artifacts, very displeasing, too many watermarks, blank page, blurry, photorealistic, 3d render, chibi, multiple boys, multiple views, oversized eyes, red eyes, text, signature, watermark, monochrome, greyscale, limited palette, flat black hair silhouette, baby face, round cheeks, thin neck, child, feminine, opaque glasses, painterly, gradient shading, blurry outlines, cropped head, sketch, monochrome, 2::orange skin, yellow skin, sunset, warm lighting::, airbrush, smooth gradients, turquoise hair, teal hair, orange face"
+}
