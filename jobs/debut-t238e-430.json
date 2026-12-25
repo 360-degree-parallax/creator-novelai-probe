@@ -1,0 +1,28 @@
+{
+ "id": "debut-t238e-430",
+ "purpose": "layout test",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 2780868849,
+ "prompt": "2boys, 2.6::pixel art::, 2::upper body, close together::, 1.35::two handsome adult men, same height, angular jawline, narrow eyes, straight nose::, 1.4::fair peach skin::,\n\n1.6::selfie, left man smiling, right man leaning in from edge, face half out of frame::, laughing, cozy room, window light, 1.4::detailed background::, 1.3::muted colors, soft brown shadows::, -2::green, orange skin, purple skin::\n\n, 1.8::crisp dark outlines::, 4.5::dithering::, bold outlines, checkerboard shading, full color, clean lines, lineart, cell shading, bright neutral lighting, flat cel shading, detailed face, detailed eyes, very aesthetic, masterpiece, \n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "1.6::solo, 3boys, crowd, extra person, same hair color, twins::, 1.5::fangs, sharp teeth::, 1.3::yellow skin, yellow tint::, 1.3::magenta skin, neon colors::, 2::greyscale, monochrome, spot color, colorless::, 1.5::jagged edges, mosaic::, long legs, mature male, muscular, close-up, portrait, realistic, doll, figure, multiple views, white outline, sketch, no lineart, blurry, film grain, text, logo, watermark, signature, speech bubble, animal ears, bad anatomy, bad hands, lowres, worst quality, bad quality\n\nhalftone, screentone, stippling, crosshatching, moiré pattern, grid overlay, checkerboard shading, posterization, people, human reflection, silhouette, readable text, watermark, interface, fisheye, skewed perspective, photorealistic, 3d render, thick black outlines, mosaic filter, limited color palette\n\nworst quality, low quality, lowres, blurry, unfinished, amateur,\nbad anatomy, bad proportions, bad hands, extra fingers, missing fingers, fused fingers, extra limbs, malformed hands, disfigured, distorted face, uneven eyes, cross-eyed, ugly face, asymmetrical eyes, 2::photorealistic::, 2::realistic western face::, 2::3d render::, hyperrealistic, live action, realistic skin pores, excessive facial wrinkles, overly prominent cheekbones, overly long face, exaggerated square jaw, huge chin, extremely pointed chin, tiny head, oversized head, exaggerated bodybuilder, excessive muscles, thick lips, excessively large eyes, chibi, child, toddler, underage, loli, 1girl, female, feminine, flat coloring, rough sketch, messy lineart, dull colors, oversaturated, modern clothing, zipper, multiple characters, duplicate, character sheet, cropped head, out of frame, text, watermark, signature\n\ntworst quality, low quality, lowres, blurry, jpeg artifacts, bad anatomy, malformed hands, extra limbs, fused bodies, duplicated foreground characters, distorted faces, deformed bodies,\n\n3::character reference sheet, character design sheet, standing sprite, expression sheet, turnaround, character showcase, glamour portrait, fashion editorial, passport photo::,\n\n2::plain background, simple background, white background, empty background, stiff posing, generic idle pose, repetitive composition, flat composition::,\n\nflat lighting, excessive bloom, oversaturated colors, neon colors, plastic skin, glossy 3d rendering, photorealistic, western cartoon, chibi, super deformed, unfinished environment, excessive depth of field, illegible artificial scenery, modern technology, modern clothing, text, watermark, signature, logo, speech bubble, comic panels, collage, game interface\n\nphotorealistic, realistic, semi-realistic, 3d, render,\nsmooth shading, airbrush, soft shading, smooth gradient,\nanti-aliasing, smooth lineart, vector art,\npainterly, watercolor, oil painting,\nsoft focus, blurry, bloom, excessive lighting,\nchibi, super deformed, miniature, small body,\nrpg sprite, sprite sheet, multiple views,\nchild, baby face, round face, large eyes,\nmuscular, thick neck, beard,\nstraight hair, long hair, yellow hair,\ncropped head, out of frame, extreme close-up,\ntext, watermark, logo,\nbad anatomy, bad hands, extra fingers",
+ "characters": [
+  {
+   "prompt": "boy, 1.2::short wavy platinum blond hair::, long bangs over one eye, ice blue eyes, light blue shirt, fair peach skin",
+   "negative": "silver hair, red hair, brown hair, slicked back hair",
+   "x": 0.3,
+   "y": 0.5
+  },
+  {
+   "prompt": "boy, messy wavy bright red hair, amber eyes, yellow hoodie, fair peach skin",
+   "negative": "white hair, brown hair, blond hair, slicked back hair",
+   "x": 0.7,
+   "y": 0.5
+  }
+ ]
+}
