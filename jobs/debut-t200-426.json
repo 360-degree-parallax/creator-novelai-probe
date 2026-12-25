@@ -1,0 +1,14 @@
+{
+ "id": "debut-t200-426",
+ "purpose": "group scene 426",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 3903480221,
+ "prompt": "4boys, 3::pixel art::, 1.6::upper body::, 1.4::four mature adult men, same height, narrow eyes, straight nose::, 1.4::fair peach skin, colored skin::,\n\n1.4::from left to right, first man wavy cool silver hair, violet eyes, black hoodie; second man short dark brown hair slicked back, forehead, olive green eyes, black track jacket; third man wavy champagne blond hair, ice blue eyes, white t-shirt; fourth man messy bright red hair, amber eyes, black zip-up jacket::,\n\n1.6::resting after practice, first man drinking water bottle, others wiping sweat with white towels::, bright dance practice room, white walls, big window, blue sky, green trees, light wood floor, 1.4::detailed background::, 1.3::rich natural colors::, 2.2::pixelated, crisp dark pixel outlines, dithering::, sharp stepped edges, checkerboard shading, full color, lineart, cell shading, korean webtoon, bright neutral lighting, soft brown shadows, flat cel shading, detailed face, detailed eyes, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2025,-5::artist collaboration::,-5::unfinished::,1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::",
+ "negative": "1.3::yellow wall, orange background::, 1.5::blue tint, cyan wall, blue skin::, 1.5::greyscale, grey skin, bruise::, 1.6::pink skin, purple skin::, 1.7::solo, 2boys, 3boys, 5boys, 6boys, crowd, extra person, fifth person, two brown haired men, same hair color, twins::, 1.4::height difference, logo::, lowres, artistic error, scan artifacts, worst quality, bad quality, jpeg artifacts, very displeasing, too many watermarks, blank page, blurry, photorealistic, 3d render, chibi, multiple views, oversized eyes, red eyes, text, signature, watermark, monochrome, greyscale, flat black hair silhouette, baby face, round cheeks, thin neck, child, feminine, opaque glasses, painterly, gradient shading, blurry outlines, cropped head, sketch, monochrome, 2::orange skin, yellow skin::, airbrush, smooth gradients, turquoise hair, teal hair, orange face"
+}
