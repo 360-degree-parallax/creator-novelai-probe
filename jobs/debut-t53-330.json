@@ -1,0 +1,14 @@
+{
+  "id": "debut-t53-330",
+  "purpose": "new scene 330 take 53",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1344,
+  "height": 768,
+  "steps": 28,
+  "scale": 7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 552088254,
+  "prompt": "2.5::no humans::, scenery, wide shot,\n\n1.6::korean dormitory living room, low table, grey sofa, small kitchen behind, window with balcony, laundry rack, bright daylight::, straight-on view, eye level, 1.3::muted natural colors, neutral white light::, -1.5::green tint, orange tint, neon colors::\n\n, 1.6::visual novel background, visual novel cg::, 1.8::g-pen lineart, ink lineart, crisp black outlines, varied line weight::, realistic proportions, accurate perspective, highly detailed, cell shading, soft natural lighting, korean webtoon, full color, very aesthetic, masterpiece,\n\nyear 2024, year 2025, -5::artist collaboration::",
+  "negative": "3::1boy, 1girl, person, people, face, hands, silhouette::, 2::text, letters, logo, poster::, 1.5::pixel art, mosaic, jagged edges::, photo, 3d render, painterly, watercolor, oil painting, sketch, unfinished, blurry, bloom, depth of field, film grain, fisheye, skewed perspective, warped lines, floating objects, cluttered, neon colors, oversaturated, sepia, brown wall, lowres, worst quality, bad quality, jpeg artifacts, watermark, signature"
+}
