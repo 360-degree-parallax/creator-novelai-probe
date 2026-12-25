@@ -1,0 +1,14 @@
+{
+  "id": "debut-t97-347",
+  "purpose": "new scene 347 take 97",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1344,
+  "height": 768,
+  "steps": 28,
+  "scale": 7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 1870748221,
+  "prompt": "2.5::no humans::, scenery,\n\n1.4::backstage corridor, stacked black equipment cases with metal edges, coiled cable, costume rack, curtain, ceiling lights::, 1.5::bright white ceiling light, grey walls::\n\n1.6::highly detailed background, intricate details, realistic materials, worn textures::, 2::accurate perspective, straight-on view, one-point perspective, clean composition::, correct furniture structure, visual novel background, 1.7::g-pen ink lineart, crisp dark outlines::, 1.4::bright well-lit scene, clear natural local colors, white balance, reflections on glass and floor::, 1.2::hard cast shadows::, clean cell shading, cinematic composition, very aesthetic, masterpiece, absurdres,\n\n2::artist:bloodybeni::,1::artist:mery (yangmalgage)::,0.4::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,0.5::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+  "negative": "3::1boy, 1girl, person, people, face, hands, silhouette::, 2::text, letters, logo, poster::, 1.7::dark, dim lighting, underexposed, black shadows::, 1.6::empty room, minimalist, simple background, abstract, neon colors, monochrome tint::, 1.4::watercolor, washed out, sketchy lines, paper texture::, 1.5::pixel art, mosaic, jagged edges::, photo, 3d render, unfinished, blurry, bloom, fisheye, warped lines, skewed perspective, floating objects, lowres, worst quality, bad quality, jpeg artifacts, watermark, signature, greyscale, japanese house, tiled roof, tatami, japanese room, 1.8::purple tint, orange tint, blue tint, sepia, color cast::, 1.6::broken chair, deformed furniture, tangled legs, dutch angle, cluttered::"
+}
