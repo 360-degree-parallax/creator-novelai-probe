@@ -1,0 +1,14 @@
+{
+ "id": "debut-t221a-744",
+ "purpose": "scene 744",
+ "model": "nai-diffusion-4-5-full",
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "width": 832,
+ "height": 1216,
+ "seed": 1221134983,
+ "prompt": "1boy, solo, 3.25::pixel art::, 16-bit visual novel portrait, cowboy shot, standing, thighs up, entire head visible, three-quarter view, eye level, looking at viewer, handsome adult man, 1.3::delicate refined face, slim jaw, straight nose, slender build::, 1.65::fair peach skin::, 1.5::soft dark ash brown hair, soft straight bangs::, 1.3::large clear brown eyes::, cautious small smile, light blue cardigan, white t-shirt, black pants, one hand holding own sleeve, simple background, white background, no text, 2.2::pixelated, crisp dark pixel outlines, dithering::, sharp stepped edges, checkerboard shading, full color, clean lines, lineart, flat color, cell shading, korean webtoon, bright neutral lighting, soft brown shadows, flat cel shading, detailed face, detailed eyes, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline,close mouth, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "2::pink skin, purple skin, magenta, pink clothes::, lowres, artistic error, scan artifacts, worst quality, bad quality, jpeg artifacts, very displeasing, too many watermarks, blank page, blurry, photorealistic, 3d render, chibi, multiple boys, multiple views, oversized eyes, red eyes, text, signature, watermark, monochrome, greyscale, limited palette, flat black hair silhouette, baby face, round cheeks, thin neck, child, feminine, opaque glasses, painterly, gradient shading, blurry outlines, cropped head, bust, sketch, monochrome, 2::dark skin, tan, tanned skin, orange skin, yellow skin, sunset, warm lighting::, airbrush, smooth gradients, turquoise hair, teal hair, orange face, blue eyes"
+}
