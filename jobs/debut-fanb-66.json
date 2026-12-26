@@ -8,7 +8,7 @@
  "scale": 5,
  "sampler": "k_euler_ancestral",
  "noise_schedule": "karras",
- "seed": 1782253797,
+ "seed": 477510186,
  "prompt": "2::knit cardigan close-up, chest and chin only, two round ivory buttons in the center::, 1.4::oatmeal beige cardigan over white shirt, soft light::, man, eyes out of frame, 1.3::muted colors::, 1.8::pixel art::, 1.6::crisp dark outlines::, 2.8::dithering::, bold outlines, full color, flat cel shading, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
  "negative": "2::eyes, jewelry, cleavage, bare skin::, 2::text, letters, numbers, logo, watermark, signature, user interface::, 2::face, portrait::, 1.4::jagged edges, mosaic::, white border, photorealistic, 3d render, multiple views, bad hands, extra fingers, lowres, worst quality, bad quality"
 }

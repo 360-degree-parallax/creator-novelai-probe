@@ -8,7 +8,7 @@
  "scale": 5,
  "sampler": "k_euler_ancestral",
  "noise_schedule": "karras",
- "seed": 642733338,
+ "seed": 1241306267,
  "prompt": "1girl, solo, 1.9::adult female singer, very short hair, orange headset microphone, profile, face close-up::, 1.8::digital painting, square brush strokes, peach color palette::, confident, very aesthetic",
  "negative": "child, 1boy, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
 }

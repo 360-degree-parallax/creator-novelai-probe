@@ -8,7 +8,7 @@
  "scale": 5,
  "sampler": "k_euler_ancestral",
  "noise_schedule": "karras",
- "seed": 1533937685,
+ "seed": 1781420913,
  "prompt": "2::loose summer doodle, ink and light watercolor, traditional media::, 1.8::hand holding ice cream cone, sleeve cuff and hand only::, light sky blue shadow, one rough pencil sketch line beside the arm, white paper, very aesthetic",
  "negative": "2::face, person::, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
 }

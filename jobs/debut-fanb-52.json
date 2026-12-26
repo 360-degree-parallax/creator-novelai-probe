@@ -8,7 +8,7 @@
  "scale": 5,
  "sampler": "k_euler_ancestral",
  "noise_schedule": "karras",
- "seed": 1425795914,
+ "seed": 1597965148,
  "prompt": "2::minimalist flat illustration, plain white background::, 1.9::two overlapping pale lavender blank calendar sheets, one dark purple square at the bottom::, simple, centered, very aesthetic",
  "negative": "person, face, dark background, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
 }

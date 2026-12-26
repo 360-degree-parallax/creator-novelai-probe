@@ -8,7 +8,7 @@
  "scale": 5,
  "sampler": "k_euler_ancestral",
  "noise_schedule": "karras",
- "seed": 935179430,
+ "seed": 688522999,
  "prompt": "2::minimalist flat icon, black background::, 2::one blank square outline with two binder rings on top, one big red dot inside::, thick white lines, simple logo mark, centered, very aesthetic",
  "negative": "person, face, 2::numbers, calendar grid, dates, table::, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
 }

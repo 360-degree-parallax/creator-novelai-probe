@@ -8,7 +8,7 @@
  "scale": 5,
  "sampler": "k_euler_ancestral",
  "noise_schedule": "karras",
- "seed": 652765900,
+ "seed": 2133448068,
  "prompt": "2::grey video tape label close-up, vhs cassette::, 1.9::one small red circle in the center of blank label::, 1.6::crooked cream masking tape on the edge::, flat illustration, very aesthetic",
  "negative": "person, face, play button, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
 }

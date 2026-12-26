@@ -8,7 +8,7 @@
  "scale": 5,
  "sampler": "k_euler_ancestral",
  "noise_schedule": "karras",
- "seed": 1107866941,
+ "seed": 624764923,
  "prompt": "2::rough ballpoint pen doodle on grid notebook paper, traditional media, black ink lines::, 1.8::puppy with one folded ear hugging a small pink heart::, only the heart is colored, simple, very aesthetic",
  "negative": "2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
 }

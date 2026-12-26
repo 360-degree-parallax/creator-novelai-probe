@@ -8,7 +8,7 @@
  "scale": 5,
  "sampler": "k_euler_ancestral",
  "noise_schedule": "karras",
- "seed": 2136292156,
+ "seed": 866205052,
  "prompt": "2::ballpoint pen doodle on notebook paper, four round simple smiling faces packed in a 2x2 grid::, 1.6::black ink line drawing, traditional media::, each with different hairstyle, wavy fluffy hair, slicked back hair, bangs over one eye, messy spiky hair, one ruled paper line at the bottom, white paper, very aesthetic",
  "negative": "2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
 }
