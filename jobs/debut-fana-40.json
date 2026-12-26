@@ -1,0 +1,14 @@
+{
+ "id": "debut-fana-40",
+ "purpose": "DEBUT 팬 계정 프사 40",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1631600286,
+ "prompt": "1boy, solo, 1.35::handsome adult man, masculine angular jawline, narrow eyes, straight nose::, 1.4::fair peach skin::, messy wavy bright red hair, bangs, amber eyes, 1.8::face close-up, yellow baseball cap, shadow of brim over eyes, lips pressed together, looking down reading screen::, 1.4::cozy room, live stream::, white hoodie, 1.4::pixel art::, 1.8::crisp dark outlines::, 2::dithering::, bold outlines, spot blacks, full color, flat cel shading, detailed face, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "2::text, letters, numbers, logo, watermark, signature, user interface::, 1.5::fangs, sharp teeth, colored teeth::, 1.4::magenta skin, purple skin, green skin, grey skin::, 1.5::greyscale, monochrome, colorless::, 1.5::jagged edges, mosaic::, multiple views, multiple boys, white border, frame, photorealistic, 3d render, chibi, baby face, child, feminine, jewelry, piercings, bad anatomy, bad hands, extra fingers, lowres, worst quality, bad quality"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "debut-fana-42",
+ "purpose": "DEBUT 팬 계정 프사 42",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 502324253,
+ "prompt": "1boy, solo, 2::black ballpoint pen sketch on paper, traditional media, scribble, overlapping lines::, handsome adult man, messy wavy light hair, half-closed eyes, chin resting on hand, hand half hidden in long sleeve, face close-up, 1.5::monochrome::, very aesthetic",
+ "negative": "2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

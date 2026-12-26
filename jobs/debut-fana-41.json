@@ -1,0 +1,14 @@
+{
+ "id": "debut-fana-41",
+ "purpose": "DEBUT 팬 계정 프사 41",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1877802571,
+ "prompt": "1boy, solo, 2::watercolor painting on rough paper, traditional media, painterly::, handsome adult man, profile, face close-up, short dark brown hair slicked back, light tan skin, 1.5::navy blue shirt::, paint bleeding slightly under chin, white margin with navy test brush strokes, very aesthetic",
+ "negative": "2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "debut-fana-72",
+ "purpose": "DEBUT 팬 계정 프사 72",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1440182391,
+ "prompt": "1girl, solo, 1.9::adult female singer, very short hair, orange headset microphone, profile, face close-up::, 1.8::digital painting, square brush strokes, peach color palette::, confident, very aesthetic",
+ "negative": "child, 1boy, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

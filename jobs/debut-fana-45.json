@@ -1,0 +1,14 @@
+{
+ "id": "debut-fana-45",
+ "purpose": "DEBUT 팬 계정 프사 45",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 117534707,
+ "prompt": "2::loose summer doodle, ink and light watercolor, traditional media::, 1.8::hand holding ice cream cone, sleeve cuff and hand only::, light sky blue shadow, one rough pencil sketch line beside the arm, white paper, very aesthetic",
+ "negative": "2::face, person::, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}
