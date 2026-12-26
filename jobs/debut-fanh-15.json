@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanh-15",
+ "purpose": "DEBUT 팬 계정 프사 15",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 2082983515,
+ "prompt": "2::blue rubber stamp ink on ivory paper, traditional media::, 1.8::two overlapping round stamp rings, uneven ink, small check mark in the middle::, macro, paper texture, very aesthetic, masterpiece",
+ "negative": "2::text, letters, numbers, logo, watermark, signature::, photorealistic, 3d render, photo, multiple views, white border, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanh-44",
+ "purpose": "DEBUT 팬 계정 프사 44",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1360872495,
+ "prompt": "2::colored pencil drawing, traditional media, visible pencil strokes::, 1.8::deep green dance studio wall, large mirror corner, tiny back of a boy reflected in mirror::, strong perspective, dark green, very aesthetic, masterpiece",
+ "negative": "2::text, letters, numbers, logo, watermark, signature::, photorealistic, 3d render, photo, multiple views, white border, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

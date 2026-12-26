@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanh-52",
+ "purpose": "DEBUT 팬 계정 프사 52",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1792436668,
+ "prompt": "2::minimalist icon, white background::, 1.9::two overlapping lavender paper sheets with rounded corners, slightly rotated, one dark purple square at the bottom::, flat, centered, very aesthetic, masterpiece",
+ "negative": "person, 2::text, letters, numbers, logo, watermark, signature::, photorealistic, 3d render, photo, multiple views, white border, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

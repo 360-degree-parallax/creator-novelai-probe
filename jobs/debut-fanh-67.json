@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanh-67",
+ "purpose": "DEBUT 팬 계정 프사 67",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 615819129,
+ "prompt": "2::quick ballpoint pen doodle on grid notebook, traditional media::, 1.9::simple puppy with one folded ear hugging a small pink heart, thick wobbly line::, black ink, only the heart is pink, very aesthetic, masterpiece",
+ "negative": "1.5::realistic, fur::, 2::text, letters, numbers, logo, watermark, signature::, photorealistic, 3d render, photo, multiple views, white border, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

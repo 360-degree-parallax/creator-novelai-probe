@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanh-51",
+ "purpose": "DEBUT 팬 계정 프사 51",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1795460801,
+ "prompt": "2::minimalist icon, black background::, 1.9::two thick white binder rings at upper center, thin white calendar page outline, one red dot::, flat, centered, very aesthetic, masterpiece",
+ "negative": "person, 2::text, letters, numbers, logo, watermark, signature::, photorealistic, 3d render, photo, multiple views, white border, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

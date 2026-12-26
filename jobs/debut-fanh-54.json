@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanh-54",
+ "purpose": "DEBUT 팬 계정 프사 54",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1085607057,
+ "prompt": "2::grey vhs video cassette label, close-up, front view::, 1.9::small red circle in the center of blank label, crooked cream masking tape on edge::, retro illustration, muted colors, very aesthetic, masterpiece",
+ "negative": "person, 2::text, letters, numbers, logo, watermark, signature::, photorealistic, 3d render, photo, multiple views, white border, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

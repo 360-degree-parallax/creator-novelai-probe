@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanh-45",
+ "purpose": "DEBUT 팬 계정 프사 45",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 535921910,
+ "prompt": "2::unfinished summer doodle, ink line and light watercolor, traditional media::, 1.8::hand holding melting ice cream cone, white shirt cuff::, pale sky blue shadow, rough pencil sketch line, white paper, artist:bloodybeni, artist:wanke, artist:soybean_(hisoybean), very aesthetic, masterpiece",
+ "negative": "2::face::, 2::text, letters, numbers, logo, watermark, signature::, photorealistic, 3d render, photo, multiple views, white border, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

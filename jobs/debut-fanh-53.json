@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanh-53",
+ "purpose": "DEBUT 팬 계정 프사 53",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 452865526,
+ "prompt": "2::hand painted emblem, gouache, navy blue background::, 1.9::four oval cream petals all leaning toward one side like a hand fan, small lemon yellow dot at the base::, brush texture, very aesthetic, masterpiece",
+ "negative": "person, 2::text, letters, numbers, logo, watermark, signature::, photorealistic, 3d render, photo, multiple views, white border, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}
