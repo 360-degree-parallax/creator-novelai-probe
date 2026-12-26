@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanb-78",
+ "purpose": "DEBUT 팬 계정 프사 78",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1679619308,
+ "prompt": "2::no humans::, 2::terry cloth bunny plush with light blue ears holding tiny radio to its ear, close-up::, 1.6::plain ivory background::, soft, 1.3::muted colors::, 1.8::pixel art::, 1.6::crisp dark outlines::, 2.8::dithering::, bold outlines, full color, flat cel shading, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "2::text, letters, numbers, logo, watermark, signature, user interface::, 3::1boy, 1girl, person, people, face::, 1.4::jagged edges, mosaic::, white border, frame, photorealistic, 3d render, multiple views, lowres, worst quality, bad quality"
+}

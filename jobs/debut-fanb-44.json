@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanb-44",
+ "purpose": "DEBUT 팬 계정 프사 44",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1933110356,
+ "prompt": "solo, 2::colored pencil drawing, traditional media, pencil texture::, 1.8::deep green dance studio wall in perspective, corner of a large mirror, tiny back view of one person reflected in mirror::, dark green dominant, very aesthetic",
+ "negative": "1.5::face::, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

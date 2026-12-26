@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanb-43",
+ "purpose": "DEBUT 팬 계정 프사 43",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1114537481,
+ "prompt": "solo, 2::simple flat illustration, plain lavender background, minimal::, 1.8::round fluffy red haired head peeking up from the bottom, only hair and round amber eyes visible::, empty space above, cute, very aesthetic",
+ "negative": "2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

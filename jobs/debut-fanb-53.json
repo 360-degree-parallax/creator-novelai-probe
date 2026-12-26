@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanb-53",
+ "purpose": "DEBUT 팬 계정 프사 53",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 280230932,
+ "prompt": "2::hand drawn emblem, plain navy blue background::, 1.9::four oval cream petals leaning toward one point, small lemon yellow dot in center::, simple flower symbol, centered, very aesthetic",
+ "negative": "person, face, flag, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

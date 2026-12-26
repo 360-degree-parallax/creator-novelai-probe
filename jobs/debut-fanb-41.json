@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanb-41",
+ "purpose": "DEBUT 팬 계정 프사 41",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 786567361,
+ "prompt": "1boy, solo, 1.8::watercolor on rough paper, traditional media::, 1.35::handsome adult man, masculine angular jawline, narrow eyes, straight nose::, clean shaven, profile, face close-up, short dark brown hair, 1.8::hair slicked back, forehead::, olive green eyes, light tan skin, 1.5::navy blue shirt::, paint bleeding slightly at the collar, white margin with one navy test brush stroke, artist:bloodybeni, artist:wanke, artist:soybean_(hisoybean), very aesthetic",
+ "negative": "2::beard, stubble, facial hair, mohawk, undercut, old man, orange skin::, 2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}

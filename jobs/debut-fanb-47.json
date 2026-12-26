@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanb-47",
+ "purpose": "DEBUT 팬 계정 프사 47",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1228629979,
+ "prompt": "1boy, solo, 1.35::handsome adult man, masculine angular jawline, narrow eyes, straight nose::, 1.4::fair peach skin::, messy wavy silver white hair, hair between eyes, half-closed eyes, violet eyes, 1.9::face close-up, eyes half closed mid blink, soft expression::, white hoodie, 1.6::pale lavender LED screen background::, 1.4::muted colors, natural skin tone, neutral white balance::, -2::orange skin, yellow skin, purple skin::, 2.2::pixel art::, 1.8::crisp dark outlines::, 3.5::dithering::, 1.2::halftone, spot blacks::, bold outlines, full color, flat cel shading, detailed face, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "2::text, letters, numbers, logo, watermark, signature, user interface::, 2::orange skin, yellow skin, oversaturated, neon colors, orange tint, yellow tint::, 1.5::fangs, sharp teeth, colored teeth::, 1.4::magenta skin, purple skin, green skin, grey skin::, 1.5::greyscale, monochrome, colorless::, 1.5::jagged edges, mosaic::, multiple views, multiple boys, white border, frame, photorealistic, 3d render, chibi, baby face, child, feminine, jewelry, piercings, bad anatomy, bad hands, extra fingers, lowres, worst quality, bad quality"
+}

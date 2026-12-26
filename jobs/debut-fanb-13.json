@@ -1,0 +1,14 @@
+{
+ "id": "debut-fanb-13",
+ "purpose": "DEBUT 팬 계정 프사 13",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1024,
+ "height": 1024,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 2136292156,
+ "prompt": "2::ballpoint pen doodle on notebook paper, four round simple smiling faces packed in a 2x2 grid::, 1.6::black ink line drawing, traditional media::, each with different hairstyle, wavy fluffy hair, slicked back hair, bangs over one eye, messy spiky hair, one ruled paper line at the bottom, white paper, very aesthetic",
+ "negative": "2::text, letters, numbers, logo, watermark, signature, user interface::, photorealistic, 3d render, photo, white border, multiple views, bad anatomy, bad hands, lowres, worst quality, bad quality"
+}
