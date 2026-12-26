@@ -19,7 +19,7 @@
    "y": 0.5
   },
   {
-   "prompt": "boy, messy wavy bright red hair, amber eyes, cream sweatshirt, 1.45::fair peach skin::, singing, open mouth, chin up",
+   "prompt": "boy, messy wavy bright red hair, amber eyes, 1.3::black oversized t-shirt::, 1.45::fair peach skin::, singing, open mouth, chin up",
    "negative": "1.4::yellow skin, green skin::, 1.3::white skin, uncolored skin::, white hair, brown hair, blond hair, slicked back hair",
    "x": 0.7,
    "y": 0.5

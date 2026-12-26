@@ -1,0 +1,14 @@
+{
+ "id": "debut-t245-m02f",
+ "purpose": "practice m02f",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1216,
+ "height": 832,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1068953129,
+ "prompt": "1boy, solo, 2.4::pixel art::, 1.8::upper body, from above, three-quarter view::, 1.35::handsome adult man, masculine angular jawline, narrow eyes, straight nose::, 1.7::light tan skin::,\n\nshort dark brown hair, 1.8::hair slicked back, forehead::, olive green eyes, 1.3::black and white raglan shirt::, white stripes on sleeves,\n\n1.6::looking away, stiff smile, one hand covering mouth::, embarrassed, dance practice room, white walls, daylight, 1.4::detailed background::, 1.4::white walls, light grey floor, neutral white daylight::, 1.5::natural local colors, colorful clothes and props::, 1.3::muted colors, soft brown shadows::, -2::green, orange skin, purple skin::\n\n, 2::thick black outlines, crisp ink lineart::, 4.5::dithering::, 1.3::halftone, spot blacks::, bold outlines, checkerboard shading, full color, clean lines, lineart, cell shading, korean webtoon, bright neutral lighting, flat cel shading, detailed face, detailed eyes, very aesthetic, masterpiece, \n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "1.8::monochromatic, single color tint, sepia, color cast, uncolored hair, uncolored skin::, 1.6::purple tint, magenta, cyan background, teal, blue background, yellow background, orange background, yellow skin, blue skin::, 1.8::simple background, empty background, blank wall::, 1.8::painterly, soft shading, airbrush, smooth gradient, thin lines, glossy skin::, 1.5::mole, blush, body blush, text on clothes, logo::, 1.4::colored teeth::, 1.4::pink skin, purple skin, grey skin::, 1.4::orange lighting, dark background, magenta skin, fangs::, 2::greyscale, monochrome, spot color, colorless::, 1.5::jagged edges, mosaic::, long legs, mature male, muscular, realistic, doll, figure, multiple views, multiple boys, white outline, sketch, no lineart, blurry, film grain, text, logo, watermark, signature, speech bubble, animal ears, bad anatomy, bad hands, lowres, worst quality, bad quality, character sheet, cropped head, out of frame, chibi, child, baby face, large eyes, thick neck, photorealistic, 3d render, painterly, airbrush, smooth gradient, extra fingers"
+}

@@ -19,7 +19,7 @@
    "y": 0.5
   },
   {
-   "prompt": "boy, messy wavy silver white hair, violet eyes, navy blue hoodie, 1.45::fair peach skin::, one arm extended, focused, sweat",
+   "prompt": "boy, messy wavy silver white hair, violet eyes, 1.3::light grey sweatshirt::, 1.45::fair peach skin::, one arm extended, focused, sweat",
    "negative": "1.4::yellow skin, green skin::, 1.3::white skin, uncolored skin::, brown hair, blond hair, red hair, slicked back hair",
    "x": 0.7,
    "y": 0.5
