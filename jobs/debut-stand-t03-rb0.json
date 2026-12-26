@@ -1,0 +1,14 @@
+{
+ "id": "debut-stand-t03-rb0",
+ "purpose": "DEBUT T03 스탠딩",
+ "model": "nai-diffusion-4-5-full",
+ "width": 832,
+ "height": 1216,
+ "steps": 28,
+ "scale": 5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 24041203,
+ "prompt": "1boy, solo, 1.3::pixel art::, 2::cowboy shot, standing, from head to mid thighs, hips visible, both elbows in frame::, centered, entire hair visible, 1.35::handsome adult man, athletic lean build, small head, wide shoulders, long torso, masculine angular jawline, narrow eyes, straight nose::, 1.8::warm peach skin, colored skin::, 1.4::wavy platinum blond hair, long bangs over one eye, ice blue eyes, soft closed smile, head tilted down, one hand sweeping hair back, elbow raised outward, other hand in pocket, unzipped black track jacket with grey shoulder panels, black crewneck shirt, black track pants::, simple background, white background, no text, 1.8::crisp dark outlines::, bold outlines, 2.5::dithering::, checkerboard shading, full color, clean lines, lineart, flat color, cell shading, korean webtoon, bright neutral lighting, warm cel shadows, flat cel shading, detailed face, detailed eyes, very aesthetic, masterpiece, 2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "1.8::pixelated, jagged edges, stepped edges, mosaic, low resolution::, 1.5::logo, emblem, text on clothes::, 1.4::pink skin, purple skin, grey skin::, 2::greyscale, monochrome, colorless::, lowres, artistic error, scan artifacts, worst quality, bad quality, jpeg artifacts, very displeasing, too many watermarks, blank page, blurry, photorealistic, 3d render, chibi, multiple boys, multiple views, oversized eyes, red eyes, text, signature, watermark, monochrome, greyscale, limited palette, flat black hair silhouette, baby face, round cheeks, thin neck, child, feminine, opaque glasses, painterly, gradient shading, blurry outlines, cropped head, sketch, monochrome, 2::dark skin, tan, tanned skin, orange skin, yellow skin, sunset, warm lighting::, airbrush, smooth gradients, afro, bowl cut, long hair, beard, stubble, 2::close-up, portrait, headshot, bust, cropped torso, oversized head::, facial hair, magenta skin, neon lighting, lettering, back, from behind, sneer, scowl, angry, delinquent, jewelry, piercings, tattoos, numbers, large logo, text, both hands in pockets, magenta lighting"
+}
