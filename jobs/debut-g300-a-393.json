@@ -19,8 +19,8 @@
    "y": 0.5
   },
   {
-   "prompt": "boy, 1.5::light golden blond hair::, wavy hair, long bangs over one eye, ice blue eyes, 1.3::white t-shirt, denim overalls::, 2.6::fair peach skin::, 1.4::holding cordless drill, proud smile::",
-   "negative": "1.4::yellow skin, green skin, dark skin, orange skin::, 1.7::white skin, grey skin::, 1.5::white skin, grey skin, red skin, pink skin::, 1.5::white hair::, silver hair, red hair, brown hair, slicked back hair",
+   "prompt": "boy, 1.5::light golden blond hair::, 1.4::short hair::, wavy hair, long bangs over one eye, ice blue eyes, 1.3::white t-shirt, denim overalls::, 2.6::fair peach skin::, 1.4::holding cordless drill, proud smile::",
+   "negative": "1.6::long hair, shoulder-length hair, ponytail::, 1.4::yellow skin, green skin, dark skin, orange skin::, 1.7::white skin, grey skin::, 1.5::white skin, grey skin, red skin, pink skin::, 1.5::white hair::, silver hair, red hair, brown hair, slicked back hair",
    "x": 0.73,
    "y": 0.5
   }
