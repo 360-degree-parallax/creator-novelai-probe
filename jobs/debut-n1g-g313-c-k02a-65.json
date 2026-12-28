@@ -1,0 +1,43 @@
+{
+ "id": "debut-n1g-g313-c-k02a-65",
+ "purpose": "front back k02a",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1216,
+ "height": 832,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 2141361089,
+ "prompt": "4boys, 1.2::pixel art::, 1.8::cowboy shot, dynamic action, foreshortening::, 1.4::staggered positions, all faces visible::, 1.5::four handsome adult men, same height, equal size, angular jawline, narrow eyes, straight nose::, 2.6::fair peach skin, natural skin color, colored skin::,\n\n1.8::dance formation::, 1.4::detailed background, dance practice room, mirror::, 1.4::pale grey background, soft pale blue shadows, halftone shaded background::, 1.7::natural local colors::, 1.7::muted colors, soft dusty tones::, -2::green, orange skin, purple skin::, 1.4::clean flat colors, crisp cel shading::\n\n, 2::thick black outlines, crisp ink lineart::, 2.4::dithering::, bold outlines, checkerboard shading, full color, clean lines, lineart, cell shading, bright neutral lighting, flat cel shading, detailed face, detailed eyes, very aesthetic, masterpiece, \n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "1.8::cigarette, smoking, smoke::, 1.5::vivid colors, neon, oversaturated::, 1.5::small figure, distant view, tiny person, empty background, chibi::, 1.5::blue theme, blue background, cyan background, blue skin::, 1.4::yellow skin, orange skin::, 1.4::yellow background, orange background, pink background::, 2::uncolored face, paper white face, monochrome::, single color wash, 2::greyscale face, colorless skin, white skin, grey skin::, 1.6::same pose, same clothes, stiff pose, face covered by hand::, 1.6::solo, 3boys, 5boys, crowd, extra person, same hair color, standing in a row, twins::, 1.8::monochromatic, single color tint, sepia, color cast, uncolored hair, uncolored skin::, 1.6::purple tint, magenta, yellow background, orange background, yellow skin, blue skin::, 1.8::simple background, empty background, blank wall::, 1.8::painterly, soft shading, airbrush, smooth gradient, thin lines, glossy skin::, 1.5::mole, blush, body blush, text on clothes, logo::, 1.4::colored teeth::, 1.4::pink skin, purple skin, grey skin::, 1.4::orange lighting, dark background, magenta skin, fangs::, 2.5::greyscale, monochrome, white skin, spot color, colorless::, 2::jagged edges, pixelated outline, mosaic::, mature male, muscular, realistic, doll, figure, multiple views, white outline, sketch, no lineart, blurry, film grain, text, logo, watermark, signature, speech bubble, animal ears, bad anatomy, bad hands, lowres, worst quality, bad quality, character sheet, cropped head, out of frame, chibi, child, baby face, large eyes, thick neck, photorealistic, 3d render, extra fingers",
+ "characters": [
+  {
+   "prompt": "boy, 1.4::messy wavy silver white hair, hair between eyes::, 1.4::half-closed violet eyes::, 1.8::fair peach skin::, half-closed eyes, violet eyes, grey hoodie, 1.5::side, arm out::",
+   "negative": "1.4::yellow skin, orange skin, red skin, purple skin::, 1.6::dark skin, tan skin, white skin::, bowl cut, tight curls, straight hair, purple hair, blue hair, blond hair, red hair, brown hair, red eyes",
+   "x": 0.27,
+   "y": 0.32
+  },
+  {
+   "prompt": "boy, 1.3::messy wavy red hair, bangs::, 1.4::amber eyes::, 1.8::fair peach skin::, dusty red tee, 1.5::foreground center, reaching forward::",
+   "negative": "1.4::yellow skin, orange skin, red skin, purple skin::, 1.6::dark skin, tan skin, white skin::, white hair, brown hair, blond hair, slicked back hair, blue eyes, purple eyes",
+   "x": 0.48,
+   "y": 0.5
+  },
+  {
+   "prompt": "boy, 1.6::short dark brown hair, hair slicked back, forehead::, 1.4::olive green eyes::, 1.6::light tan skin::, black tee, 1.5::behind, sharp pose::",
+   "negative": "1.4::yellow skin, orange skin, red skin, purple skin::, 1.4::dark skin, brown skin::, bangs, white hair, red hair, blond hair, blue eyes, red eyes",
+   "x": 0.49,
+   "y": 0.17
+  },
+  {
+   "prompt": "boy, 1.3::golden blond wavy hair::, 1.4::short hair::, long bangs over one eye, 1.4::ice blue eyes::, 1.8::fair peach skin::, sage tank top, 1.5::side, turning::",
+   "negative": "1.4::yellow skin, orange skin, red skin, purple skin::, 1.6::dark skin, tan skin, white skin::, 1.5::white hair, grey hair, beige hair::, 1.6::long hair, ponytail::, straight hair, red hair, brown hair, red eyes",
+   "x": 0.79,
+   "y": 0.27
+  }
+ ],
+ "base": "fb-k02a",
+ "strength": 0.65,
+ "noise": 0
+}
