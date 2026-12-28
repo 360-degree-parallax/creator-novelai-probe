@@ -19,7 +19,7 @@
    "y": 0.5
   },
   {
-   "prompt": "boy, 1.6::short dark brown hair, hair slicked back, forehead::, olive green eyes, 1.4::grey knit::, 1.7::light tan skin, colored skin::, 1.5::holding pen, nodding::",
+   "prompt": "boy, 1.6::short dark brown hair, hair slicked back, forehead::, olive green eyes, 1.4::dusty blue knit::, 1.7::light tan skin, colored skin::, 1.5::holding pen, nodding::",
    "negative": "1.4::yellow skin, green skin, orange skin, red skin, purple skin::, 1.6::white skin, grey skin::, bangs, white hair, red hair, blond hair",
    "x": 0.73,
    "y": 0.5

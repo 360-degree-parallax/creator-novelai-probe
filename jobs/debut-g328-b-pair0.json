@@ -19,7 +19,7 @@
    "y": 0.5
   },
   {
-   "prompt": "boy, messy wavy silver white hair, hair between eyes, half-closed eyes, violet eyes, 1.4::grey knit::, 2.2::fair peach skin, colored skin::, 1.5::headphones on, patient side glance::",
+   "prompt": "boy, messy wavy silver white hair, hair between eyes, half-closed eyes, violet eyes, 1.4::sage green knit::, 2.2::fair peach skin, colored skin::, 1.5::headphones on, patient side glance::",
    "negative": "1.4::yellow skin, green skin, orange skin, red skin, purple skin::, 1.6::white skin, grey skin::, red hair, brown hair, blond hair",
    "x": 0.73,
    "y": 0.5

@@ -19,7 +19,7 @@
    "y": 0.5
   },
   {
-   "prompt": "boy, messy wavy silver white hair, hair between eyes, half-closed eyes, violet eyes, 1.4::charcoal hoodie::, 2.2::fair peach skin, colored skin::, 1.5::sleepy half closed eyes, listening::",
+   "prompt": "boy, messy wavy silver white hair, hair between eyes, half-closed eyes, violet eyes, 1.4::dusty blue hoodie::, 2.2::fair peach skin, colored skin::, 1.5::sleepy half closed eyes, listening::",
    "negative": "1.4::yellow skin, green skin, orange skin, red skin, purple skin::, 1.6::white skin, grey skin::, red hair, brown hair, blond hair",
    "x": 0.73,
    "y": 0.5
