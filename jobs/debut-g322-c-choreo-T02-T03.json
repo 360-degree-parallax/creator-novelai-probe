@@ -19,7 +19,7 @@
    "y": 0.5
   },
   {
-   "prompt": "boy, 1.5::light golden blond hair::, 1.4::short hair::, wavy hair, long bangs over one eye, ice blue eyes, 1.4::sage sleeveless hoodie::, 2.7::fair peach skin, colored skin, warm face::, 1.5::spinning, scarf flying::",
+   "prompt": "boy, 1.5::light golden blond hair::, 1.4::short hair::, wavy hair, long bangs over one eye, ice blue eyes, 1.4::sage sleeveless hoodie::, 2.4::fair light peach skin, colored skin::, 1.5::spinning, scarf flying::",
    "negative": "1.4::yellow skin, green skin, orange skin, red skin, purple skin::, 1.6::white skin, grey skin::, 1.5::white hair::, 1.6::long hair, ponytail::, silver hair, red hair, brown hair",
    "x": 0.66,
    "y": 0.5
