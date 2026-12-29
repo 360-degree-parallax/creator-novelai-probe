@@ -19,7 +19,7 @@
    "y": 0.5
   },
   {
-   "prompt": "boy, 1.3::messy wavy bright red hair::, bangs, amber eyes, 1.4::sage tee::, 2.2::fair peach skin, colored skin::, 1.5::blowing at feather, cheeks full, intense::",
+   "prompt": "boy, 1.3::messy wavy bright red hair::, bangs, amber eyes, 1.4::sage tee::, 2.6::fair peach skin, colored skin::, 1.5::blowing at feather, cheeks full, intense::",
    "negative": "1.4::yellow skin, green skin, orange skin, red skin, purple skin::, 1.6::white skin, grey skin::, white hair, brown hair, blond hair, slicked back hair",
    "x": 0.73,
    "y": 0.5
