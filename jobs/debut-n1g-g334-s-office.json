@@ -1,0 +1,14 @@
+{
+ "id": "debut-n1g-g334-s-office",
+ "purpose": "background g334-s-office",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1344,
+ "height": 768,
+ "steps": 28,
+ "scale": 5.5,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 2311853429,
+ "prompt": "no humans, scenery, 1.4::small entertainment agency office, two desks with computers, paper piles, whiteboard, filing cabinet, potted plant, water dispenser, white walls, large window with blinds::, wide shot, 1.5::intricate detailed background, perspective, many small props::, 1.3::warm sunlight from window, cast shadows::, 1.3::1990s \\(style\\), retro artstyle, anime background::, natural colors, muted colors\n\n, 1.3::bold black outlines, ink lineart::, 1.3::halftone, dithering in shadows::, cell shading, very aesthetic, masterpiece, 1::artist:qianben_shan, artist:wanke::, 0.8::artist:dreaming_oor, artist:duckchuni::, year 2024",
+ "negative": "2::cyan tint, blue tint, teal walls, single color tint, monochrome, limited palette, neon colors, magenta, purple tint::, 2::1boy, 1girl, person, people, silhouette, mannequin, poster::, 1.8::text, letters, logo, watermark, signature::, 1.5::empty room, simple background, minimalism::, painterly, blurry, photorealistic, 3d, sketch, frame, border, multiple views, fisheye, distorted perspective, lowres, worst quality, bad quality"
+}
