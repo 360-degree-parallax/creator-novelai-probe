@@ -1,0 +1,14 @@
+{
+ "id": "debut-g333-stairs-c1",
+ "purpose": "background g333-stairs-c1",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1344,
+ "height": 768,
+ "steps": 28,
+ "scale": 7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 2474573103,
+ "prompt": "2::no humans, scenery, empty room background::, 1.2::pixel art::, 1.6::wide shot, eye level, side view, stairs on left, window on right::, 1.4::open empty space in center, props at both sides::,\n\n1.8::stairwell of old commercial building, concrete steps, metal handrail, landing window, iron door, pale walls, fire extinguisher::, 1.4::korea, lived-in details::, 1.3::full color background::, 1.2::soft natural daylight::, 1.7::natural local colors, colorful props::, 1.7::muted colors, soft dusty tones::, 1.4::clean flat colors, crisp cel shading::\n\n, 2::thick black outlines, crisp ink lineart::, 3.0::dithering::, 1.3::halftone, spot blacks::, bold outlines, checkerboard shading, full color, clean lines, lineart, cell shading, bright neutral lighting, flat cel shading, very aesthetic, masterpiece, \n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "2.5::people, 1boy, 1girl, person, human, face, hands, silhouette, mannequin, reflection of person, portrait, poster::, 2::text, letters, handwriting, signboard letters, logo, watermark, signature::, 1.8::monochromatic, greyscale, single color tint, limited palette, sepia, color cast::, 1.6::brown walls, orange walls, yellow walls, purple tint, magenta, neon colors::, 1.8::painterly, soft shading, airbrush, smooth gradient, thin lines, photorealistic, 3d render::, 1.4::jagged edges, mosaic::, white outline, sketch, no lineart, blurry, film grain, frame, border, multiple views, comic panels, fisheye, tilted, distorted perspective, lowres, worst quality, bad quality"
+}
