@@ -1,0 +1,14 @@
+{
+ "id": "debut-n1g-g334-w-practice",
+ "purpose": "background g334-w-practice",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1344,
+ "height": 768,
+ "steps": 28,
+ "scale": 6,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 2486663937,
+ "prompt": "no humans, scenery, 1.2::pixel art::, 1.5::large dance practice room, wall of mirrors, ballet barre, fluorescent ceiling lights, light wooden floor, speakers in corner, white walls::, wide shot, 1.3::intricate detailed background, many small props::, 1.3::pale grey, light beige accents, soft pale blue shadows::, 1.6::natural local colors, colorful props::, 1.5::muted colors, soft dusty tones::\n\n, 2::thick black outlines, crisp ink lineart::, 2.2::dithering::, 1.3::halftone, spot blacks::, bold outlines, cell shading, bright neutral lighting, flat cel shading, full color, very aesthetic, masterpiece, \n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "1.7::orange lighting, yellow tint, sepia, brown walls, sunset::, 1.3::cyan tint, teal walls::, 1.6::single color tint, monochrome, limited palette, neon colors, magenta, purple tint::, 2::1boy, 1girl, person, people, silhouette, mannequin, poster::, 1.8::text, letters, logo, watermark, signature::, 1.4::empty room, simple background, minimalism::, painterly, blurry, photorealistic, 3d, sketch, frame, border, multiple views, fisheye, distorted perspective, lowres, worst quality, bad quality"
+}
