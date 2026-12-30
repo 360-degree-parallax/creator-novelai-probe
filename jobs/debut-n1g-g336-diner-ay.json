@@ -1,0 +1,14 @@
+{
+ "id": "debut-n1g-g336-diner-ay",
+ "purpose": "background g336-diner-ay",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1344,
+ "height": 768,
+ "steps": 28,
+ "scale": 6,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1077312957,
+ "prompt": "no humans, scenery, 1.3::wide shot, straight-on view, tables in rows::, 1.7::small korean restaurant, light wooden tables, silver metal bowls, red side dishes, green bottles, white tiled wall, blue stools, open kitchen, grey floor::, 1.2::detailed background, lived-in::, 1.8::full color, multicolored, natural local colors::, 1.3::muted colors, soft daylight::\n\n, 1.9::bold black outlines, crisp ink lineart::, 2.1::dithering::, 1.3::halftone shadows::, flat color, cell shading, webtoon background, very aesthetic, masterpiece, \n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+ "negative": "1.8::monochrome, greyscale, single color tint, limited palette, spot color, sepia, neon colors::, 1.3::yellow tint, blue tint, purple tint::, 2::1boy, 1girl, person, people, silhouette, mannequin, poster::, 1.8::text, letters, logo, watermark, signature::, painterly, airbrush, blurry, photorealistic, 3d, sketch, frame, border, multiple views, fisheye, distorted perspective, lowres, worst quality, bad quality"
+}
