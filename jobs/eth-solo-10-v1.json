@@ -1,0 +1,14 @@
+{
+  "id": "eth-solo-10-v1",
+  "purpose": "아이작 벨 · 진자의 열 번째 왕복",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1216,
+  "height": 832,
+  "steps": 28,
+  "scale": 4.7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 1542176009,
+  "prompt": "1boy, solo, mature male physics lecturer, receding sandy blond side part, short neat beard, steel blue eyes, brass wire spectacles, grey wool jacket, narrow brown tie, thoughtful expression, 1.3::full color::, 1925 Scottish boarding school, 1.5::sandy blond side part::,\n\n1.4::medium shot, three quarter view, entire head visible::, 1.6::releasing a brass pendulum in a physics lab::, 1925 Scottish gothic boarding school, 1.3::detailed background::, 1.3::soft window light::, 1.8::muted background colors, desaturated beige and grey-blue background::,\n\n3.2::bold lineart, thick black outlines::, 2::crisp ink lineart::, 2.5::varied line weight::, 1.5::korean manhwa style::, sharp contours, tapered lines, 1.5::cel shading with visible fabric folds, blue-grey highlights on clothes::, detailed face, detailed eyes, muted rich colors,\n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98, very aesthetic, masterpiece, no text",
+  "negative": "1.6::orange background, yellow background, golden lighting::, 1.6::thin lines, faint lineart, lineless, airbrush::, 1.8::solid black clothes, flat black silhouette, heavy black fill::, 1.5::neon, hot pink, vivid colors, oversaturated::, fangs, tie clip, gemstone, 1.5::pixel art, dithering, halftone::, 1.4::monochrome, greyscale::, text, letters, logo text, watermark, signature, speech bubble, multiple views, comic panels, split screen, character sheet, sketch, no lineart, blurry, film grain, chibi, child, baby face, large eyes, thick neck, realistic, photorealistic, 3d render, animal ears, bad anatomy, bad hands, extra fingers, lowres, worst quality, bad quality, cropped head, out of frame"
+}
