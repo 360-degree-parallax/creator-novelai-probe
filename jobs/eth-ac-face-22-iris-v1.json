@@ -1,0 +1,14 @@
+{
+  "id": "eth-ac-face-22-iris-v1",
+  "purpose": "아이리스 던",
+  "model": "nai-diffusion-4-5-full",
+  "width": 832,
+  "height": 1216,
+  "steps": 28,
+  "scale": 4.7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 1542753169,
+  "prompt": "1girl, solo, senior student newspaper editor, short copper bob tucked behind ear, narrow green eyes, round black spectacles, inquisitive raised eyebrow, small pen in breast pocket, 1.3::full color::, 1925 Scottish boarding school, 1.4::black tailored suit blazer::, 1.5::silver winged brooch on lapel::, white shirt, plain black necktie,\n\n1.3::head and shoulders portrait, three-quarter view, looking at viewer::, entire head visible, margin above hair, 1.5::simple white background::,\n\n2.5::bold lineart, thick black outlines::, 2::crisp ink lineart::, 2.5::varied line weight::, 1.5::korean manhwa style::, sharp contours, tapered lines, 1.5::cel shading with visible fabric folds, dark grey highlights on black clothes::, detailed face, detailed eyes, muted rich colors,\n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98, very aesthetic, masterpiece, no text",
+  "negative": "1.8::blunt bangs, full fringe, bowl cut::, 1.5::dark skin, tan, glasses chain::, 2.2::greyscale, monochrome, colorless, grey skin::, 1.6::thin lines, faint lineart, lineless, airbrush::, 1.8::solid black clothes, flat black silhouette, heavy black fill::, 1.5::neon, hot pink, vivid colors, oversaturated::, fangs, 1.6::blue clothes, navy suit, pinstripes::, tie clip, gemstone, 1.5::pixel art, dithering, halftone::, 1.4::monochrome, greyscale::, text, letters, logo text, watermark, signature, speech bubble, multiple views, comic panels, split screen, character sheet, sketch, no lineart, blurry, film grain, chibi, child, baby face, large eyes, thick neck, realistic, photorealistic, 3d render, animal ears, bad anatomy, bad hands, extra fingers, lowres, worst quality, bad quality, cropped head, out of frame"
+}
