@@ -1,0 +1,14 @@
+{
+  "id": "fever-h001-foe-cinder-stag-v1",
+  "purpose": "폐급 용사와 연애할 생각은 없었는데요 · 전투 그림 · 잿빛 수목장",
+  "model": "nai-diffusion-4-5-full",
+  "width": 832,
+  "height": 1216,
+  "steps": 28,
+  "scale": 4.7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 531900217,
+  "prompt": "no humans, solo animal, 1.5::giant stag with wide branching antlers made of charred black wood::, 1.35::tiny glowing orange embers along the antlers::, full antlers inside the frame, one tender green shoot on one antler, dark ash-grey shaggy coat with charcoal bark plates, amber eyes, white breath, powerful forequarters, narrow muzzle lowered in challenge, three-quarter view, hoof stamping through pale ash, blackened orchard, rows of half-buried war helmets, cold blue fog between tree trunks, smoky shafts of morning light, dark postwar fantasy, Korean manhwa visual novel battle illustration, 1.25::clean ink lineart, tapered varied line weight, sculpted cel shading::, crisp silhouette, worn materials, muted blue grey shadows, subtle warm rim light, restrained palette, single sharp focal point, portrait composition, key details centered above lower third, slightly softened background, quiet dark foreground at bottom, very aesthetic, high detail, no text",
+  "negative": "text, writing, subtitles, typography, watermark, signature, logo, frame, border, UI, speech bubble, collage, split screen, reference sheet, duplicate subject, cropped head, out of frame, blank background, flat silhouette, chibi, photorealistic, 3d render, neon colors, oversaturated, lowres, blurry, malformed anatomy, extra limbs, gore, nudity, human body, humanoid, centaur, rider, fawn, skull face, moose, multiple heads, asymmetric eyes, forest fire, cropped antlers, forest spirits"
+}

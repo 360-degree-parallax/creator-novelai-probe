@@ -1,0 +1,14 @@
+{
+  "id": "fever-black-bg-mine-01",
+  "purpose": "FEVER Black commission background mine",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1216,
+  "height": 832,
+  "steps": 28,
+  "scale": 5,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 352803110,
+  "prompt": "2.5::no humans::, scenery, wide shot, eye level, medieval dark fantasy, postwar imperial frontier, 1.4::korean manhwa style, crisp tapered lineart, cel shading::, muted blue gray shadows, aged brass, warm amber highlights, atmospheric depth, clean foreground, intricate architecture, highly detailed, very aesthetic, masterpiece,\n\nunderground, 1.7::collapsed mineshaft under a ruined fortress::, broken timber supports framing a vaulted stone tunnel, crushed ore cart tipped on the right, trailing rails disappearing beneath rubble, dim brass oil lantern hanging on a chain to the left, a single shaft of cold daylight through a narrow fissure, dust motes, shallow water reflecting light, dark slate rock, empty path in the center\n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+  "negative": "3::people, human, figure, silhouette, face, hands, crowd::, 2::text, letters, numbers, logo, watermark, signature, speech bubble, game interface::, contemporary technology, electricity, cars, modern weapons, neon, cyberpunk, sci-fi, photorealistic, 3d render, fisheye, skewed geometry, split screen, border, collage, blurry, lowres, oversaturated, excessive bloom, unfinished"
+}

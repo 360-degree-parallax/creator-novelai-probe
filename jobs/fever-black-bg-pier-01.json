@@ -1,0 +1,14 @@
+{
+  "id": "fever-black-bg-pier-01",
+  "purpose": "FEVER Black commission background pier",
+  "model": "nai-diffusion-4-5-full",
+  "width": 1216,
+  "height": 832,
+  "steps": 28,
+  "scale": 5,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 352803112,
+  "prompt": "2.5::no humans::, scenery, wide shot, eye level, medieval dark fantasy, postwar imperial frontier, 1.4::korean manhwa style, crisp tapered lineart, cel shading::, muted blue gray shadows, aged brass, warm amber highlights, atmospheric depth, clean foreground, intricate architecture, highly detailed, very aesthetic, masterpiece,\n\noutdoors, rainy night, 1.6::medieval harbor customs checkpoint on a wooden pier::, wet planks leading to a lowered iron chain across the gangway, two amber lanterns, open inspection crate and spilled white salt beside a customs booth, tall sailing ship moored beyond the barrier, furled dark sails, ropes and rigging, moonlit silver sea, distant port lights, empty central walkway\n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98",
+  "negative": "3::people, human, figure, silhouette, face, hands, crowd::, 2::text, letters, numbers, logo, watermark, signature, speech bubble, game interface::, contemporary technology, electricity, cars, modern weapons, neon, cyberpunk, sci-fi, photorealistic, 3d render, fisheye, skewed geometry, split screen, border, collage, blurry, lowres, oversaturated, excessive bloom, unfinished"
+}

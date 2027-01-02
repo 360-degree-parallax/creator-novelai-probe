@@ -1,0 +1,14 @@
+{
+  "id": "fever-h001-foe-obituary-marshal-v1",
+  "purpose": "폐급 용사와 연애할 생각은 없었는데요 · 전투 그림 · 부고를 든 집행관",
+  "model": "nai-diffusion-4-5-full",
+  "width": 832,
+  "height": 1216,
+  "steps": 28,
+  "scale": 4.7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 793611408,
+  "prompt": "1boy, solo, adult male, imposing imperial military officer, 1.5::smooth black iron full face mask, narrow horizontal visor::, entire face hidden, short dark hair swept back, high collar, structured charcoal dress uniform with worn brass aiguillette and split wine red cloak, 1.35::a fan of three ivory envelopes with dark red wax seals held forward in one black gloved hand::, other hand on a sheathed sabre, waist-up, squared shoulders, face in the upper middle of frame, direct confrontation, gust of rain at an imperial stone checkpoint, distant gold lanterns on wet cobbles, cold dusk, dark postwar fantasy, Korean manhwa visual novel battle illustration, 1.25::clean ink lineart, tapered varied line weight, sculpted cel shading::, crisp silhouette, worn materials, muted blue grey shadows, subtle warm rim light, restrained palette, single sharp focal point, portrait composition, key details centered above lower third, slightly softened background, quiet dark foreground at bottom, very aesthetic, high detail, no text",
+  "negative": "text, writing, subtitles, typography, watermark, signature, logo, frame, border, UI, speech bubble, collage, split screen, reference sheet, duplicate subject, cropped head, out of frame, blank background, flat silhouette, chibi, photorealistic, 3d render, neon colors, oversaturated, lowres, blurry, malformed anatomy, extra limbs, gore, nudity, visible face, bare skin on face, bare hands, exposed teeth, modern suit, necktie, firearms, peaked cap, mouth, letters covering face, paper mask, fluttering paper, extra fingers, fused fingers"
+}

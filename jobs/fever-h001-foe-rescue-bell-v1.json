@@ -1,0 +1,14 @@
+{
+  "id": "fever-h001-foe-rescue-bell-v1",
+  "purpose": "폐급 용사와 연애할 생각은 없었는데요 · 전투 그림 · 조종사 없는 구조종",
+  "model": "nai-diffusion-4-5-full",
+  "width": 832,
+  "height": 1216,
+  "steps": 28,
+  "scale": 4.7,
+  "sampler": "k_euler_ancestral",
+  "noise_schedule": "karras",
+  "seed": 257701314,
+  "prompt": "no humans, solo monster, 1.5::enormous cracked bronze church bell in place of a helmet, empty animated suit of knight armor::, the lip of the bell suspended above a hollow breastplate, 1.3::an amber fissure zigzags across verdigris bronze::, black iron gauntlets hanging from taut chains, tattered rescue pennant, broad heavy pauldrons, a broken rope swinging from the bell clapper, crouching in mid-stride, snow scattering under one iron boot, low angle, collapsed belfry arch framing the creature, distant snowy fortress, powder blue dawn, narrow rays of amber sunlight, dark postwar fantasy, Korean manhwa visual novel battle illustration, 1.25::clean ink lineart, tapered varied line weight, sculpted cel shading::, crisp silhouette, worn materials, muted blue grey shadows, subtle warm rim light, restrained palette, single sharp focal point, portrait composition, key details centered above lower third, slightly softened background, quiet dark foreground at bottom, very aesthetic, high detail, no text",
+  "negative": "text, writing, subtitles, typography, watermark, signature, logo, frame, border, UI, speech bubble, collage, split screen, reference sheet, duplicate subject, cropped head, out of frame, blank background, flat silhouette, chibi, photorealistic, 3d render, neon colors, oversaturated, lowres, blurry, malformed anatomy, extra limbs, gore, nudity, visible face, head inside bell, human rider, multiple bells, human crowd, cute mascot, brass robot, science fiction"
+}
