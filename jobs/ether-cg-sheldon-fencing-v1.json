@@ -1,0 +1,14 @@
+{
+ "id": "ether-cg-sheldon-fencing-v1",
+ "purpose": "Etherington CG sheldon-fencing",
+ "model": "nai-diffusion-4-5-full",
+ "width": 1216,
+ "height": 832,
+ "steps": 28,
+ "scale": 4.7,
+ "sampler": "k_euler_ancestral",
+ "noise_schedule": "karras",
+ "seed": 1092009243,
+ "prompt": "1boy, solo, 1.35::handsome adult man, masculine angular jawline, narrow eyes, straight nose::, fair skin, 1.4::tousled pale blond hair::, 1.3::blue eyes, half-lidded eyes::, 1.3::black peak lapel blazer, gold lion crest on chest::, white shirt, crimson necktie, dark leather gloves,\n\n1.4::wide shot, from side, dynamic angle::, 1.5::holding fencing foil, wiping blade with cloth, sitting on bench, looking at viewer::, 1.5::fencing hall, tall gothic arched windows, polished wooden floor, trophy cabinet::, 1.3::detailed background::, 1.4::golden backlight, warm rim light::,\n\n1.5::korean webtoon, thin delicate lineart::, 1.4::soft painterly shading, smooth rendering::, detailed face, detailed eyes, muted rich colors,\n\n2::artist:bloodybeni::,2::artist:mery (yangmalgage)::,1::artist:soybean_(hisoybean),artist:wanke,artist:qianben_shan::,1.2::artist:blackbox(blackbox9158),artist:sukja::,0.8::artist:duckchuni,artist:dreaming_oor::,0.5::artist:zeka_(skzk_cm),artist:suwabe::,0.3::artist:zero_q_0q::, year 2024, year 2025,-5::artist collaboration::,-5::unfinished::,defined jawline, 1.2::artist:panni xing::, artist:mgong520, 1.2::artist:96yottea::, artist:nyte tyde, artist:seok98, very aesthetic, masterpiece, no text",
+ "negative": "1.5::pixel art, dithering, halftone::, 1.4::monochrome, greyscale::, text, letters, logo text, watermark, signature, speech bubble, multiple views, comic panels, split screen, character sheet, sketch, no lineart, blurry, film grain, chibi, child, baby face, large eyes, thick neck, realistic, photorealistic, 3d render, animal ears, bad anatomy, bad hands, extra fingers, lowres, worst quality, bad quality, cropped head, out of frame"
+}
